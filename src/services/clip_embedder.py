@@ -4,6 +4,7 @@ Uses OpenAI's CLIP model via Hugging Face Transformers to generate
 embeddings for dish images, enabling visual similarity search.
 """
 
+import logging
 import threading
 from pathlib import Path
 from typing import Any
@@ -12,16 +13,15 @@ import torch
 from PIL import Image
 from transformers import CLIPProcessor, CLIPModel
 
-from src.config import config
-from huggingface_hub import login
+# No HuggingFace login needed - using local model files
 
-login(token=config.HF_API_KEY)
+logger = logging.getLogger(__name__)
 
 class CLIPEmbedder:
     """Service for generating image embeddings using CLIP."""
 
-    # Default model - ViT-B/32 is a good balance of speed and quality
-    DEFAULT_MODEL = "openai/clip-vit-base-patch32"
+    # Local model path (relative to project root)
+    DEFAULT_MODEL = "./models/clip-vit-b32"
 
     def __init__(
         self,
@@ -53,15 +53,23 @@ class CLIPEmbedder:
         return "cpu"
 
     def _load_model(self) -> None:
-        """Load the CLIP model and processor (lazy loading)."""
+        """Load the CLIP model and processor from local files (lazy loading)."""
         if self._model is None:
             with self._lock:
                 # Double-check after acquiring lock
                 if self._model is None:
-                    self._processor = CLIPProcessor.from_pretrained(self._model_name)
-                    self._model = CLIPModel.from_pretrained(self._model_name)
+                    logger.info("Loading CLIP model from local path: %s", self._model_name)
+                    self._processor = CLIPProcessor.from_pretrained(
+                        self._model_name,
+                        local_files_only=True,
+                    )
+                    self._model = CLIPModel.from_pretrained(
+                        self._model_name,
+                        local_files_only=True,
+                    )
                     self._model.to(self._device)
                     self._model.eval()
+                    logger.info("CLIP model loaded on device: %s", self._device)
 
     @property
     def model(self) -> CLIPModel:
@@ -120,59 +128,8 @@ class CLIPEmbedder:
         except Exception as e:
             raise ValueError(f"Failed to process image {image_path}: {e}")
 
-    def embed_images(self, image_paths: list[str | Path]) -> list[list[float]]:
-        """Generate embeddings for multiple images (batched).
 
-        Args:
-            image_paths: List of paths to image files.
 
-        Returns:
-            List of embeddings, one per image.
-        """
-        if not image_paths:
-            return []
-
-        # Load all images
-        images = []
-        valid_indices = []
-        for idx, path in enumerate(image_paths):
-            try:
-                image = Image.open(path).convert("RGB")
-                images.append(image)
-                valid_indices.append(idx)
-            except Exception:
-                continue
-
-        if not images:
-            return []
-
-        # Process batch
-        inputs = self.processor(images=images, return_tensors="pt", padding=True)
-        inputs = {k: v.to(self._device) for k, v in inputs.items()}
-
-        with torch.no_grad():
-            image_features = self.model.get_image_features(**inputs)
-            image_features = image_features / image_features.norm(dim=-1, keepdim=True)
-
-        return image_features.cpu().tolist()
-
-    def embed_text(self, text: str) -> list[float]:
-        """Generate embedding for text (for text-to-image similarity).
-
-        Args:
-            text: Text description to embed.
-
-        Returns:
-            List of floats representing the text embedding.
-        """
-        inputs = self.processor(text=[text], return_tensors="pt", padding=True)
-        inputs = {k: v.to(self._device) for k, v in inputs.items()}
-
-        with torch.no_grad():
-            text_features = self.model.get_text_features(**inputs)
-            text_features = text_features / text_features.norm(dim=-1, keepdim=True)
-
-        return text_features.squeeze().cpu().tolist()
 
     def compute_similarity(
         self,

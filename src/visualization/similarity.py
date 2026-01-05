@@ -3,7 +3,6 @@
 Implements three different similarity measures:
 1. Jaccard similarity based on ingredient sets
 2. Cosine similarity based on averaged ingredient embeddings
-3. Cosine similarity based on dish image embeddings
 """
 
 import numpy as np

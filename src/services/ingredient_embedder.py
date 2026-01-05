@@ -20,11 +20,7 @@ from sentence_transformers import SentenceTransformer
 
 from src.config import config
 
-try:
-    from huggingface_hub import login
-    login(token=config.HF_API_KEY)
-except Exception:
-    pass
+# No HuggingFace login needed - using local model files
 
 logger = logging.getLogger(__name__)
 
@@ -39,10 +35,9 @@ class IngredientEmbedder:
     - Culinary usage patterns
     """
 
-    # Default model - EmbeddingGemma 300M for good balance of speed and quality
-    DEFAULT_MODEL = "google/embeddinggemma-300m"
+    # Local model path (relative to project root)
+    DEFAULT_MODEL = "./models/embeddinggemma-300m"
     
-    # Output dimension - truncate from native 768 to 512 for consistency with Neo4j index
     OUTPUT_DIM = 512
     # Asymmetric retrieval prefixes (official EmbeddingGemma format)
     # Query prefix: for search queries (short, vague, or functional)
@@ -93,15 +88,16 @@ class IngredientEmbedder:
         return "cpu"
 
     def _load_model(self) -> None:
-        """Load the EmbeddingGemma model (lazy loading)."""
+        """Load the EmbeddingGemma model from local files (lazy loading)."""
         if self._model is None:
             with self._lock:
                 # Double-check after acquiring lock
                 if self._model is None:
-                    logger.info("Loading EmbeddingGemma model: %s", self._model_name)
+                    logger.info("Loading EmbeddingGemma model from local path: %s", self._model_name)
                     self._model = SentenceTransformer(
                         self._model_name,
                         device=self._device,
+                        local_files_only=True,
                     )
                     logger.info(
                         "EmbeddingGemma model loaded on device: %s", 

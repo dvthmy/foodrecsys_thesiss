@@ -26,7 +26,7 @@ from src.services.recommendation_service import get_recommendation_service
 from src.services.clip_embedder import get_clip_embedder
 
 # Create API router
-router = APIRouter(prefix="/api/v1", tags=["dishes"])
+router = APIRouter(prefix="/api/v1")
 
 
 # Pydantic models for request/response
@@ -227,6 +227,24 @@ class UserRating(BaseModel):
     dish_name: str
     dish_id: str | None = None
     score: int = Field(ge=1, le=5, description="Rating score from 1 to 5")
+
+
+class CreateRatingRequest(BaseModel):
+    """Request to create or update a rating."""
+
+    dish_name: str = Field(description="Name of the dish to rate")
+    score: int = Field(ge=1, le=5, description="Rating score from 1 to 5")
+
+
+class RatingResponse(BaseModel):
+    """Response from rating creation/update."""
+
+    success: bool
+    user_id: str
+    dish_name: str
+    dish_id: str
+    score: int
+    message: str
 
 
 class UserResponse(BaseModel):
@@ -1308,3 +1326,132 @@ async def get_similar_users(
         count=len(similar),
         similarity_threshold=0.5,  # Hardcoded for now, matches service constant
     )
+
+
+@router.post(
+    "/users/{user_id}/ratings",
+    response_model=RatingResponse,
+    status_code=status.HTTP_201_CREATED,
+    responses={404: {"model": ErrorResponse}},
+    tags=["users"],
+)
+async def create_or_update_rating(
+    user_id: str,
+    request: CreateRatingRequest,
+) -> RatingResponse:
+    """Create or update a rating for a dish.
+
+    If the user has already rated this dish, the rating will be updated.
+    Otherwise, a new rating is created.
+
+    Args:
+        user_id: The user identifier.
+        request: Rating data with dish_name and score.
+
+    Returns:
+        Rating confirmation with dish_id.
+    """
+    processor = get_processor()
+    user = processor.neo4j.get_user_by_id(user_id)
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"error": "User not found", "code": "USER_NOT_FOUND"},
+        )
+
+    # Check if dish exists
+    dish = processor.neo4j.get_dish_by_name(request.dish_name)
+    if dish is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"error": f"Dish '{request.dish_name}' not found", "code": "DISH_NOT_FOUND"},
+        )
+
+    # Create or update rating
+    result = processor.neo4j.create_user_rating(
+        user_id=user_id,
+        dish_name=request.dish_name,
+        score=request.score,
+    )
+
+    if result is None:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail={"error": "Failed to create rating", "code": "RATING_FAILED"},
+        )
+
+    return RatingResponse(
+        success=True,
+        user_id=user_id,
+        dish_name=result["dish_name"],
+        dish_id=result["dish_id"],
+        score=result["score"],
+        message=f"Rating {result['score']}/5 for '{result['dish_name']}' saved successfully",
+    )
+
+
+@router.delete(
+    "/users/{user_id}/ratings/{dish_id}",
+    response_model=dict,
+    responses={404: {"model": ErrorResponse}},
+    tags=["users"],
+)
+async def delete_rating(
+    user_id: str,
+    dish_id: str,
+) -> dict:
+    """Delete a rating for a dish.
+
+    Args:
+        user_id: The user identifier.
+        dish_id: The dish identifier.
+
+    Returns:
+        Success confirmation.
+    """
+    processor = get_processor()
+    user = processor.neo4j.get_user_by_id(user_id)
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"error": "User not found", "code": "USER_NOT_FOUND"},
+        )
+
+    # Get dish name from dish_id
+    dish = processor.neo4j.get_dish_by_id(dish_id)
+    if dish is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"error": "Dish not found", "code": "DISH_NOT_FOUND"},
+        )
+
+    # Check if rating exists
+    user_ratings = processor.neo4j.get_user_ratings(user_id)
+    rating_exists = any(r["dish_id"] == dish_id for r in user_ratings)
+    
+    if not rating_exists:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail={"error": "Rating not found", "code": "RATING_NOT_FOUND"},
+        )
+
+    # Delete rating by deleting the relationship
+    query = """
+    MATCH (u:User {user_id: $user_id})-[r:RATED]->(d:Dish {dish_id: $dish_id})
+    DELETE r
+    RETURN d.name AS dish_name
+    """
+    
+    with processor.neo4j.session() as session:
+        result = session.run(query, user_id=user_id, dish_id=dish_id).single()
+        if result is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail={"error": "Rating not found", "code": "RATING_NOT_FOUND"},
+            )
+        dish_name = result["dish_name"]
+
+    return {
+        "success": True,
+        "message": f"Rating for '{dish_name}' deleted successfully",
+    }

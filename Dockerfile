@@ -21,6 +21,10 @@ COPY uv.lock .
 # --no-cache: Giảm dung lượng image (tùy chọn)
 RUN uv pip install --system --no-cache -e .
 
+# RUN pip install --no-cache-dir \
+#     torch torchvision torchaudio \
+#     --index-url https://download.pytorch.org/whl/cu118
+
 COPY README.md .
 COPY src/ src/
 COPY main.py .

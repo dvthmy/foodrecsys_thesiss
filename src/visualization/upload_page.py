@@ -245,6 +245,12 @@ def render_job_results(job_status: dict) -> None:
                 else:
                     st.info("No ingredients extracted.")
                 
+                # Show dish description if available
+                description = result.get("description")
+                if description:
+                    st.markdown("**Dish Description:**")
+                    st.markdown(description)
+                
                 # Show dish ID if available
                 dish_id = result.get("dish_id")
                 if dish_id:

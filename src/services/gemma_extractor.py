@@ -29,7 +29,8 @@ class GemmaExtractor:
     For image processing, use the CLIPEmbedder service.
     """
 
-    MODEL_ID = "google/gemma-3-1b-it"
+    # Local model path (relative to project root)
+    MODEL_ID = "./models/gemma-3-1b-it"
 
     # Prompt template for ingredient extraction from text descriptions
     TEXT_PROMPT = """Extract all ingredients mentioned in this food dish description.
@@ -114,13 +115,16 @@ Respond with ONLY the JSON object, no additional text."""
         return torch.float32
 
     def _load_model(self) -> None:
-        """Load the model and tokenizer lazily."""
+        """Load the model and tokenizer lazily from local files."""
         if self._model is not None:
             return
 
-        logger.info("Loading Gemma model: %s", self._model_id)
+        logger.info("Loading Gemma model from local path: %s", self._model_id)
         
-        self._tokenizer = AutoTokenizer.from_pretrained(self._model_id)
+        self._tokenizer = AutoTokenizer.from_pretrained(
+            self._model_id,
+            local_files_only=True,
+        )
 
         # `device_map` expects values like "auto"; passing "cuda" will error.
         device_map: str | None
@@ -133,6 +137,7 @@ Respond with ONLY the JSON object, no additional text."""
             self._model_id,
             torch_dtype=self._torch_dtype,
             device_map=device_map,
+            local_files_only=True,
         )
 
         # For non-cuda, explicitly move to the chosen device.

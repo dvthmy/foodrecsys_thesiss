@@ -1,0 +1,267 @@
+[
+  {
+    "title": "Miso Ramen",
+    "description": "Make the best Miso Ramen with this easy recipe, made in one pot, in only 20 minutes! The secret to a delicious ramen soup is the broth, and the broth in this recipe is incredibly flavorful. It has been tested and perfected, so you can make perfect ramen at home every time! This Japanese ramen is rich with **white miso paste** and **chicken broth**, combined with **ground pork** (or bacon), **shiitake mushrooms**, and seasoned with **garlic, ginger, soy sauce, and chili garlic sauce**. It is served with **ramen noodles** and **spinach**, often topped with green onions and soft boiled eggs. **Cuisine: Japanese.**",
+    "ingredients": "½ pound ground pork, or 3 slices bacon; 6 ounces shiitake mushrooms, thinly sliced; 2 tablespoons low-sodium soy sauce; 1 tablespoon minced garlic; 1 tablespoon freshly grated ginger; 1 tablespoon toasted sesame oil; 3 tablespoons white miso paste; 1 tablespoon chili garlic sauce; 8 cups chicken broth; 12 ounces ramen noodles (discard seasoning packets); 1 cup spinach leaves; Optional toppings: green onions, soft boiled eggs, sesame seeds",
+    "image_file": "new_image/miso-ramen.jpeg",
+    "image_url": "https://whitneybond.com/wp-content/uploads/2023/02/miso-ramen-12.jpeg"
+  },
+  {
+    "title": "Okonomiyaki",
+    "description": "Okonomiyaki is an iconic Japanese street food savoury pancake loaded with **shredded cabbage and scallions**. The batter is made from **flour, water, eggs, and dashi stock**. It is typically topped with sliced **pork** (or other protein) and drizzled with **Okonomiyaki sauce**, along with savory toppings like **bonito flakes** (katsuobushi) and **pickled ginger**. **Cuisine: Japanese.**",
+    "ingredients": "200 ml water; 1 tsp konbu dashi stock powder; 160 g plain flour; 4 eggs; 1/4 tsp salt; 1/4 tsp sugar; 480 g chopped cabbage; 40 g green shallot; 40 g tenkasu; 160 g sliced pork; bonito flakes; pickled ginger; aonori; olive oil; okonomiyaki sauce",
+    "image_file": "new_image/okonomiyaki.jpg",
+    "image_url": "https://www.chopstickchronicles.com/wp-content/uploads/2017/03/Osaka-Okonomiyaki-update-2-10-500x500.jpg"
+  },
+  {
+    "title": "Pad Thai",
+    "description": "An authentic Thai Pad Thai recipe with properly wok-fried **rice noodles** and a balanced sweet, salty, and sour flavour. The noodles are stir-fried with **shrimp, eggs, pressed tofu, bean sprouts, and garlic chives**. The distinctive sauce is made from key ingredients like **palm sugar, tamarind paste, and fish sauce**, and the dish is finished with **roasted peanuts** and **lime**. **Cuisine: Thai.**",
+    "ingredients": "Palm sugar; tamarind paste; fish sauce; rice noodles; dried shrimp; garlic; shallots; pressed tofu; preserved daikon; chili flakes; vegetable oil; shrimp; eggs; bean sprouts; garlic chives; roasted peanuts; lime",
+    "image_file": "new_image/pad-thai.jpg",
+    "image_url": "https://hot-thai-kitchen.com/wp-content/uploads/2019/09/pad-thai-blog.jpg"
+  },
+  {
+    "title": "Peking Duck",
+    "description": "A classic recipe for honeyed Peking duck served with Chinese pancakes, spring onions and hoisin sauce. This famous **Chinese cuisine** dish features crispy **duck** skin and tender meat, glazed with **honey, soy sauce, and rice wine**. It is traditionally sliced and eaten wrapped in thin **Chinese pancakes** with fresh **spring onions** and rich **hoisin sauce**. **Cuisine: Chinese.**",
+    "ingredients": "Duck; lemon juice; honey; dark soy sauce; Shaoxing rice wine; Chinese pancakes; spring onions; hoisin sauce",
+    "image_file": "new_image/peking-duck.png",
+    "image_url": "https://www.recipetineats.com/wp-content/uploads/2018/08/Peking-Duck-SQ-500x500.jpg"
+  },
+  {
+    "title": "Pizza",
+    "description": "A pan pizza recipe with a thick, crispy crust that's golden underneath and soft inside. This popular **Italian cuisine** dish is made with **bread flour, yeast, and olive oil** for the crust. It is topped with a flavorful **pizza sauce**, generous amounts of **mozzarella cheese**, and garnished with fresh **basil** and **parmesan cheese**. **Cuisine: Italian.**",
+    "ingredients": "Bread flour; kosher salt; instant yeast; water; olive oil; pizza sauce; mozzarella cheese; toppings; basil; parmesan cheese",
+    "image_file": "new_image/pizza.png",
+    "image_url": "https://www.seriouseats.com/thmb/T5lQSSts5Hic7f9qin_8WvMgCLA=/750x0/filters:no_upscale():strip_icc():format(webp)/cast-iron-pan-pizza.jpg"
+  },
+  {
+    "title": "Ratatouille",
+    "description": "A super-healthy traditional French vegetable stew made with **aubergines (eggplant), courgettes (zucchini), peppers, and tomatoes**. This classic from **French cuisine** is cooked with **olive oil, onion, garlic**, and seasoned with fresh **basil**, red wine vinegar, and a touch of sugar. **Cuisine: French.**",
+    "ingredients": "Aubergines; courgettes; peppers; tomatoes; olive oil; basil; onion; garlic; red wine vinegar; sugar",
+    "image_file": "new_image/ratatouille.jpg",
+    "image_url": "https://images.immediate.co.uk/production/volatile/sites/30/2019/05/Ratatouille-ea27a5c.jpg"
+  },
+  {
+    "title": "Samosas",
+    "description": "Crisp vegan samosas perfect as a starter or side dish. These triangular savory pastries from **Indian cuisine** have a flaky **plain flour** crust and are filled with a spicy mixture of cooked **potato, carrot, peas**, onion, and **garlic**, seasoned heavily with **curry powder**. They are deep-fried until golden and crispy. **Cuisine: Indian.**",
+    "ingredients": "Vegetable oil; onion; garlic; potato; carrot; peas; curry powder; vegetable stock; plain flour; sea salt",
+    "image_file": "new_image/samosas.jpg",
+    "image_url": "https://images.immediate.co.uk/production/volatile/sites/30/2020/08/vegetable-samosas-b9b74f9.jpg"
+  },
+  {
+    "title": "Green Papaya Salad",
+    "description": "Thai green papaya salad (Som Tam) with a spicy, sour, and sweet dressing. This refreshing salad from **Thai cuisine** is made with shredded **green papaya, tomatoes, snake beans**, and pounded with **garlic, bird eye chilies, and dried shrimp**. The vibrant dressing features the key flavors of **palm sugar, lime juice, and fish sauce**, finished with **roasted peanuts** and **Thai basil**. **Cuisine: Thai.**",
+    "ingredients": "Garlic; bird eye chillies; dried shrimp; palm sugar; lime juice; fish sauce; peanuts; snake beans; tomatoes; green papaya; Thai basil",
+    "image_file": "new_image/green-papaya-salad.jpg",
+    "image_url": "https://www.recipetineats.com/tachyon/2021/08/Green-Papaya-Salad_54.jpg"
+  },
+  {
+    "title": "Spaghetti Carbonara",
+    "description": "A classic Italian pasta dish with a silky cheese sauce, **pancetta** (cured pork belly) and black pepper. This simple yet rich dish from **Italian cuisine** combines cooked **spaghetti** with a creamy emulsion of **eggs**, grated **pecorino cheese** (or parmesan), and the rendered fat from the crispy pancetta. **Cuisine: Italian.**",
+    "ingredients": "Pancetta; pecorino cheese; parmesan; eggs; spaghetti; garlic; butter; black pepper",
+    "image_file": "new_image/spaghetti-carbonara.jpg",
+    "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiQ5xzENtpRIRv9AnIwLp3c_44UdeYmaqa8KVveZVxV1JjbWgLOK20pvnbhGfv3i7PJugvlULXtBOgmO5z7ZWDeG-qK2Y8f85AF1buzDvd"
+  },
+  {
+    "title": "Tiramisu",
+    "description": "Classic tiramisu made with strong **espresso**, creamy **mascarpone** cheese, and dusted with **cocoa** powder. This layered Italian dessert is made with **eggs and sugar** for the base cream, and **ladyfingers** (not explicitly listed but implied in the process) soaked in the espresso and a touch of **liqueur** or vanilla extract. **Cuisine: Italian.**",
+    "ingredients": "Cocoa powder; espresso; liqueur; vanilla extract; eggs; sugar; salt; mascarpone",
+    "image_file": "new_image/tiramisu.png",
+    "image_url": "https://www.seriouseats.com/thmb/ANO8siE_6Sz_VdppUrTOx6IPQak=/750x0/filters:no_upscale():strip_icc():format(webp)/tiramisu.jpg"
+  },
+  {
+    "title": "Tteokbokki",
+    "description": "Popular Korean street food made with chewy **rice cakes** in a spicy sauce. This dish from **Korean cuisine** is often simmered with **fish cakes** in an anchovy-kelp stock. The signature fiery, savory-sweet sauce uses the main ingredient **gochujang** (chili paste), along with **gochugaru** (chili flakes), soy sauce, sugar, garlic, and sesame oil. **Cuisine: Korean.**",
+    "ingredients": "Rice cakes; fish cakes; anchovy kelp stock; onion; gochujang; sugar; soy sauce; garlic; gochugaru; sesame oil",
+    "image_file": "new_image/tteokbokki.png",
+    "image_url": "https://mykoreankitchen.com/wp-content/uploads/2017/11/1.-Tteokbokki.jpg"
+  },
+  {
+    "title": "Vietnamese Pancakes (Banh Xeo)",
+    "description": "Crispy Vietnamese pancakes filled with **pork, shrimp and bean sprouts**, served with **herbs and dipping sauce**. These savory pancakes from **Vietnamese cuisine** get their distinct yellow color and crunch from a batter made with **rice flour, all-purpose flour, turmeric**, and **coconut milk**. **Cuisine: Vietnamese.**",
+    "ingredients": "Rice flour; all-purpose flour; turmeric; coconut milk; pork belly; shrimp; mung beans; bean sprouts; herbs; dipping sauce",
+    "image_file": "new_image/vietnamese-pancakes-banh-xeo..png",
+    "image_url": "https://www.recipetineats.com/wp-content/uploads/2018/08/Vietnamese-Pancakes-SQ-500x500.jpg"
+  },
+  {
+    "title": "Vietnamese Spring Rolls (Goi Cuon)",
+    "description": "Vietnamese Spring Rolls, or Gỏi Cuốn, are a refreshing appetizer made with **shrimp, pork, rice vermicelli noodles, vegetables**, and fresh **Vietnamese herbs** rolled in **rice paper**. They are typically served at room temperature with **peanut dipping sauce** or **fish sauce**. **Cuisine: Vietnamese.**",
+    "ingredients": "Shrimp; pork belly; thin rice vermicelli; leafy lettuce; fresh herbs; Vietnamese peanut dipping sauce; dried rice paper",
+    "image_file": "new_image/vietnamese-spring-rolls-goi-cuon.jpg",
+    "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2020/09/7ff1e-eosm50_0023.jpg"
+  },
+  {
+    "title": "Sushi (Hosomaki)",
+    "description": "Learn how to make thin sushi rolls at home using this Hosomaki recipe with simple fillings such as **sashimi-grade tuna** or **cucumber** wrapped in **nori** (seaweed) and seasoned **sushi rice**. This style of **Japanese cuisine** uses short-grain rice seasoned with **rice vinegar, sugar, and salt**. **Cuisine: Japanese.**",
+    "ingredients": "Japanese short-grain rice; water; kombu; rice vinegar; sugar; salt; nori sheets; cucumber; sashimi-grade tuna; natto; water for tezu",
+    "image_file": "new_image/sushi-hosomaki.jpg",
+    "image_url": "https://www.justonecookbook.com/wp-content/uploads/2020/01/Sushi-Rolls-Maki-Sushi-%E2%80%93-Hosomaki-1106-II.jpg"
+  },
+  {
+    "title": "Tom Yum Goong",
+    "description": "Tom Yum Goong is a famous Thai hot and sour soup known for its bold flavors from aromatic ingredients like **lemongrass, galangal, kaffir lime leaves, and Thai chilies**. This signature **Thai cuisine** soup includes succulent **shrimp**, **oyster mushrooms**, and a broth seasoned with **lime juice, fish sauce**, and sugar. **Cuisine: Thai.**",
+    "ingredients": "Water; lemongrass; galangal; kaffir lime leaves; Thai chilies; garlic; shrimp; oyster mushrooms; tomatoes; onions; sugar; fish sauce; lime juice; cilantro",
+    "image_file": "new_image/tom-yum-goong.jpg",
+    "image_url": "https://www.eatingthaifood.com/wp-content/uploads/2014/05/thai-tom-yum-recipe.jpg"
+  },
+  {
+    "title": "Mango Sticky Rice",
+    "description": "Mango sticky rice is a famous Thai dessert made with sweet **coconut sticky rice** paired with ripe, juicy **mangoes** and topped with salted coconut sauce. This popular treat from **Thai cuisine** uses **glutinous rice, coconut milk, salt**, and sugar for a rich, sweet, and slightly savory flavor profile. **Cuisine: Thai.**",
+    "ingredients": "Glutinous rice; coconut milk; salt; sugar; rice flour; water; mung beans; ripe mangoes",
+    "image_file": "new_image/mango-sticky-rice.png",
+    "image_url": "https://hot-thai-kitchen.com/wp-content/uploads/2014/02/rainbow-mango-sticky-rice-sq.jpg"
+  },
+  {
+    "title": "Korean Fried Chicken",
+    "description": "Korean fried chicken features a thin, crispy crust and is glazed with either a spicy **gochujang**-based sauce or a savory **soy garlic** sauce. This popular **Korean cuisine** dish uses **chicken wings** double-fried for maximum crunch, then coated in a sauce made with ingredients like **soy sauce, rice wine, sugar, honey, garlic**, and chili sauce. **Cuisine: Korean.**",
+    "ingredients": "Chicken wings; salt; black pepper; ginger; frying oil; potato starch; flour; water; soy sauce; rice wine; gochujang; hot sauce; sugar; honey; garlic; vinegar; oyster sauce; sesame seeds; scallions",
+    "image_file": "new_image/korean-fried-chicken.jpg",
+    "image_url": "https://www.koreanbapsang.com/wp-content/uploads/2022/03/DSC5754-2.jpg"
+  },
+  {
+    "title": "Baguette",
+    "description": "Freshly baked **French baguette** with a crusty exterior and soft, chewy interior, perfect for breakfast or any meal. This staple of **French cuisine** is made simply with **all-purpose flour, water, instant yeast, salt, and a touch of honey**. **Cuisine: French.**",
+    "ingredients": "All-purpose flour; water; salt; instant yeast; honey",
+    "image_file": "new_image/baguette.jpg",
+    "image_url": "https://tasteofartisan.com/wp-content/uploads/2019/05/French-baguette-recipe.jpg"
+  },
+  {
+    "title": "Beef Pho",
+    "description": "Traditional Vietnamese beef noodle soup with aromatic spices, rich broth, **rice noodles**, and fresh herbs. This cornerstone of **Vietnamese cuisine** has a savory broth made from **beef bones, ginger, and aromatic spices** including **star anise, cinnamon, and cardamom**. It is served with thin slices of **raw beef** or **brisket**, **bean sprouts, Thai basil, and cilantro**. **Cuisine: Vietnamese.**",
+    "ingredients": "Onion; ginger; star anise; cinnamon; cardamom; cloves; coriander seeds; beef brisket; beef bones; marrow bones; water; sugar; salt; fish sauce; rice noodles; raw beef; bean sprouts; Thai basil; cilantro; lime; chili; hoisin; sriracha",
+    "image_file": "new_image/beef-pho.jpg",
+    "image_url": "https://www.recipetineats.com/tachyon/2019/04/Beef-Pho_6.jpg"
+  },
+  {
+    "title": "Bibimbap",
+    "description": "Korean mixed rice dish topped with seasoned vegetables, **beef**, **egg**, and spicy **gochujang** sauce. This visually striking dish from **Korean cuisine** is served over warm **rice** and includes a variety of sautéed and seasoned vegetables such as **spinach, bean sprouts, shiitake mushrooms, and carrots**. **Cuisine: Korean.**",
+    "ingredients": "Beef mince; soy sauce; sesame oil; brown sugar; garlic; spinach; bean sprouts; shiitake mushrooms; carrots; rice; eggs; cooking oil; seaweed; gochujang; sesame seeds; vinegar",
+    "image_file": "new_image/bibimbap.png",
+    "image_url": "https://mykoreankitchen.com/wp-content/uploads/2013/07/1.Korean-mixed-rice-Bibimbap.jpg"
+  },
+  {
+    "title": "Biryani",
+    "description": "Classic Indian rice dish cooked with marinated **chicken**, aromatic spices, herbs, and **basmati rice** using slow steam cooking (**dum** method). This dish from **Indian cuisine** features chicken marinated in **yogurt, ginger-garlic paste**, and spices like **garam masala, turmeric, and chili powder**, layered with rice and flavored with **bay leaf, cardamom, cloves, cinnamon**, saffron, mint, and fried onions. **Cuisine: Indian.**",
+    "ingredients": "Chicken; yogurt; ginger-garlic paste; salt; turmeric; chili powder; garam masala; lemon juice; bay leaf; cardamom; cloves; cinnamon; star anise; caraway seeds; basmati rice; ghee; onion; mint; green chili; water; fried onions; saffron",
+    "image_file": "new_image/biryani.webp",
+    "image_url": "https://www.indianhealthyrecipes.com/wp-content/uploads/2021/12/chicken-biryani.webp"
+  },
+  {
+    "title": "Bulgogi",
+    "description": "Korean BBQ dish made with thinly sliced marinated **beef** grilled or pan-fried until caramelized. This popular **Korean cuisine** dish uses a marinade of **soy sauce, brown sugar, Asian pear, garlic, ginger, and rice wine**, giving the beef a sweet and savory flavor. It is often cooked with **onion, green onion, and carrot**. **Cuisine: Korean.**",
+    "ingredients": "Beef; onion; green onion; carrot; sesame oil; sesame seeds; cooking oil; soy sauce; brown sugar; rice wine; Asian pear; garlic; ginger; black pepper",
+    "image_file": "new_image/bulgogi.png",
+    "image_url": "https://mykoreankitchen.com/wp-content/uploads/2018/12/0.-Bulgogi-Korean-BBQ-Beef.jpg"
+  },
+  {
+    "title": "Banh Mi",
+    "description": "Vietnamese sandwich with crusty **baguette**, **pate, mayo, meats** (such as pork), pickled **carrots and daikon**, fresh **herbs (coriander)**, and **chili**. This iconic **Vietnamese cuisine** sandwich balances rich flavors and textures, featuring liver pate and mayonnaise spread on the crispy bread, alongside savory meat and tangy pickled vegetables. **Cuisine: Vietnamese.**",
+    "ingredients": "Carrot; daikon; vinegar; sugar; water; butter; chicken liver; garlic; soy sauce; fish sauce; cucumber; baguette; mayonnaise; pork; coriander; chili",
+    "image_file": "new_image/banh-mi.jpg",
+    "image_url": "https://www.recipetineats.com/tachyon/2019/07/Overhead-photo-of-Banh-Mi.jpg"
+  },
+  {
+    "title": "Butter Chicken",
+    "description": "Creamy **Indian curry** made with marinated **chicken** simmered in a tomato **butter** sauce. This classic **Indian cuisine** dish (Murgh Makhani) features chicken thigh marinated in **yogurt, lemon juice, turmeric, garam masala**, and ginger-garlic, then cooked in a rich sauce of **tomato puree**, butter, and **cream**. **Cuisine: Indian.**",
+    "ingredients": "Yogurt; lemon juice; turmeric; garam masala; chili powder; cumin; ginger; garlic; chicken thigh; butter; tomato puree; cream; sugar; salt",
+    "image_file": "new_image/butter-chicken.jpg",
+    "image_url": "https://www.recipetineats.com/tachyon/2015/07/Butter-Chicken_5.jpg"
+  },
+  {
+    "title": "Shrimp Tempura",
+    "description": "Light and crispy Japanese **shrimp tempura** served with savory dipping sauce. This deep-fried dish from **Japanese cuisine** is made by dipping shrimp in a very light batter of **self-rising flour, potato starch, and sparkling water**. The dipping sauce is typically made from **dashi, mirin, and soy sauce**, served with grated daikon. **Cuisine: Japanese.**",
+    "ingredients": "Shrimp; oil; self-rising flour; potato starch; salt; cayenne pepper; sparkling water; dashi; mirin; soy sauce; sugar; grated daikon",
+    "image_file": "new_image/shrimp-tempura.png",
+    "image_url": "https://www.allrecipes.com/thmb/rrztTMzrd8vMjeoQ-Pq0qKX332E=/750x0/filters:no_upscale():strip_icc():format(webp)/ALR-recipe-8465165-chef-johns-shrimp-tempura-hero-02-4x3-586da119c9cc43ce9504d36c9821b53f.jpg"
+  },
+  {
+    "title": "Chicken Tikka Masala",
+    "description": "Indian curry with grilled marinated **chicken pieces** simmered in a spiced tomato **cream sauce**. This flavorful **Indian cuisine** dish features chicken thigh marinated in **yogurt, garlic, ginger, and garam masala**, then cooked in a sauce made with **onion, tomato puree, cream, turmeric, and cardamom**. **Cuisine: Indian.**",
+    "ingredients": "Chicken thigh; yogurt; garlic; ginger; garam masala; cumin; coriander; paprika; oil; butter; onion; tomato puree; cream; sugar; turmeric; cardamom",
+    "image_file": "new_image/chicken-tikka-masala.jpg",
+    "image_url": "https://www.recipetineats.com/tachyon/2018/04/Chicken-Tikka-Masala_4-1.jpg"
+  },
+  {
+    "title": "Chicken Yaki Udon",
+    "description": "Japanese stir-fried **udon noodles** with meat, vegetables, and savory sauce. This simple **Japanese cuisine** dish is stir-fried with **pork belly**, **shiitake mushrooms, cabbage, carrot, and onion**. The sauce is a savory mix of **dashi powder, soy sauce, sake, mirin, and mentsuyu**. **Cuisine: Japanese.**",
+    "ingredients": "Udon noodles; pork belly; shiitake mushrooms; cabbage; carrot; onion; green onions; salt; black pepper; oil; dashi powder; soy sauce; sake; mirin; mentsuyu",
+    "image_file": "new_image/chicken-yaki-udon.jpg",
+    "image_url": "https://www.justonecookbook.com/wp-content/uploads/2025/02/Yaki-Udon-7339-II-800x1200.jpg"
+  },
+  {
+    "title": "Shrimp Dumplings (Har Gow)",
+    "description": "Classic Cantonese dim sum **shrimp dumplings** with translucent wrappers. These delicate dumplings from **Cantonese (Chinese) cuisine** are filled with seasoned shrimp, **bamboo shoots**, and a binder of **cornstarch**, seasoned with **sesame oil, soy sauce, and ginger**. The unique wrapper is made primarily from **wheat starch** and **tapioca flour**. **Cuisine: Cantonese/Chinese.**",
+    "ingredients": "Shrimp; bamboo shoots; sesame oil; cornstarch; soy sauce; sugar; Shaoxing wine; ginger; white pepper; salt; wheat starch; tapioca flour; boiling water; oil",
+    "image_file": "new_image/shrimp-dumplings-har-gow.jpg",
+    "image_url": "https://allwaysdelicious.com/wp-content/uploads/2021/01/har-gow-hero-1-2048x1367.jpg"
+  },
+  {
+    "title": "Bun Cha",
+    "description": "Vietnamese dish of grilled **pork meatballs** served with **rice noodles (vermicelli)**, fresh **herbs**, and a tangy **dipping sauce**. This popular dish from **Vietnamese cuisine** features minced pork seasoned with **fish sauce, sugar, garlic, and green onion**. The light dipping sauce is a balance of sweet, sour, and savory from **fish sauce, vinegar, sugar, and lime juice**. **Cuisine: Vietnamese.**",
+    "ingredients": "Pork mince; fish sauce; sugar; green onion; garlic; lemongrass; oil; vinegar; lime juice; chili; vermicelli noodles; bean sprouts; lettuce; herbs",
+    "image_file": "new_image/bun-cha.jpg",
+    "image_url": "https://www.recipetineats.com/tachyon/2019/01/Vietnamese-Pork-Meatballs_5.jpg"
+  },
+  {
+    "title": "Chinese Mapo Tofu",
+    "description": "Mapo Tofu is a popular Chinese dish from Sichuan Province, where spicy food is king and the signature spice of the region––the Sichuan Peppercorn––gives dishes a unique “numbing” effect. It’s almost like the Sichuan peppercorns are there to not only add their fragrance and flavor, but also to numb your tongue so it can take more heat! This intensely flavorful and spicy dish from **Sichuan cuisine** is made primarily with soft **silken tofu** and savory **ground pork**, simmered in a rich sauce featuring **Sichuan peppercorns**, **spicy bean sauce (Doubanjiang)**, fresh **ginger, garlic**, and chili peppers. **Cuisine: Sichuan/Chinese.**",
+    "ingredients": "½ cup oil (divided), 1 - 2 fresh Thai bird chili peppers (thinly sliced), 6–8 dried red chilies (roughly chopped), 1/2–1 1/2 tablespoons Sichuan peppercorns (powdered or finely ground, reserve 1/4 tsp for garnish), 3 tablespoons ginger (finely minced), 3 tablespoons garlic (finely minced), 8 ounces ground pork, 1–2 tablespoons spicy bean sauce, 2/3 cup low sodium chicken broth (or water), 1 pound silken tofu (cut into 1 inch/2.5cm cubes), 1/4 cup water, 1 1/2 teaspoons cornstarch, 1/4 teaspoon sesame oil (optional), 1/4 teaspoon sugar (optional), 1 scallion (finely chopped)",
+    "image_file": "new_image/chinese-mapo-tofu.jpg",
+    "image_url": "https://thewoksoflife.com/wp-content/uploads/2019/06/mapo-tofu-10.jpg"
+  },
+  {
+    "title": "Chow Mein Noodle Casserole",
+    "description": "This casserole is one of those dishes that was pretty popular in the 80’s. It combines convenience foods with favorite Chinese takeout flavors to create a very American style casserole. This dish, often associated with **American-Chinese cuisine**, is based on canned **cream of chicken soup** and **chicken and rice soup**. The main components are cooked diced **chicken**, finely diced vegetables like **celery, onion, and carrots**, along with **water chestnuts and pimentos**, all mixed with **chow mein noodles** and baked until bubbly. **Cuisine: American-Chinese.**",
+    "ingredients": "3 tablespoons salted butter, 2 stalks celery (finely diced), ½ onion (finely diced), 2 carrots (finely diced), 2 cloves garlic (minced), 2 tablespoons diced pimentos, 8 oz water chestnuts (drained and chopped), 10.5 oz cream of chicken soup, 10.5 oz chicken and rice soup, ½ can milk, 2 teaspoons pepper, 2 teaspoons low sodium soy sauce, 2½ cups cooked diced chicken, 1 cup chow mein noodles; Topping: 1 cup chow mein noodles, sliced green onions",
+    "image_file": "new_image/chow-mein-noodle-casserole.jpg",
+    "image_url": "https://www.thecountrycook.net/wp-content/uploads/2023/02/Chicken-Chow-Mein-Casserole-process-2.jpg"
+  },
+  {
+    "title": "Croissant",
+    "description": "A classic **French pastry** made from laminated **yeast dough** layered with **butter**, then rolled and baked until golden brown, crisp on the outside and soft and flaky on the inside. The dough requires **strong white flour, salt, sugar, and fast-action dried yeast**. The signature flaky texture comes from the layers of butter incorporated into the dough. **Cuisine: French.**",
+    "ingredients": "500g strong white flour, extra flour for dusting, 1½ tsp salt, 50g sugar, 2 x 7g fast-action dried yeast sachets, oil for greasing, 300g butter (room temperature), 1 egg (beaten)",
+    "image_file": "new_image/croissant.jpg",
+    "image_url": "https://images.immediate.co.uk/production/volatile/sites/30/2020/08/croissants_0-9efd0ea.jpg?quality=90&webp=true&resize=440,400"
+  },
+  {
+    "title": "Crème Brûlée",
+    "description": "Crème brûlée is a rich and creamy chilled custard topped with a layer of hardened caramelized **brown sugar** that cracks when you tap it with a spoon. This delicate **French dessert** is essentially a custard made from rich ingredients like **heavy cream** and **egg yolks**, flavored with **vanilla extract**, and finished by torching the sugar topping. **Cuisine: French.**",
+    "ingredients": "6 egg yolks, 6 tablespoons white sugar (divided), ½ teaspoon vanilla extract, 2½ cups heavy cream, 2 tablespoons brown sugar",
+    "image_file": "new_image/crème-brûlée.jpg",
+    "image_url": "https://www.allrecipes.com/thmb/gUVm_4gTj9FE0GIqCxCLlIL2POY=/0x512/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/19165-creme-brulee-DDMFS-4x3-87812f93c6bf43829e4f68dc598e7563.jpg"
+  },
+  {
+    "title": "Instant Pot Thai-Style Green Curry Chicken",
+    "description": "Make this Instant Pot Thai Green Curry Chicken Recipe (Gang Kiew Wan Gai) and excite your taste buds with rich & smooth curry. This classic **Thai cuisine** dish features tender **chicken quarters** cooked in a flavorful sauce based on **Thai green curry paste** and creamy **coconut milk**. The flavor profile is enhanced by **fish sauce, palm sugar**, aromatic **kaffir lime leaves, Thai basil**, garlic, and shallots. Optional vegetables include Thai eggplants and bamboo shoots. **Cuisine: Thai.**",
+    "ingredients": "4 chicken quarters (~3.5 lb), 1 tablespoon coconut oil, 2.5–3 tablespoons Thai green curry paste, 4 cloves garlic (crushed), 1 shallot (roughly chopped), 2 tablespoons fish sauce, 2/3 cup coconut milk, ¼ cup unsalted chicken stock (optional), 1–2 tablespoons palm sugar, 3 kaffir lime leaves, Thai basil leaves; Optional: Thai eggplants (halved), bamboo shoots (sliced), spinach, red bell pepper",
+    "image_file": "new_image/instant-pot-thai-style-green-curry-chicken.jpg",
+    "image_url": "https://www.pressurecookrecipes.com/wp-content/uploads/2017/01/amy-jacky-thai-food-820x556.jpg"
+  },
+  {
+    "title": "Kimchi",
+    "description": "Kimchi is a traditional side dish from **Korean cuisine** made from salted and fermented vegetables, most commonly **Napa cabbage**. The fermentation process is achieved by seasoning the vegetables with a mixture of ingredients, including a porridge made of **sweet rice flour** and sugar, and a spicy paste made from **gochugaru** (Korean chili flakes), **garlic, ginger, onion, fish sauce, and fermented salted shrimp**. Vegetables like **Korean radish, carrot, and green onions** are also key components. **Cuisine: Korean.**",
+    "ingredients": "Napa cabbage (6 lb), ½ cup kosher salt; Porridge: 2 cups water, 2 tablespoons sweet rice flour, 2 tablespoons sugar; Vegetables: Korean radish, carrot, green onions, Asian chives (optional), water dropwort (optional); Seasonings: garlic, ginger, onion, fish sauce, fermented salted shrimp, gochugaru",
+    "image_file": "new_image/kimchi.jpg",
+    "image_url": "https://www.maangchi.com/wp-content/uploads/2014/06/whole-cabbage-kimchi-590x466.jpg"
+  },
+  {
+    "title": "Kung Pao Chicken",
+    "description": "Kung pao chicken exists both in the traditional Chinese repertoire and Americanized takeout menus alike. This spicy, stir-fried dish from **Sichuan/Chinese cuisine** features marinated **chicken breast** pieces, crunchy **peanuts**, and intense flavors from **dried red chilies** and **Sichuan peppercorn powder**. The savory sauce base is made from **light and dark soy sauce, rice vinegar, sugar**, and thickened with cornstarch, and it is stir-fried with **garlic and ginger**. **Cuisine: Chinese.**",
+    "ingredients": "Peanuts: vegetable oil, raw peanuts; Chicken marinade: chicken breast, vegetable oil, cornstarch, shaoxing wine, salt, white pepper; Sauce: light soy sauce, dark soy sauce, rice vinegar, sugar, water, cornstarch; Others: oil, garlic, ginger, dried red chilies, Sichuan peppercorn powder, scallions",
+    "image_file": "new_image/kung-pao-chicken.jpg",
+    "image_url": "https://thewoksoflife.com/wp-content/uploads/2019/05/kung-pao-chicken-11.jpg"
+  },
+  {
+    "title": "Lasagna",
+    "description": "Lasagna is a type of wide pasta layered with cheese, sauces, and ingredients such as meat or vegetables. This classic dish from **Italian cuisine** is built with layers of **lasagna noodles**, a hearty meat sauce made with **ground pork and ground beef**, tomatoes, and spices. It is filled with a creamy cheese mixture typically featuring **cottage cheese** (or ricotta), **Parmesan cheese**, and **eggs**, topped with shredded **mozzarella cheese** and baked. **Cuisine: Italian.**",
+    "ingredients": "½ lb ground pork, ½ lb lean ground beef, minced onion, crushed tomatoes, tomato sauce, fresh parsley, garlic, dried basil, salt, dried oregano, sugar, lasagna noodles, cottage cheese, Parmesan cheese, eggs, black pepper, shredded mozzarella cheese",
+    "image_file": "new_image/lasagna.jpg",
+    "image_url": "https://www.allrecipes.com/thmb/Ttvrit89s75HiyqwgTVSBwybIaQ=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/AR-19344-Homemade-Lasagna-beauty-4x3-450e3ec3bc454e4a805443bee77c5be8.jpg"
+  }
+
+  
+
+ 
+
+ 
+]

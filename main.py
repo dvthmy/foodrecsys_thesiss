@@ -53,24 +53,8 @@ def create_app() -> FastAPI:
         # to avoid first-request latency and lazy-init edge cases.
         _ = get_processor()
 
-    # Add root route
-    @app.get("/")
-    async def index():
-        return {
-            "name": "Food Recommendation System",
-            "version": "0.1.0",
-            "description": "API for extracting ingredients from dish images using Gemma 3",
-            "docs": "/docs",
-            "endpoints": {
-                "health": "/api/v1/health",
-                "upload": "POST /api/v1/dishes/upload",
-                "process": "POST /api/v1/dishes/process",
-                "upload_and_process": "POST /api/v1/dishes/upload-and-process",
-                "job_status": "GET /api/v1/jobs/{job_id}/status",
-                "get_dish": "GET /api/v1/dishes/{dish_id}",
-                "get_ingredients": "GET /api/v1/ingredients",
-            },
-        }
+   
+    
 
     return app
 

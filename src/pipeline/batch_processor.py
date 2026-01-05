@@ -39,6 +39,7 @@ class ProcessingResult:
     success: bool
     dish_id: str | None = None
     dish_name: str | None = None
+    description: str | None = None
     ingredients: list[str] = field(default_factory=list)
     image_embedding: list[float] | None = None
     error: str | None = None
@@ -169,6 +170,7 @@ class BatchJob:
                     "success": v.success,
                     "dish_id": v.dish_id,
                     "dish_name": v.dish_name,
+                    "description": v.description,
                     "ingredients": v.ingredients,
                     "has_embedding": v.image_embedding is not None,
                     "error": v.error,
@@ -331,6 +333,7 @@ class BatchProcessor:
                 success=True,
                 dish_id=dish_id,
                 dish_name=final_dish_name,
+                description=description,
                 ingredients=ingredients,
                 image_embedding=image_embedding,
                 temp_path=temp_path,
@@ -764,6 +767,6 @@ def get_processor() -> BatchProcessor:
     with _processor_lock:
         if _processor is None:
             # Preload Gemma during setup so the first extraction call doesn't fail.
-            extractor = get_gemma_extractor(preload=True)
+            extractor = get_gemma_extractor(preload=False)
             _processor = BatchProcessor(extractor=extractor)
         return _processor

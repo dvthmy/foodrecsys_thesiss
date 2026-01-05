@@ -37,6 +37,7 @@ from src.visualization.similarity import (
 )
 from src.visualization.recommendation_page import render_recommendations_page
 from src.visualization.upload_page import render_upload_page
+from src.visualization.user_profile_page import render_user_profile_page
 
 
 # Page configuration
@@ -434,18 +435,21 @@ def main():
 
     page = st.sidebar.radio(
         "Page",
-        options=["Upload & Process", "Pending Ingredients", "Dish Recommendations", "Dish Similarity"],
-        index=3,
+        options=["Dish Recommendations", "User Profile", "Upload & Process", "Pending Ingredients", "Dish Similarity"],
+        index=0,
     )
 
-    if page == "Upload & Process":
+    if page == "Dish Recommendations":
+        render_recommendations_page(api_base_url)
+        return
+    elif page == "User Profile":
+        render_user_profile_page(api_base_url)
+        return
+    elif page == "Upload & Process":
         render_upload_page(api_base_url)
         return
     elif page == "Pending Ingredients":
         render_pending_ingredients_page(api_base_url)
-        return
-    elif page == "Dish Recommendations":
-        render_recommendations_page(api_base_url)
         return
 
     st.title("🍽️ Dish Similarity Matrix")
