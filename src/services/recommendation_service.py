@@ -45,8 +45,26 @@ class DishRecommendation:
     predicted_score: float
     description: str | None = None
     ingredients: list[str] = field(default_factory=list)
+    image_url: str | None = None
     recommender_count: int = 0
     reason: str = "collaborative_filtering"
+
+
+@dataclass
+class ExcludedDish:
+    """A dish excluded by dietary restrictions."""
+    
+    dish_id: str
+    name: str
+    violations: list[dict] = field(default_factory=list)  # [{ingredient, restriction}]
+
+
+@dataclass
+class RecommendationResult:
+    """Result containing recommendations and excluded dishes."""
+    
+    recommendations: list[DishRecommendation]
+    excluded_dishes: list[ExcludedDish] = field(default_factory=list)
 
 
 class RecommendationService:
@@ -298,7 +316,7 @@ class RecommendationService:
         k: int = 3,
         apply_dietary_filter: bool = True,
         metric: str = "cosine",  
-    ) -> list[DishRecommendation]:
+    ) -> RecommendationResult:
         """Recommend dishes for a user using collaborative filtering (Cosine similarity).
 
         For users with few ratings (cold start), falls back to popular dishes
@@ -311,7 +329,7 @@ class RecommendationService:
             metric: Deprecated, only Cosine similarity is used.
 
         Returns:
-            List of DishRecommendation objects.
+            RecommendationResult with recommendations and excluded dishes.
         """
         # Check for cold start
         rating_count = self.get_user_rating_count(user_id)
@@ -335,86 +353,13 @@ class RecommendationService:
             apply_dietary_filter=apply_dietary_filter,
         )
 
-    def recommend_image_by_image(
-        self,
-        user_id: str,
-        k: int = 3,
-        apply_dietary_filter: bool = True,
-    ) -> list[DishRecommendation]:
-        """Recommend dishes using image-based similarity (CLIP embeddings).
-
-        Uses CLIP image embeddings to find dishes visually similar to what the user likes.
-
-        Args:
-            user_id: Target user ID.
-            k: Maximum number of recommendations.
-            apply_dietary_filter: Whether to filter by dietary restrictions.
-
-        Returns:
-            List of DishRecommendation objects.
-        """
-        # 1. Get image embeddings of dishes liked by user
-        liked_embeddings = self.neo4j.get_user_liked_dish_embeddings(user_id, min_rating=4)
-        
-        if not liked_embeddings:
-            logging.info("No liked dishes with image embeddings found for %s", user_id)
-            return []
-
-        # 2. Compute user profile vector (mean of liked dish image embeddings)
-        user_profile = np.mean(liked_embeddings, axis=0).tolist()
-
-        # 3. Find similar dishes using vector search on image embeddings
-        # We fetch more candidates to allow for filtering
-        raw_recs = self.neo4j.find_similar_dishes_by_embedding(
-            embedding=user_profile,
-            k=k * 3,
-            threshold=0.0, # Return top k regardless of threshold
-        )
-        
-        # Filter out dishes the user has already rated
-        rated_ids = self.neo4j.get_rated_dish_ids(user_id)
-        raw_recs = [d for d in raw_recs if d["dish_id"] not in rated_ids]
-
-        if not raw_recs:
-            logging.info("No image-based recommendations found for %s", user_id)
-            return []
-
-        # Apply dietary restriction filter
-        if apply_dietary_filter:
-            restrictions = self.neo4j.get_user_dietary_restrictions(user_id)
-            if restrictions:
-                candidate_dish_ids = [d["dish_id"] for d in raw_recs]
-                safe_dish_ids = set(
-                    self.neo4j.filter_dishes_by_restrictions(
-                        dish_ids=candidate_dish_ids,
-                        restriction_names=restrictions,
-                    )
-                )
-                raw_recs = [d for d in raw_recs if d["dish_id"] in safe_dish_ids]
-
-        recommendations = []
-        for dish in raw_recs[:k]:
-            recommendations.append(
-                DishRecommendation(
-                    dish_id=dish["dish_id"],
-                    name=dish["name"],
-                    predicted_score=round(dish["score"], 3),
-                    description=dish.get("description"),
-                    ingredients=dish.get("ingredients", []),
-                    recommender_count=0,
-                    reason="image_based",
-                )
-            )
-
-        return recommendations
-
     def recommend_content_based(
         self,
         user_id: str,
         k: int = 3,
         apply_dietary_filter: bool = True,
         metric: str = "jaccard",
-    ) -> list[DishRecommendation]:
+    ) -> RecommendationResult:
         """Recommend dishes using content-based filtering.
 
         Args:
@@ -426,8 +371,10 @@ class RecommendationService:
                 - 'ingredient_embedding': Semantic similarity using Gemma ingredient embeddings + TF-IDF aggregation
 
         Returns:
-            List of DishRecommendation objects.
+            RecommendationResult with recommendations and excluded dishes.
         """
+        excluded_dishes: list[ExcludedDish] = []
+        
         if metric == "ingredient_embedding":
             # Ensure aggregator is fitted
             self._ensure_aggregator_fitted()
@@ -439,7 +386,7 @@ class RecommendationService:
             
             if not liked_dishes:
                 logging.info("No liked dishes with ingredient embeddings found for %s", user_id)
-                return []
+                return RecommendationResult(recommendations=[], excluded_dishes=[])
             
             # 2. Aggregate ingredient embeddings for each liked dish to create dish embeddings
             dish_embeddings = []
@@ -463,7 +410,7 @@ class RecommendationService:
             
             if not dish_embeddings:
                 logging.info("No valid dish embeddings computed for %s", user_id)
-                return []
+                return RecommendationResult(recommendations=[], excluded_dishes=[])
             
             # 3. Compute user profile vector (mean of aggregated dish embeddings)
             user_profile = np.array(np.mean(dish_embeddings, axis=0))
@@ -476,7 +423,7 @@ class RecommendationService:
             
             if not candidate_dishes:
                 logging.info("No candidate dishes found for %s", user_id)
-                return []
+                return RecommendationResult(recommendations=[], excluded_dishes=[])
             
             # 5. Compute similarity scores in Python
             similarities = []
@@ -505,6 +452,7 @@ class RecommendationService:
                             "name": dish["name"],
                             "description": dish.get("description"),
                             "ingredients": dish.get("ingredients", []),
+                            "image_url": dish.get("image_url"),
                             "score": similarity
                         })
             
@@ -522,20 +470,31 @@ class RecommendationService:
 
         if not raw_recs:
             logging.info("No content-based recommendations found for %s", user_id)
-            return []
+            return RecommendationResult(recommendations=[], excluded_dishes=[])
 
-        # Apply dietary restriction filter
+        # Apply dietary restriction filter and track excluded dishes
         if apply_dietary_filter:
             restrictions = self.neo4j.get_user_dietary_restrictions(user_id)
             if restrictions:
                 candidate_dish_ids = [d["dish_id"] for d in raw_recs]
-                safe_dish_ids = set(
-                    self.neo4j.filter_dishes_by_restrictions(
-                        dish_ids=candidate_dish_ids,
-                        restriction_names=restrictions,
-                    )
+                
+                # Get excluded dishes with reasons BEFORE filtering
+                excluded_info = self.neo4j.get_excluded_dishes_with_reasons(
+                    dish_ids=candidate_dish_ids,
+                    restriction_names=restrictions,
                 )
-                raw_recs = [d for d in raw_recs if d["dish_id"] in safe_dish_ids]
+                excluded_dishes = [
+                    ExcludedDish(
+                        dish_id=ex["dish_id"],
+                        name=ex["name"],
+                        violations=ex.get("violations", []),
+                    )
+                    for ex in excluded_info
+                ]
+                
+                # Filter out excluded dishes
+                excluded_dish_ids = {ex.dish_id for ex in excluded_dishes}
+                raw_recs = [d for d in raw_recs if d["dish_id"] not in excluded_dish_ids]
 
         recommendations = []
         for dish in raw_recs[:k]:
@@ -546,12 +505,16 @@ class RecommendationService:
                     predicted_score=round(dish["score"], 3),
                     description=dish.get("description"),
                     ingredients=dish.get("ingredients", []),
+                    image_url=dish.get("image_url"),
                     recommender_count=0,
                     reason=f"content_based_{metric}",
                 )
             )
 
-        return recommendations
+        return RecommendationResult(
+            recommendations=recommendations,
+            excluded_dishes=excluded_dishes,
+        )
     
 
     def _recommend_popular_dishes(
@@ -559,7 +522,7 @@ class RecommendationService:
         user_id: str,
         k: int = 3,
         apply_dietary_filter: bool = True,
-    ) -> list[DishRecommendation]:
+    ) -> RecommendationResult:
         """Recommend popular dishes for cold start users.
 
         Args:
@@ -568,36 +531,53 @@ class RecommendationService:
             apply_dietary_filter: Whether to filter by dietary restrictions.
 
         Returns:
-            List of popular DishRecommendation objects.
+            RecommendationResult with recommendations and excluded dishes.
         """
         # Get user's dietary restrictions
         restrictions = []
+        excluded_dishes: list[ExcludedDish] = []
+        
         if apply_dietary_filter:
             restrictions = self.neo4j.get_user_dietary_restrictions(user_id)
 
-        # Get popular dishes filtered by restrictions
-        if restrictions:
-            popular = self.neo4j.get_popular_dishes_with_restriction_filter(
-                restriction_names=restrictions,
-                limit=k * 5,  # Get extra in case some are already rated
-                min_ratings=1,
-            )
-        else:
-            popular = self.neo4j.get_popular_dishes(
-                limit=k * 5,
-                min_ratings=1,
-            )
+        # Get ALL popular dishes first (without filtering)
+        all_popular = self.neo4j.get_popular_dishes(
+            limit=k * 5,
+            min_ratings=1,
+        )
 
         # Get dishes user already rated to exclude
         user_ratings = self.neo4j.get_user_ratings(user_id)
         rated_dish_ids = {r["dish_id"] for r in user_ratings}
+        
+        # Filter out rated dishes
+        all_popular = [d for d in all_popular if d["dish_id"] not in rated_dish_ids]
+        
+        # Track excluded dishes if restrictions exist
+        if restrictions and all_popular:
+            candidate_dish_ids = [d["dish_id"] for d in all_popular]
+            
+            # Get excluded dishes with reasons
+            excluded_info = self.neo4j.get_excluded_dishes_with_reasons(
+                dish_ids=candidate_dish_ids,
+                restriction_names=restrictions,
+            )
+            excluded_dishes = [
+                ExcludedDish(
+                    dish_id=ex["dish_id"],
+                    name=ex["name"],
+                    violations=ex.get("violations", []),
+                )
+                for ex in excluded_info
+            ]
+            
+            # Filter out excluded dishes
+            excluded_dish_ids = {ex.dish_id for ex in excluded_dishes}
+            all_popular = [d for d in all_popular if d["dish_id"] not in excluded_dish_ids]
 
         recommendations = []
-        logger.info("Found %d popular dishes for fallback recommendation", len(popular))
-        for dish in popular:
-            if dish["dish_id"] in rated_dish_ids:
-                continue
-
+        logger.info("Found %d popular dishes for fallback recommendation", len(all_popular))
+        for dish in all_popular:
             recommendations.append(
                 DishRecommendation(
                     dish_id=dish["dish_id"],
@@ -605,6 +585,7 @@ class RecommendationService:
                     predicted_score=float(dish["avg_rating"]),
                     description=dish.get("description"),
                     ingredients=dish.get("ingredients", []),
+                    image_url=dish.get("image_url"),
                     recommender_count=int(dish["rating_count"]),
                     reason="popular_dish",
                 )
@@ -613,14 +594,17 @@ class RecommendationService:
             if len(recommendations) >= k:
                 break
 
-        return recommendations
+        return RecommendationResult(
+            recommendations=recommendations,
+            excluded_dishes=excluded_dishes,
+        )
 
     def _recommend_collaborative(
         self,
         user_id: str,
         k: int = 3,
         apply_dietary_filter: bool = True,
-    ) -> list[DishRecommendation]:
+    ) -> RecommendationResult:
         """Recommend dishes using user-based collaborative filtering (Cosine similarity).
 
         Args:
@@ -629,7 +613,7 @@ class RecommendationService:
             apply_dietary_filter: Whether to filter by dietary restrictions.
 
         Returns:
-            List of DishRecommendation objects.
+            RecommendationResult with recommendations and excluded dishes.
         """
         # Find similar users using Cosine similarity
         similar_users = self.find_similar_users(
@@ -668,19 +652,33 @@ class RecommendationService:
                 apply_dietary_filter=apply_dietary_filter,
             )
 
+        # Track excluded dishes
+        excluded_dishes: list[ExcludedDish] = []
+        
         # Apply dietary restriction filter
         if apply_dietary_filter:
             restrictions = self.neo4j.get_user_dietary_restrictions(user_id)
             if restrictions:
                 candidate_dish_ids = [d["dish_id"] for d in candidate_dishes]
-                safe_dish_ids = set(
-                    self.neo4j.filter_dishes_by_restrictions(
-                        dish_ids=candidate_dish_ids,
-                        restriction_names=restrictions,
-                    )
+                
+                # Get excluded dishes with reasons BEFORE filtering
+                excluded_info = self.neo4j.get_excluded_dishes_with_reasons(
+                    dish_ids=candidate_dish_ids,
+                    restriction_names=restrictions,
                 )
+                excluded_dishes = [
+                    ExcludedDish(
+                        dish_id=ex["dish_id"],
+                        name=ex["name"],
+                        violations=ex.get("violations", []),
+                    )
+                    for ex in excluded_info
+                ]
+                
+                # Filter out excluded dishes
+                excluded_dish_ids = {ex.dish_id for ex in excluded_dishes}
                 candidate_dishes = [
-                    d for d in candidate_dishes if d["dish_id"] in safe_dish_ids
+                    d for d in candidate_dishes if d["dish_id"] not in excluded_dish_ids
                 ]
 
         # Compute weighted predicted scores
@@ -715,6 +713,7 @@ class RecommendationService:
                     predicted_score=round(predicted_score, 2),
                     description=dish.get("description"),
                     ingredients=dish.get("ingredients", []),
+                    image_url=dish.get("image_url"),
                     recommender_count=rater_count,
                     reason="collaborative_filtering",
                 )
@@ -723,7 +722,10 @@ class RecommendationService:
         # Sort by predicted score descending
         recommendations.sort(key=lambda x: x.predicted_score, reverse=True)
 
-        return recommendations[:k]
+        return RecommendationResult(
+            recommendations=recommendations[:k],
+            excluded_dishes=excluded_dishes,
+        )
 
 
 # Global service instance

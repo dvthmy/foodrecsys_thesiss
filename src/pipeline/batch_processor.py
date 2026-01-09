@@ -20,6 +20,7 @@ from src.services.gemma_extractor import GemmaExtractor, get_gemma_extractor
 from src.services.neo4j_service import Neo4jService
 from src.services.clip_embedder import CLIPEmbedder, get_clip_embedder
 from src.services.ingredient_canonicalizer import IngredientCanonicalizer, get_canonicalizer
+from src.services.file_storage import get_file_storage_service
 
 class ProcessingStatus(Enum):
     """Status of a batch processing job."""
@@ -317,13 +318,32 @@ class BatchProcessor:
             # Generate dish_id
             dish_id = str(uuid.uuid4())
 
-            # Step 3: Store in Neo4j with embedding
+            # Step 3: Save image permanently
+            image_url = None
+            if temp_path and os.path.exists(temp_path):
+                try:
+                    file_storage = get_file_storage_service()
+                    # Get original filename from temp_path
+                    original_filename = os.path.basename(temp_path)
+                    with open(temp_path, 'rb') as f:
+                        image_url = file_storage.save_dish_image(
+                            file=f,
+                            dish_id=dish_id,
+                            original_filename=original_filename,
+                            dish_name=final_dish_name,  # Include dish name in filename
+                        )
+                    logging.info("Saved image permanently: %s", image_url)
+                except Exception as e:
+                    logging.warning("Failed to save image permanently: %s", e)
+                    image_url = None
+
+            # Step 4: Store in Neo4j with embedding
             self.neo4j.merge_dish_with_ingredients(
                 dish_id=dish_id,
                 name=final_dish_name,
                 ingredients=ingredients,
                 description=description,
-                image_url=temp_path,
+                image_url=image_url,
                 image_embedding=image_embedding,
                 country=cuisine,
             )

@@ -11,6 +11,9 @@ from dotenv import load_dotenv
 # Load environment variables from .env file
 load_dotenv()
 
+# Project root directory (where this config file's parent's parent is)
+PROJECT_ROOT = Path(__file__).parent.parent.resolve()
+
 
 class Config:
     """Application configuration loaded from environment variables."""
@@ -32,6 +35,8 @@ class Config:
     # File Upload Configuration
     MAX_CONTENT_LENGTH: int = int(os.getenv("MAX_CONTENT_LENGTH", str(16 * 1024 * 1024)))  # 16MB
     TEMP_UPLOAD_DIR: Path = Path(os.getenv("TEMP_UPLOAD_DIR", "/tmp/food-recsys/uploads"))
+    # Permanent storage - use absolute path from PROJECT_ROOT
+    UPLOADS_DIR: Path = PROJECT_ROOT / os.getenv("UPLOADS_DIR", "uploads")
     ALLOWED_EXTENSIONS: set[str] = {"png", "jpg", "jpeg", "webp", "gif"}
 
     # Batch Processing Configuration
@@ -39,7 +44,7 @@ class Config:
 
     # Ingredient Canonicalization Configuration
     SIMILARITY_THRESHOLD_HIGH: float = float(os.getenv("SIMILARITY_THRESHOLD_HIGH", "0.8"))
-    SIMILARITY_THRESHOLD_LOW: float = float(os.getenv("SIMILARITY_THRESHOLD_LOW", "0.6"))
+    SIMILARITY_THRESHOLD_LOW: float = float(os.getenv("SIMILARITY_THRESHOLD_LOW", "0.7"))
     CANONICAL_TOP_K: int = int(os.getenv("CANONICAL_TOP_K", "3"))
 
     @classmethod
@@ -60,6 +65,11 @@ class Config:
     def ensure_temp_dir(cls) -> None:
         """Ensure the temporary upload directory exists."""
         cls.TEMP_UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+    @classmethod
+    def ensure_uploads_dir(cls) -> None:
+        """Ensure the permanent uploads directory exists."""
+        cls.UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
 
 # Create singleton config instance

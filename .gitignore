@@ -12,3 +12,8 @@ wheels/
 food-recsys.log
 *.csv
 users_survey.json
+
+# Model and upload folders
+models/
+uploads/
+model/

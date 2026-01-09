@@ -177,6 +177,10 @@ class PendingIngredientsResponse(BaseModel):
 class ApproveIngredientRequest(BaseModel):
     """Request to approve a pending ingredient."""
 
+    new_name: str | None = Field(
+        default=None,
+        description="Optional new name for the ingredient. If provided, creates a new canonical ingredient with this name instead of using the pending ingredient's name.",
+    )
     suited_for: list[str] = Field(
         default_factory=list,
         description="Dietary restrictions this ingredient is suited for (creates SUITED_FOR relationships)",
@@ -227,6 +231,8 @@ class UserRating(BaseModel):
     dish_name: str
     dish_id: str | None = None
     score: int = Field(ge=1, le=5, description="Rating score from 1 to 5")
+    image_url: str | None = None
+    description: str | None = None
 
 
 class CreateRatingRequest(BaseModel):
@@ -321,6 +327,7 @@ class DishRecommendationResponse(BaseModel):
     predicted_score: float = Field(description="Predicted rating score (1-5)")
     description: str | None = None
     ingredients: list[str] = Field(default_factory=list)
+    image_url: str | None = None
     recommender_count: int = Field(
         default=0,
         description="Number of similar users who rated this dish",
@@ -343,6 +350,14 @@ class SimilarUserResponse(BaseModel):
     )
 
 
+class ExcludedDishItem(BaseModel):
+    """A dish excluded by dietary restrictions (inline for recommendations)."""
+
+    dish_id: str
+    name: str
+    violations: list[dict] = Field(default_factory=list)  # [{ingredient: str, restriction: str}]
+
+
 class RecommendationsResponse(BaseModel):
     """Response from recommendations endpoint."""
 
@@ -351,6 +366,10 @@ class RecommendationsResponse(BaseModel):
     count: int
     method: str = Field(
         description="Method used: 'collaborative_filtering' or 'popular_fallback'",
+    )
+    excluded_dishes: list[ExcludedDishItem] = Field(
+        default_factory=list,
+        description="Dishes that were candidates but excluded due to dietary restrictions",
     )
 
 
@@ -598,6 +617,77 @@ async def get_dish(dish_id: str) -> dict:
 
 
 @router.post(
+    "/dishes/{dish_id}/image",
+    responses={404: {"model": ErrorResponse}, 400: {"model": ErrorResponse}},
+)
+async def upload_dish_image(
+    dish_id: str,
+    image: Annotated[UploadFile, File(description="Image file for the dish")],
+) -> dict:
+    """Upload an image for an existing dish.
+
+    Args:
+        dish_id: The dish identifier.
+        image: The image file to upload.
+
+    Returns:
+        Updated dish information with image_url.
+    """
+    if not image.filename:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={"error": "No image provided", "code": "NO_IMAGE"},
+        )
+
+    if not allowed_file(image.filename):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={
+                "error": f"Invalid file type. Allowed: {', '.join(config.ALLOWED_EXTENSIONS)}",
+                "code": "INVALID_FILE_TYPE",
+            },
+        )
+
+    try:
+        # Check if dish exists
+        processor = get_processor()
+        dish = processor.neo4j.get_dish_by_id(dish_id)
+        if dish is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail={"error": "Dish not found", "code": "DISH_NOT_FOUND"},
+            )
+
+        # Save image permanently
+        from src.services.file_storage import get_file_storage_service
+        file_storage = get_file_storage_service()
+        image_url = file_storage.save_dish_image(
+            file=image.file,
+            dish_id=dish_id,
+            original_filename=image.filename,
+            dish_name=dish.get("name"),  # Include dish name in filename
+        )
+
+        # Update dish in database
+        updated_dish = processor.neo4j.update_dish_image(dish_id, image_url)
+
+        return {
+            "success": True,
+            "message": f"Image uploaded successfully for dish '{dish['name']}'",
+            "dish_id": dish_id,
+            "image_url": image_url,
+        }
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail={"error": str(e), "code": "UPLOAD_FAILED"},
+        )
+
+
+@router.post(
     "/dishes/search-by-image",
     response_model=DishSearchResponse,
     responses={400: {"model": ErrorResponse}},
@@ -743,7 +833,24 @@ async def approve_ingredient(
         Success confirmation.
     """
     processor = get_processor()
-    result = processor.neo4j.approve_ingredient(name)
+    
+    # Handle approve with new name
+    new_embedding = None
+    if request is not None and request.new_name:
+        # Generate new embedding for the new name
+        from src.services.ingredient_embedder import get_ingredient_embedder
+        embedder = get_ingredient_embedder()
+        new_embedding = embedder.embed_ingredient(request.new_name, mode="document")
+        
+        # Approve with new name and embedding
+        result = processor.neo4j.approve_ingredient(
+            name=name,
+            new_name=request.new_name,
+            new_embedding=new_embedding,
+        )
+    else:
+        # Approve with existing name
+        result = processor.neo4j.approve_ingredient(name)
 
     if result is None:
         raise HTTPException(
@@ -756,9 +863,12 @@ async def approve_ingredient(
     missing_restrictions: list[str] = []
 
     if request is not None:
+        # Use the final ingredient name (could be new_name or original name)
+        final_ingredient_name = result["name"]
+        
         for restriction in request.suited_for:
             rel = processor.neo4j.create_ingredient_restriction_relationship(
-                ingredient_name=result["name"],
+                ingredient_name=final_ingredient_name,
                 restriction_name=restriction,
                 relationship_type="SUITED_FOR",
             )
@@ -769,7 +879,7 @@ async def approve_ingredient(
 
         for restriction in request.not_suited_for:
             rel = processor.neo4j.create_ingredient_restriction_relationship(
-                ingredient_name=result["name"],
+                ingredient_name=final_ingredient_name,
                 restriction_name=restriction,
                 relationship_type="NOT_SUITED_FOR",
             )
@@ -778,7 +888,13 @@ async def approve_ingredient(
             else:
                 not_suited_added += 1
 
-    msg = f"Ingredient '{result['name']}' is now canonical"
+    # Build message
+    if request is not None and request.new_name:
+        transferred_count = result.get("transferred_count", 0)
+        msg = f"Ingredient '{name}' approved as '{result['name']}' (canonical) with {transferred_count} dish relationships transferred"
+    else:
+        msg = f"Ingredient '{result['name']}' is now canonical"
+    
     if request is not None:
         msg += f"; restrictions linked (suited={suited_added}, not_suited={not_suited_added})"
         if missing_restrictions:
@@ -1112,6 +1228,8 @@ async def get_user(user_id: str) -> UserResponse:
                 dish_name=r["dish_name"],
                 dish_id=r.get("dish_id"),
                 score=r["score"],
+                image_url=r.get("image_url"),
+                description=r.get("description"),
             )
             for r in user.get("ratings", [])
         ],
@@ -1138,13 +1256,12 @@ async def get_recommendations(
         method: Recommendation method:
             - 'collaborative': Collaborative filtering
             - 'content_based': Content-based filtering (ingredients)
-            - 'image_based': Image-based recommendations (CLIP embeddings)
         metric: Similarity metric:
-            - For 'collaborative': 'cosine' or 'jaccard'
+            - For 'collaborative': 
             - For 'content_based': 'jaccard' or 'ingredient_embedding'
 
     Returns:
-        List of recommended dishes.
+        List of recommended dishes with excluded dishes info.
     """
     processor = get_processor()
     user = processor.neo4j.get_user_by_id(user_id)
@@ -1163,19 +1280,15 @@ async def get_recommendations(
         if metric not in ["jaccard", "ingredient_embedding"]:
             metric = "jaccard" # Default for content-based
             
-        recs = rec_service.recommend_content_based(user_id=user_id, k=limit, metric=metric)
+        result = rec_service.recommend_content_based(user_id=user_id, k=limit, metric=metric)
         method_used = f"content_based_{metric}"
-    elif method == "image_based":
-        # Image-based recommendations using CLIP image embeddings
-        recs = rec_service.recommend_image_by_image(user_id=user_id, k=limit)
-        method_used = "image_based"
     else:
         # For collaborative, only use cosine similarity on user vectors
         metric = "cosine"  # Only Cosine for CF
             
-        recs = rec_service.recommend_dishes(user_id=user_id, k=limit, metric=metric)
+        result = rec_service.recommend_dishes(user_id=user_id, k=limit, metric=metric)
         # Check if it fell back to popular
-        if recs and recs[0].reason == "popular_dish":
+        if result.recommendations and result.recommendations[0].reason == "popular_dish":
             method_used = "popular_fallback"
         else:
             method_used = f"collaborative_filtering_{metric}"
@@ -1189,13 +1302,22 @@ async def get_recommendations(
                 predicted_score=r.predicted_score,
                 description=r.description,
                 ingredients=r.ingredients,
+                image_url=r.image_url if hasattr(r, 'image_url') else None,
                 recommender_count=r.recommender_count,
                 reason=r.reason,
             )
-            for r in recs
+            for r in result.recommendations
         ],
-        count=len(recs),
+        count=len(result.recommendations),
         method=method_used,
+        excluded_dishes=[
+            ExcludedDishItem(
+                dish_id=ex.dish_id,
+                name=ex.name,
+                violations=ex.violations,
+            )
+            for ex in result.excluded_dishes
+        ],
     )
 
 
@@ -1225,6 +1347,7 @@ class ExcludedDishesResponse(BaseModel):
 async def get_excluded_dishes(
     user_id: str,
     limit: int = 10,
+    dish_ids: str | None = None,
 ) -> ExcludedDishesResponse:
     """Get dishes excluded by user's dietary restrictions.
 
@@ -1234,6 +1357,8 @@ async def get_excluded_dishes(
     Args:
         user_id: The user identifier.
         limit: Maximum number of excluded dishes to return.
+        dish_ids: Optional comma-separated dish IDs to check. If provided,
+                  checks these specific dishes instead of popular dishes.
 
     Returns:
         List of excluded dishes with reasons (violating ingredients).
@@ -1255,11 +1380,16 @@ async def get_excluded_dishes(
             count=0,
         )
 
-    # Get candidate dishes (popular dishes that user hasn't rated)
-    popular_dishes = processor.neo4j.get_popular_dishes(limit=limit * 3, min_ratings=1)
-    user_ratings = processor.neo4j.get_user_ratings(user_id)
-    rated_ids = {r["dish_id"] for r in user_ratings}
-    candidate_ids = [d["dish_id"] for d in popular_dishes if d["dish_id"] not in rated_ids][:limit * 2]
+    # Determine candidate dishes to check
+    if dish_ids:
+        # Check specific dishes provided by caller
+        candidate_ids = [d.strip() for d in dish_ids.split(",") if d.strip()]
+    else:
+        # Default behavior: check popular dishes that user hasn't rated
+        popular_dishes = processor.neo4j.get_popular_dishes(limit=limit * 3, min_ratings=1)
+        user_ratings = processor.neo4j.get_user_ratings(user_id)
+        rated_ids = {r["dish_id"] for r in user_ratings}
+        candidate_ids = [d["dish_id"] for d in popular_dishes if d["dish_id"] not in rated_ids][:limit * 2]
 
     # Get excluded dishes with reasons
     excluded = processor.neo4j.get_excluded_dishes_with_reasons(

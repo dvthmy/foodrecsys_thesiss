@@ -12,6 +12,7 @@ import sys
 
 import uvicorn
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 from src.config import config
 from src.api.routes import router
@@ -46,6 +47,9 @@ def create_app() -> FastAPI:
 
     # Include API router
     app.include_router(router)
+
+    # Mount static files for dish images
+    app.mount("/uploads", StaticFiles(directory="uploads"), name="uploads")
 
     @app.on_event("startup")
     async def _warmup_models() -> None:
@@ -180,8 +184,9 @@ def run_server(isReload=False) -> None:
         print(f"Warning: Missing configuration: {', '.join(missing)}")
         print("Some features may not work correctly.")
 
-    # Ensure temp directory exists
+    # Ensure temp and uploads directories exist
     config.ensure_temp_dir()
+    config.ensure_uploads_dir()
 
     uvicorn.run(
         "main:create_app",

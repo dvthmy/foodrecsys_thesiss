@@ -80,13 +80,19 @@ def api_approve_ingredient(
     name: str,
     suited_for: list[str] | None = None,
     not_suited_for: list[str] | None = None,
+    new_name: str | None = None,
 ) -> dict:
+    """Approve a pending ingredient, optionally with a custom name."""
+    payload = {
+        "suited_for": suited_for or [],
+        "not_suited_for": not_suited_for or [],
+    }
+    if new_name:
+        payload["new_name"] = new_name
+    
     resp = requests.post(
         f"{api_base_url.rstrip('/')}/ingredients/{quote(name)}/approve",
-        json={
-            "suited_for": suited_for or [],
-            "not_suited_for": not_suited_for or [],
-        },
+        json=payload,
         timeout=30,
     )
     resp.raise_for_status()
@@ -193,12 +199,26 @@ def render_pending_ingredients_page(api_base_url: str) -> None:
         st.subheader("✅ Approve")
         st.caption("Marks the ingredient as canonical and optionally links dietary restrictions.")
 
-        suited_for = st.multiselect(
-            "SUITED_FOR restrictions",
-            options=restriction_names,
-            default=[],
-            help="Select restrictions this ingredient is suitable for (creates SUITED_FOR relationships)",
+        # Option to use custom name
+        use_custom_name = st.checkbox(
+            "Use custom name",
+            help="If checked, you can specify a new name for this ingredient. A new embedding will be generated for the new name."
         )
+        
+        custom_name = None
+        if use_custom_name:
+            custom_name = st.text_input(
+                "Custom ingredient name",
+                value="",
+                help="Enter a new name for this ingredient. The old name will be replaced and a new embedding will be generated.",
+                placeholder="e.g., pork"
+            )
+            if custom_name:
+                custom_name = custom_name.strip()
+                if not custom_name:
+                    st.warning("Please enter a valid name")
+                    custom_name = None
+
         not_suited_for = st.multiselect(
             "NOT_SUITED_FOR restrictions",
             options=restriction_names,
@@ -207,15 +227,28 @@ def render_pending_ingredients_page(api_base_url: str) -> None:
         )
 
         if st.button("Approve ingredient", type="primary"):
-            try:
-                api_approve_ingredient(api_base_url, selected, suited_for, not_suited_for)
-                api_get_pending_ingredients.clear()
-                api_get_all_ingredients.clear()
-                api_get_dietary_restrictions.clear()
-                st.success(f"Approved '{selected}'")
-                st.rerun()
-            except Exception as e:
-                st.error(f"Approve failed: {e}")
+            if use_custom_name and not custom_name:
+                st.error("Please enter a custom name or uncheck 'Use custom name'")
+            else:
+                try:
+                    result = api_approve_ingredient(
+                        api_base_url, 
+                        selected, 
+                        None, 
+                        not_suited_for,
+                        new_name=custom_name if use_custom_name else None
+                    )
+                    api_get_pending_ingredients.clear()
+                    api_get_all_ingredients.clear()
+                    api_get_dietary_restrictions.clear()
+                    
+                    if use_custom_name and custom_name:
+                        st.success(f"Approved '{selected}' as '{custom_name}' (canonical)")
+                    else:
+                        st.success(f"Approved '{selected}'")
+                    st.rerun()
+                except Exception as e:
+                    st.error(f"Approve failed: {e}")
 
     with col2:
         st.subheader("🔀 Merge")

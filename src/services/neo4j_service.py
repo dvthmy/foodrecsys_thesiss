@@ -255,6 +255,38 @@ class Neo4jService:
         """
         session.run(query, dish_id=dish_id, country_name=country_name)
 
+    def update_dish_image(
+        self,
+        dish_id: str,
+        image_url: str,
+    ) -> dict[str, Any] | None:
+        """Update the image_url for an existing dish.
+
+        Args:
+            dish_id: The dish identifier.
+            image_url: Path to the dish image (e.g., "uploads/dishes/dish_001.jpg").
+
+        Returns:
+            Dictionary with updated dish information, or None if dish not found.
+        """
+        query = """
+        MATCH (d:Dish {dish_id: $dish_id})
+        SET d.image_url = $image_url,
+            d.updated_at = datetime()
+        RETURN d.dish_id AS dish_id, d.name AS name, d.image_url AS image_url
+        """
+
+        with self.driver.session() as session:
+            result = session.run(query, dish_id=dish_id, image_url=image_url)
+            record = result.single()
+            if record:
+                return {
+                    "dish_id": record["dish_id"],
+                    "name": record["name"],
+                    "image_url": record["image_url"],
+                }
+            return None
+
     def batch_merge_dishes(
         self,
         dishes: list[dict[str, Any]],
@@ -540,24 +572,88 @@ class Neo4jService:
             ).single()
             return dict(result) if result else {"name": name.lower().strip(), "is_canonical": False}
 
-    def approve_ingredient(self, name: str) -> dict[str, Any] | None:
+    def approve_ingredient(
+        self,
+        name: str,
+        new_name: str | None = None,
+        new_embedding: list[float] | None = None,
+    ) -> dict[str, Any] | None:
         """Approve a pending ingredient as canonical.
 
+        If new_name is provided, creates a new canonical ingredient with the new name
+        and embedding, transfers all relationships from the pending ingredient, and
+        deletes the pending ingredient.
+
         Args:
-            name: Ingredient name to approve.
+            name: Pending ingredient name to approve.
+            new_name: Optional new name for the ingredient. If provided, creates a new
+                ingredient with this name instead of using the existing name.
+            new_embedding: Optional embedding for the new name. Required if new_name
+                is provided.
 
         Returns:
-            Dictionary with ingredient data, or None if not found.
+            Dictionary with ingredient data (new ingredient if new_name provided,
+            or updated ingredient otherwise), or None if not found.
         """
-        query = """
-        MATCH (i:Ingredient {name: toLower(trim($name))})
-        SET i.is_canonical = true, i.approved_at = datetime()
-        RETURN i.name AS name, i.is_canonical AS is_canonical
-        """
+        if new_name is not None:
+            # Approve with new name: create new canonical ingredient and transfer relationships
+            if new_embedding is None:
+                raise ValueError("new_embedding is required when new_name is provided")
 
-        with self.session() as session:
-            result = session.run(query, name=name).single()
-            return dict(result) if result else None
+            query = """
+            MATCH (pending:Ingredient {name: toLower(trim($name))})
+            
+            // Create new canonical ingredient with new name and embedding
+            MERGE (new:Ingredient {name: toLower(trim($new_name))})
+            ON CREATE SET
+                new.embedding = $new_embedding,
+                new.is_canonical = true,
+                new.created_at = datetime(),
+                new.approved_at = datetime()
+            ON MATCH SET
+                new.embedding = $new_embedding,
+                new.is_canonical = true,
+                new.approved_at = datetime(),
+                new.updated_at = datetime()
+            
+            // Move all CONTAINS relationships from pending to new
+            WITH pending, new
+            OPTIONAL MATCH (d:Dish)-[r:CONTAINS]->(pending)
+            WITH pending, new, collect(d) AS dishes
+            
+            UNWIND dishes AS dish
+            MERGE (dish)-[:CONTAINS]->(new)
+            
+            // Delete old relationships and pending ingredient
+            WITH pending, new, count(dishes) AS transferred_count
+            DETACH DELETE pending
+            
+            RETURN new.name AS name, new.is_canonical AS is_canonical, transferred_count
+            """
+
+            with self.session() as session:
+                result = session.run(
+                    query, name=name, new_name=new_name, new_embedding=new_embedding
+                ).single()
+                if result:
+                    data = dict(result)
+                    return {
+                        "name": data["name"],
+                        "is_canonical": data["is_canonical"],
+                        "transferred_count": data.get("transferred_count", 0),
+                    }
+                return None
+        else:
+            # Approve with existing name: just mark as canonical
+            query = """
+            MATCH (i:Ingredient {name: toLower(trim($name))})
+            SET i.is_canonical = true, i.approved_at = datetime()
+            RETURN i.name AS name, i.is_canonical AS is_canonical
+            """
+
+            with self.session() as session:
+                result = session.run(query, name=name).single()
+                return dict(result) if result else None
 
     def reject_ingredient(self, name: str, merge_into: str) -> dict[str, Any] | None:
         """Reject a pending ingredient and merge its relationships into another.
@@ -1254,7 +1350,7 @@ class Neo4jService:
                u.gender AS gender,
                u.nationality AS nationality,
                collect(DISTINCT r.name) AS dietary_restrictions,
-               collect(DISTINCT {dish_name: d.name, dish_id: d.dish_id, score: rated.score}) AS ratings
+               collect(DISTINCT {dish_name: d.name, dish_id: d.dish_id, score: rated.score, image_url: d.image_url, description: d.description}) AS ratings
         """
 
         with self.session() as session:
@@ -1286,7 +1382,7 @@ class Neo4jService:
                u.gender AS gender,
                u.nationality AS nationality,
                collect(DISTINCT r.name) AS dietary_restrictions,
-               collect(DISTINCT {dish_name: d.name, dish_id: d.dish_id, score: rated.score}) AS ratings
+               collect(DISTINCT {dish_name: d.name, dish_id: d.dish_id, score: rated.score, image_url: d.image_url}) AS ratings
         """
 
         with self.session() as session:
@@ -1516,13 +1612,15 @@ class Neo4jService:
             user_id: The user identifier.
 
         Returns:
-            List of dictionaries with dish_id, dish_name, and score.
+            List of dictionaries with dish_id, dish_name, score, image_url, and description.
         """
         query = """
         MATCH (u:User {user_id: $user_id})-[r:RATED]->(d:Dish)
         RETURN d.dish_id AS dish_id,
                d.name AS dish_name,
-               r.score AS score
+               r.score AS score,
+               d.image_url AS image_url,
+               d.description AS description
         """
 
         with self.session() as session:
@@ -1582,6 +1680,7 @@ class Neo4jService:
         RETURN d.dish_id AS dish_id,
                d.name AS name,
                d.description AS description,
+               d.image_url AS image_url,
                ingredients,
                avg_rating,
                rating_count
@@ -1635,6 +1734,7 @@ class Neo4jService:
         RETURN d.dish_id AS dish_id,
                d.name AS name,
                d.description AS description,
+               d.image_url AS image_url,
                ingredients,
                avg_rating,
                rating_count
@@ -1688,6 +1788,7 @@ class Neo4jService:
         RETURN d.dish_id AS dish_id,
                d.name AS name,
                d.description AS description,
+               d.image_url AS image_url,
                ingredients,
                avg_score,
                rater_count,
@@ -1754,6 +1855,7 @@ class Neo4jService:
         RETURN d.dish_id AS dish_id,
                d.name AS name,
                d.description AS description,
+               d.image_url AS image_url,
                ingredient_names AS ingredients,
                [emb IN ingredient_embeddings WHERE emb IS NOT NULL] AS ingredient_embeddings
         ORDER BY d.name
@@ -1785,6 +1887,7 @@ class Neo4jService:
         RETURN d.dish_id AS dish_id,
                d.name AS name,
                d.description AS description,
+               d.image_url AS image_url,
                ingredient_names AS ingredients,
                [emb IN ingredient_embeddings WHERE emb IS NOT NULL] AS ingredient_embeddings
         ORDER BY d.name
@@ -1972,6 +2075,7 @@ class Neo4jService:
         RETURN d.dish_id AS dish_id,
                d.name AS name,
                d.description AS description,
+               d.image_url AS image_url,
                dish_ingredients AS ingredients,
                jaccard_score AS score
         ORDER BY jaccard_score DESC
