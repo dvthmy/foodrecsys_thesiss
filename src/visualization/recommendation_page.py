@@ -157,17 +157,17 @@ def render_recommendation_card(dish: dict, method: str, api_base_url: str = ""):
             if "collaborative" in method:
                 st.caption(f"Based on {dish['recommender_count']} similar users")
 
-def api_get_popular_dishes(api_base_url: str) -> list[dict]:
-    """Fetch popular dishes for no-user case."""
+def api_get_popular_dishes(api_base_url: str, limit: int = 10) -> list[dict]:
+    """Fetch top rated dishes for no-user case."""
     try:
         resp = requests.get(
             f"{api_base_url.rstrip('/')}/users/anonymous/recommendations",
-            params={"limit": 5, "method": "collaborative"},
+            params={"limit": limit, "method": "collaborative"},
             timeout=20
         )
         # This might fail, fall back to dishes endpoint
         if resp.status_code == 404:
-            resp = requests.get(f"{api_base_url.rstrip('/')}/dishes/", params={"limit": 10}, timeout=20)
+            resp = requests.get(f"{api_base_url.rstrip('/')}/dishes/", params={"limit": limit}, timeout=20)
             resp.raise_for_status()
             return resp.json().get("dishes", [])
         resp.raise_for_status()
@@ -320,13 +320,13 @@ def render_recommendations_page(api_base_url: str = "https://api.foodrecys.capte
                             render_recommendation_card(dish, "content_based", api_base_url)
         
         else:
-            # No user selected - show popular dishes
+            # No user selected - show top rated dishes
             st.info("👤 No user selected. Please go to **User Profile** page to select a user.")
-            st.caption("Showing popular dishes below:")
+            st.caption("Showing top rated dishes below:")
             st.divider()
             
-            st.header("⭐ Popular Dishes")
-            popular = api_get_popular_dishes(api_base_url)
+            st.header("⭐ Top Rated Dishes")
+            popular = api_get_popular_dishes(api_base_url, limit=15)
             if popular:
                 for dish in popular:
                     # Popular dishes might have different structure

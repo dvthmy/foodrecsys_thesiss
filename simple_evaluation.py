@@ -579,6 +579,9 @@ class SimpleEvaluator:
         neo4j_service: Neo4jService | None = None,
         min_rating_for_relevant: float = 4.0,
         random_seed: int = 42,
+        max_users: int | None = None,
+        split_method: str = "loo",  # "loo" or "train_test"
+        test_ratio: float = 0.2,  # For train-test split only
     ):
         """Initialize evaluator.
         
@@ -586,10 +589,25 @@ class SimpleEvaluator:
             neo4j_service: Neo4j service instance.
             min_rating_for_relevant: Minimum rating to consider dish as relevant.
             random_seed: Random seed for reproducibility.
+            max_users: Maximum number of users to evaluate (selects users with most ratings).
+                       If None, evaluates all users.
+            split_method: Split method - "loo" for Leave-One-Out or "train_test" for train-test split.
+            test_ratio: Ratio of test ratings (0.0 to 1.0) for train-test split. Default 0.2.
         """
         self._neo4j = neo4j_service
         self.min_rating = min_rating_for_relevant
         self.random_seed = random_seed
+        self.max_users = max_users
+        self.split_method = split_method.lower()
+        self.test_ratio = test_ratio
+        
+        # Validate split method
+        if self.split_method not in ["loo", "train_test"]:
+            raise ValueError(f"split_method must be 'loo' or 'train_test', got '{split_method}'")
+        
+        if self.split_method == "train_test":
+            if not (0.0 < self.test_ratio < 1.0):
+                raise ValueError(f"test_ratio must be between 0.0 and 1.0, got {self.test_ratio}")
         
         # Test data
         self._user_test_data: dict[str, UserTestData] = {}
@@ -622,13 +640,29 @@ class SimpleEvaluator:
         return str(value)
     
     def load_test_data(self) -> None:
+        """Load ratings and create test split based on split_method.
+        
+        - LOO: For each user, holds out one random rating as test.
+        - Train-Test Split: For each user, holds out test_ratio of ratings as test.
+        
+        Only users with ratings >= min_rating in test are evaluated.
+        If max_users is set, selects top users with most ratings.
+        NO RATINGS ARE DELETED FROM DATABASE - all filtering in memory!
+        """
+        if self.split_method == "loo":
+            self._load_test_data_loo()
+        else:  # train_test
+            self._load_test_data_train_test_split()
+    
+    def _load_test_data_loo(self) -> None:
         """Load ratings and create leave-one-out test split.
         
         For each user, holds out one random rating as test.
         Only users with ratings >= min_rating in test are evaluated.
+        If max_users is set, selects top users with most ratings.
         NO RATINGS ARE DELETED FROM DATABASE - all filtering in memory!
         """
-        logger.info("Loading ratings from database...")
+        logger.info("Loading ratings from database (Leave-One-Out split)...")
         self._all_ratings = self.neo4j.get_all_ratings()
         
         if not self._all_ratings:
@@ -640,6 +674,21 @@ class SimpleEvaluator:
         for r in self._all_ratings:
             user_id = self._normalize_id(r["user_id"])
             user_ratings[user_id].append(r)
+        
+        # Select top users with most ratings if max_users is set
+        if self.max_users is not None:
+            # Sort users by number of ratings (descending)
+            sorted_users = sorted(
+                user_ratings.items(),
+                key=lambda x: len(x[1]),
+                reverse=True
+            )
+            # Take top max_users
+            user_ratings = dict(sorted_users[:self.max_users])
+            logger.info(
+                f"Selected top {len(user_ratings)} users with most ratings "
+                f"(max_users={self.max_users})"
+            )
         
         # Leave-one-out split
         random.seed(self.random_seed)
@@ -682,6 +731,103 @@ class SimpleEvaluator:
             f"Loaded {len(self._all_ratings)} total ratings, "
             f"{len(self._train_ratings)} training ratings, "
             f"{len(self._user_test_data)} users with relevant test items"
+        )
+    
+    def _load_test_data_train_test_split(self) -> None:
+        """Load ratings and create train-test split.
+        
+        For each user, holds out test_ratio of ratings as test.
+        Only users with at least one rating >= min_rating in test are evaluated.
+        If max_users is set, selects top users with most ratings.
+        NO RATINGS ARE DELETED FROM DATABASE - all filtering in memory!
+        """
+        logger.info(f"Loading ratings from database (Train-Test split, test_ratio={self.test_ratio})...")
+        self._all_ratings = self.neo4j.get_all_ratings()
+        
+        if not self._all_ratings:
+            logger.warning("No ratings found!")
+            return
+        
+        # Group ratings by user
+        user_ratings: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for r in self._all_ratings:
+            user_id = self._normalize_id(r["user_id"])
+            user_ratings[user_id].append(r)
+        
+        # Select top users with most ratings if max_users is set
+        if self.max_users is not None:
+            # Sort users by number of ratings (descending)
+            sorted_users = sorted(
+                user_ratings.items(),
+                key=lambda x: len(x[1]),
+                reverse=True
+            )
+            # Take top max_users
+            user_ratings = dict(sorted_users[:self.max_users])
+            logger.info(
+                f"Selected top {len(user_ratings)} users with most ratings "
+                f"(max_users={self.max_users})"
+            )
+        
+        # Train-test split
+        random.seed(self.random_seed)
+        self._user_test_data = {}
+        self._train_ratings = []
+        
+        for user_id, ratings in user_ratings.items():
+            if len(ratings) < 2:
+                # Add all ratings to training if user has < 2 ratings
+                self._train_ratings.extend(ratings)
+                continue
+            
+            # Shuffle ratings for random split
+            shuffled_ratings = ratings.copy()
+            random.shuffle(shuffled_ratings)
+            
+            # Calculate number of test ratings
+            n_test = max(1, int(len(shuffled_ratings) * self.test_ratio))
+            n_train = len(shuffled_ratings) - n_test
+            
+            # Split into train and test
+            test_ratings = shuffled_ratings[:n_test]
+            train_ratings = shuffled_ratings[n_test:]
+            
+            # Find relevant dishes in test set (rating >= threshold)
+            relevant_dishes = set()
+            for test_rating in test_ratings:
+                if test_rating["score"] >= self.min_rating:
+                    dish_id = self._normalize_id(test_rating["dish_id"])
+                    relevant_dishes.add(dish_id)
+            
+            # Only include user if there's at least one relevant dish in test
+            if relevant_dishes:
+                # Get user's dietary restrictions
+                restrictions = self.neo4j.get_user_dietary_restrictions(user_id)
+                
+                self._user_test_data[user_id] = UserTestData(
+                    user_id=user_id,
+                    relevant_dishes=relevant_dishes,
+                    dietary_restrictions=restrictions or [],
+                    test_rating=None,  # Multiple test ratings, so None
+                )
+                
+                # Add training ratings
+                self._train_ratings.extend(train_ratings)
+            else:
+                # No relevant dishes in test, add all to training
+                self._train_ratings.extend(ratings)
+        
+        avg_test_items = (
+            sum(len(data.relevant_dishes) for data in self._user_test_data.values()) 
+            / len(self._user_test_data) 
+            if self._user_test_data else 0
+        )
+        
+        logger.info(
+            f"Loaded {len(self._all_ratings)} total ratings, "
+            f"{len(self._train_ratings)} training ratings, "
+            f"{len(self._user_test_data)} users with relevant test items, "
+            f"average {avg_test_items:.2f} relevant items per user"
         )
     
     def compute_precision_recall(
@@ -1030,8 +1176,15 @@ def main():
     parser.add_argument(
         "-k", "--top-k",
         type=int,
-        default=5,
-        help="Number of recommendations to evaluate (default: 5)",
+        default=10,
+        dest="top_k",
+        help="Number of recommendations to evaluate (default: 10)",
+    )
+    # Alias for --top-k (handled separately to avoid conflicts)
+    parser.add_argument(
+        "--k",
+        type=int,
+        help="Alias for --top-k (same as -k or --top-k)",
     )
     parser.add_argument(
         "--min-rating",
@@ -1045,18 +1198,43 @@ def main():
         default=42,
         help="Random seed for reproducibility (default: 42)",
     )
+    parser.add_argument(
+        "--max-users",
+        type=int,
+        default=100,
+        help="Maximum number of users to evaluate (selects users with most ratings, default: 100)",
+    )
+    parser.add_argument(
+        "--split-method",
+        type=str,
+        choices=["loo", "train_test"],
+        default="loo",
+        help="Split method: 'loo' for Leave-One-Out or 'train_test' for train-test split (default: loo)",
+    )
+    parser.add_argument(
+        "--test-ratio",
+        type=float,
+        default=0.2,
+        help="Test ratio for train-test split (0.0 to 1.0, default: 0.2). Ignored if split-method is 'loo'.",
+    )
     
     args = parser.parse_args()
+    
+    # Handle --k alias: if --k is provided, use it; otherwise use --top-k
+    top_k = args.k if args.k is not None else args.top_k
     
     # Run evaluation
     evaluator = SimpleEvaluator(
         min_rating_for_relevant=args.min_rating,
         random_seed=args.seed,
+        max_users=args.max_users,
+        split_method=args.split_method,
+        test_ratio=args.test_ratio,
     )
     
     try:
-        results = evaluator.run_comparison(k=args.top_k)
-        print_results_table(results, args.top_k)
+        results = evaluator.run_comparison(k=top_k)
+        print_results_table(results, top_k)
     finally:
         evaluator.close()
 

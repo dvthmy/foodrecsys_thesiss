@@ -468,15 +468,15 @@ def main():
 
     page = st.sidebar.radio(
         "Page",
-        options=["Dish Recommendations", "User Profile", "Upload & Process", "Pending Ingredients", "Dish Similarity"],
+        options=["User Profile", "Dish Recommendations", "Upload & Process", "Pending Ingredients", "Dish Similarity"],
         index=0,
     )
 
-    if page == "Dish Recommendations":
-        render_recommendations_page(api_base_url)
-        return
-    elif page == "User Profile":
+    if page == "User Profile":
         render_user_profile_page(api_base_url)
+        return
+    elif page == "Dish Recommendations":
+        render_recommendations_page(api_base_url)
         return
     elif page == "Upload & Process":
         render_upload_page(api_base_url)
