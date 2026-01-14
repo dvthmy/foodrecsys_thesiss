@@ -7,12 +7,18 @@ Pipeline:
 1. Generate EmbeddingGemma embedding for new ingredient
 2. Query Neo4j vector index for top-k similar canonical ingredients
 3. Apply threshold logic:
-   - score > high_threshold: Auto-map to existing canonical
+   - score >= high_threshold: Auto-map to existing canonical (high confidence)
     - low_threshold <= score < high_threshold: Create as pending ("medium" confidence)
     - score < low_threshold: Create as pending ("low" confidence)
 
 All pending ingredients store suggested canonical merge candidates (top-k) to
 assist human review.
+
+Threshold Justification:
+The thresholds (θhigh=0.8, θlow=0.7) were determined through empirical evaluation
+on 100 ingredient pairs with ground truth labels using Precision-Recall analysis.
+See: evaluation/THRESHOLD_JUSTIFICATION.md and evaluation/threshold_evaluation_report.json
+for detailed methodology and results.
 """
 
 import logging
@@ -26,7 +32,13 @@ logger = logging.getLogger(__name__)
 
 
 class IngredientCanonicalizer:
-    """Service for canonicalizing ingredient names using semantic similarity."""
+    """Service for canonicalizing ingredient names using semantic similarity.
+    
+    Uses empirically-determined thresholds (θhigh=0.8, θlow=0.7) for tri-state
+    classification based on similarity scores. Thresholds were selected through
+    Precision-Recall analysis on 100 ingredient pairs with ground truth labels.
+    See evaluation/THRESHOLD_JUSTIFICATION.md for justification details.
+    """
 
     def __init__(
         self,

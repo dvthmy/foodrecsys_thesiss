@@ -1,7 +1,7 @@
 
 from src.services.ingredient_embedder import IngredientEmbedder
 
-embedder = IngredientEmbedder(device='cuda')
+embedder = IngredientEmbedder(device='cpu')
 
 query = "peanut"
 candidates = [

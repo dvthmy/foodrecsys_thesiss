@@ -32,8 +32,8 @@ class GemmaExtractor:
     # Local model path (relative to project root)
     MODEL_ID = "./models/gemma-3-1b-it"
 
-    # Prompt template for ingredient extraction from text descriptions
-    TEXT_PROMPT = """Extract all ingredients mentioned in this food dish description.
+    # Prompt template for ingredient extraction from text descriptions - IMPROVED VERSION
+    TEXT_PROMPT = """Extract ONLY ingredients that are EXPLICITLY mentioned in this food dish description.
 
 Description: {description}
 
@@ -45,17 +45,29 @@ Return a JSON object with the following structure:
     "confidence": "high" | "medium" | "low"
 }}
 
-Guidelines for ingredients:
-- Extract ALL ingredients mentioned, including:
-  * Main ingredients (meats, vegetables, grains, starches)
-  * Seasonings and spices (salt, pepper, MSG, etc.)
-  * Sauces, condiments, garnishes, toppings, side items
-- Do NOT skip any ingredient, even if marked as optional
-- Infer common ingredients if the dish type is mentioned (e.g., "pizza" implies dough, tomato sauce, cheese)
+CRITICAL GUIDELINES FOR INGREDIENTS:
+- Extract ONLY ingredients that are EXPLICITLY mentioned in the description text
+- Do NOT infer, assume, or add common ingredients that are not mentioned
+- Do NOT add generic ingredients like "salt", "pepper", "water", "oil" unless they are explicitly stated
+- If an ingredient is mentioned, extract it (including optional ones marked as "optional")
+- Extract specific ingredient names exactly as mentioned, but normalize format:
+  * Main ingredients (meats, vegetables, grains, starches) - only if explicitly mentioned
+  * Sauces and condiments (e.g., "soy sauce", "fish sauce") - only if explicitly mentioned
+  * Garnishes and toppings (e.g., "cilantro", "fried shallots") - only if explicitly mentioned
+  * Seasonings and spices - ONLY if explicitly mentioned in the description (do NOT add default salt/pepper)
 - Use lowercase for ingredient names
-- Be specific with ingredient names
+- Be specific with ingredient names (keep modifiers like "ground pork", not just "pork" if description says "ground pork")
 - Remove quantities and measurements, keep only the ingredient name
-- If description contains ingredient lists 
+- If the description mentions "with X" or "featuring X", extract X as an ingredient
+- If the description says "seasoned with X", extract X as an ingredient
+
+WHAT NOT TO DO:
+- Do NOT infer common ingredients (e.g., do NOT add "dough" just because description mentions "pizza")
+- Do NOT add ingredients based on dish name alone
+- Do NOT add generic cooking ingredients unless explicitly mentioned (no default salt, pepper, water, oil)
+- Do NOT extract cooking methods or techniques as ingredients (e.g., "stir-fried" is not an ingredient)
+- Do NOT extract serving suggestions or accompaniments unless they are part of the dish itself
+
 Guidelines for cuisine:
 - ONLY return a real, recognized country name (e.g., "vietnamese", "japanese", "mexican") or regional cuisine name (e.g., "sichuan", "cantonese", "cajun")
 - Use lowercase for cuisine names

@@ -561,7 +561,8 @@ class BatchProcessor:
                     restriction_linked = rel_result is not None
                 else:
                     restriction_skipped = dietary_restriction
-                    logging.warning(
+                    # Silently skip restrictions not found in database (expected behavior)
+                    logging.debug(
                         "Skipping dietary restriction '%s' for user '%s': not found in database",
                         dietary_restriction,
                         name,
@@ -585,7 +586,8 @@ class BatchProcessor:
                         ratings_linked += 1
                 else:
                     ratings_skipped.append(dish_name)
-                    logging.warning(
+                    # Silently skip dishes not found in database (expected behavior)
+                    logging.debug(
                         "Skipping rating for dish '%s' (user '%s'): dish not found in database",
                         dish_name,
                         name,

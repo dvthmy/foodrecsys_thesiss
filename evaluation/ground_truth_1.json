@@ -1,0 +1,2383 @@
+[
+    {
+      "title": "Bánh Cuốn (Vietnamese Rice Rolls)",
+      "description": "There's nothing like warm sheets of bánh cuốn fresh off of the steamer. This recipe shows you how to steam these and fill them with classic pork and veggie filling.",
+      "description_expand": "There's nothing like warm sheets of bánh cuốn fresh off of the steamer, made from a delicate batter of rice flour and tapioca starch. This recipe shows you how to steam these and fill them with a classic savory mixture of ground pork, woodear mushrooms, and minced onions.",
+      "image_file": "images/bánh-cuốn-vietnamese-rice-rolls.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/banh-cuon-w-herbs-sauce.jpg",
+      "ground_truth_ingredients": [
+        "rice flour",
+        "tapioca starch",
+        "ground pork",
+        "woodear mushrooms",
+        "minced onions"
+      ]
+    },
+    {
+      "title": "Bánh Khọt (Vietnamese Mini Savory Pancakes)",
+      "description": "Learn how to customize these extra crispy and delicious bánh khọt at home.",
+      "description_expand": "Learn how to customize these extra crispy and delicious bánh khọt at home, featuring a golden turmeric and rice flour batter enriched with coconut cream. Top them with succulent shrimp and minced pork, then wrap in fresh leafy greens and herbs for the perfect bite.",
+      "image_file": "images/bánh-khọt-vietnamese-mini-savory-pancakes.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/banh-khot-icon.jpg",
+      "ground_truth_ingredients": [
+        "turmeric",
+        "rice flour",
+        "coconut cream",
+        "shrimp",
+        "minced pork",
+        "leafy greens",
+        "herbs"
+      ]
+    },
+    {
+      "title": "Hainanese Chicken Rice",
+      "description": "Making Hainan chicken rice at home is an induglgent and cozy meal to serve to friends and family.",
+      "description_expand": "Making Hainan chicken rice at home is an indulgent and cozy meal. It features a poached whole chicken served alongside aromatic jasmine rice cooked in rendered chicken fat, garlic, and ginger, all brought together with a trio of ginger scallion, chili, and sweet soy sauces.",
+      "image_file": "images/hainanese-chicken-rice.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/hainan-chicken-icon.jpg",
+      "ground_truth_ingredients": [
+        "whole chicken",
+        "jasmine rice",
+        "chicken fat",
+        "garlic",
+        "ginger",
+        "scallion",
+        "chili",
+        "sweet soy sauce"
+      ]
+    },
+    {
+      "title": "Cháo Gà (Vietnamese Chicken Rice Porridge / Congee)",
+      "description": "A simple, and nourishing Vietnamese rice porridge called cháo gà. Perfect for when you're under the weather, or when you simply want a delicious rice porridge that can easily feed a large group.",
+      "description_expand": "A simple, and nourishing Vietnamese rice porridge called cháo gà, simmered with chicken, fresh ginger, and onions. Perfect for when you're under the weather, or when you simply want a delicious rice porridge garnished with fresh herbs and youtiao that can easily feed a large group.",
+      "image_file": "images/cháo-gà-vietnamese-chicken-rice-porridge-congee.jpg",
+      "image_url": "https://www.hungryhuy.com/wp-content/uploads/chao-ga-sq.jpg",
+      "ground_truth_ingredients": [
+        "chicken",
+        "fresh ginger",
+        "onions",
+        "fresh herbs",
+        "youtiao"
+      ]
+    },
+    {
+      "title": "Chinese Sausage with Sticky Rice (Xôi Lạp Xưởng)",
+      "description": "Al dente and sticky rice with plump and juicy pieces of flavorful lap cheong, this recipe will teach you a very simple and easy recipe to enjoy Chinese sausage on a weeknight.",
+      "description_expand": "Al dente and sticky glutinous rice paired with plump and juicy pieces of flavorful Chinese sausage (lap cheong). This recipe will teach you a very simple and easy method to enjoy savory sticky rice seasoned with soy sauce and oyster sauce on a weeknight.",
+      "image_file": "images/chinese-sausage-with-sticky-rice-xôi-lạp-xưởng.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/chinese-sausage-closeup.jpg",
+      "ground_truth_ingredients": [
+        "glutinous rice",
+        "Chinese sausage (lap cheong)",
+        "soy sauce",
+        "oyster sauce"
+      ]
+    },
+    {
+      "title": "Vietnamese Spicy Lemongrass Chicken (Gà Xào Sả Ớt)",
+      "description": "Spicy lemongrass chicken is an aromatic and easy, one-pot recipe that is perfect for a shared family meal.",
+      "description_expand": "Spicy lemongrass chicken is an aromatic and easy, one-pot recipe featuring tender chicken stir-fried with minced lemongrass, garlic, and sambal. It creates a savory, spicy dish with a touch of fish sauce that is perfect for a shared family meal.",
+      "image_file": "images/vietnamese-spicy-lemongrass-chicken-gà-xào-sả-ớt.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/ga-xa-ot.jpg",
+      "ground_truth_ingredients": [
+        "chicken",
+        "lemongrass",
+        "garlic",
+        "sambal",
+        "fish sauce"
+      ]
+    },
+    {
+      "title": "Bò Kho (Vietnamese Beef Stew)",
+      "description": "An easy to make, mouth-meltingly tender braise loaded with herbs and aromatics, in a broth that will have you going back with more Vietnamese baguette!",
+      "description_expand": "An easy to make, mouth-meltingly tender braise using beef shank loaded with herbs and aromatics like lemongrass, star anise, and ginger. Simmered with carrots in a rich tomato and soy-based broth, it will have you going back with more Vietnamese baguette!",
+      "image_file": "images/bò-kho-vietnamese-beef-stew.jpg",
+      "image_url": "https://www.hungryhuy.com/wp-content/uploads/viet-beef-stew-closeup.jpg",
+      "ground_truth_ingredients": [
+        "beef shank",
+        "herbs",
+        "lemongrass",
+        "star anise",
+        "ginger",
+        "carrots",
+        "tomato",
+        "soy sauce",
+        "Vietnamese baguette"
+      ]
+    },
+    {
+      "title": "Bò Lúc Lắc (Vietnamese Shaking Beef) with Tomato Rice",
+      "description": "This homemade shaking beef recipe is full of tender bites of beef, vegetables, and tomato rice that will make you want to eat more.",
+      "description_expand": "This homemade shaking beef recipe is full of tender bites of ribeye steak marinated in oyster sauce and garlic. Paired with sautéed onions, peppers, and savory tomato rice, it's a complete meal that will make you want to eat more.",
+      "image_file": "images/bò-lúc-lắc-vietnamese-shaking-beef-with-tomato-rice.jpg",
+      "image_url": "https://www.hungryhuy.com/wp-content/uploads/bo-luc-lac-n-veggies.jpg",
+      "ground_truth_ingredients": [
+        "ribeye steak",
+        "oyster sauce",
+        "garlic",
+        "onions",
+        "peppers",
+        "tomato rice"
+      ]
+    },
+    {
+      "title": "Mì Khô Xá Xíu (Vietnamese Dry Noodles with Char Xiu Pork)",
+      "description": "This mì khô recipe, aka Vietnamese dry egg noodles, is an amazing dish that always hits the spot, with char siu pork, spare ribs, and crispy pork fat.",
+      "description_expand": "This mì khô recipe, aka Vietnamese dry egg noodles, is an amazing dish that always hits the spot. It combines springy egg noodles with homemade char siu pork shoulder, a savory oyster sauce seasoning, and crispy pork fat for texture.",
+      "image_file": "images/mì-khô-xá-xíu-vietnamese-dry-noodles-with-char-xiu-pork.jpg",
+      "image_url": "https://www.hungryhuy.com/wp-content/uploads/mi-xa-xiu-kho.jpg",
+      "ground_truth_ingredients": [
+        "egg noodles",
+        "char siu pork shoulder",
+        "oyster sauce",
+        "pork fat"
+      ]
+    },
+    {
+      "title": "Bánh Giò Recipe (Vietnamese Steamed Pork \"Dumplings\")",
+      "description": "Originally street food, these little steamed 'dumplings' have an outer layer of savory rice flour, with ground pork and mushroom as the delicious filling.",
+      "description_expand": "Originally street food, these little steamed 'dumplings' are wrapped in banana leaves and have an outer layer of savory rice and corn flour dough, with a seasoned ground pork, onion, and woodear mushroom mixture as the delicious filling.",
+      "image_file": "images/bánh-giò-recipe-vietnamese-steamed-pork-dumplings.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/banh-gio-final.jpg",
+      "ground_truth_ingredients": [
+        "banana leaves",
+        "rice flour",
+        "corn flour",
+        "ground pork",
+        "onion",
+        "woodear mushroom"
+      ]
+    },
+    {
+      "title": "Asian Garlic Noodles (Quick and Easy)",
+      "description": "Super easy and garlicky noodles that I love making with wonton noodles. Of course any kind of pasta would work with this too. An excellent dish to eat on its own, but great when paired with simple seafoods too.",
+      "description_expand": "Super easy and garlicky noodles that I love making with fresh wonton noodles tossed in a rich sauce of butter, abundant minced garlic, and oyster sauce. An excellent dish to eat on its own, but great when paired with simple seafoods too.",
+      "image_file": "images/asian-garlic-noodles-quick-and-easy.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/garlic-noodle-recipe-completed.jpg",
+      "ground_truth_ingredients": [
+        "wonton noodles",
+        "butter",
+        "garlic",
+        "oyster sauce"
+      ]
+    },
+    {
+      "title": "Miến Gà - Vietnamese Chicken Soup w/ Glass Noodles",
+      "description": "A comforting Vietnamese chicken soup with clear glass (mung bean) noodles. Originally from northern Vietnam but now found throughout, and available in restaurants in the US too.",
+      "description_expand": "A comforting Vietnamese chicken soup made with clear glass (mung bean) noodles and tender chicken meat. Simmered in a clear, savory broth and topped with cilantro and fried shallots, it is originally from northern Vietnam but now found throughout.",
+      "image_file": "images/miến-gà---vietnamese-chicken-soup-w-glass-noodles.jpg",
+      "image_url": "https://www.hungryhuy.com/wp-content/uploads/vietnamese-chicken-glass-noodle-soup2.jpg",
+      "ground_truth_ingredients": [
+        "glass (mung bean) noodles",
+        "chicken",
+        "cilantro",
+        "fried shallots"
+      ]
+    },
+    {
+      "title": "Vietnamese Rice Paper Pork Chops (Cơm Sườn Nướng)",
+      "description": "A recipe I had at mom's restaurant as a kid all the time. This is a quintessential Vietnamese rice dish with flavor-packed grilled pork. Easy to make even in batches and a crowd favorite!",
+      "description_expand": "A recipe I had at mom's restaurant as a kid all the time. This is a quintessential Vietnamese rice dish with pork chops marinated in lemongrass, garlic, and fish sauce. Easy to make even in batches and a crowd favorite!",
+      "image_file": "images/vietnamese-pork-chops-sườn-nướng.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/suon-nuong-recipe-card.jpg",
+      "ground_truth_ingredients": [
+        "pork chops",
+        "lemongrass",
+        "garlic",
+        "fish sauce"
+      ]
+    },
+    {
+      "title": "Wonton Soup",
+      "description": "Surprisingly simple and satisfying wonton soup recipe for a quick and easy dinner. Even easier to make if you have helping hands to wrap the wontons.",
+      "description_expand": "Surprisingly simple and satisfying wonton soup recipe featuring delicate wrappers filled with seasoned ground pork. Simmered in a clear chicken broth with baby bok choy, it makes for a quick and easy dinner.",
+      "image_file": "images/wonton-soup.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/landscape-soup.jpg",
+      "ground_truth_ingredients": [
+        "wonton wrappers",
+        "ground pork",
+        "chicken broth",
+        "baby bok choy"
+      ]
+    },
+    {
+      "title": "Bánh Xèo (Vietnamese Sizzling Pancakes / Crêpes)",
+      "description": "Here's a time tested recipe from Mom herself! Nothing like the satisfying crunch of these sizzling crepes, wrapped in veggies and dipped in perfectly balanced fish sauce.",
+      "description_expand": "Here's a time tested recipe from Mom herself! Nothing like the satisfying crunch of these sizzling crepes made from rice flour, turmeric, and coconut cream. They are filled with savory pork belly, shrimp, and bean sprouts, then wrapped in veggies and dipped in fish sauce.",
+      "image_file": "images/bánh-xèo-vietnamese-sizzling-pancakes-crêpes.jpg",
+      "image_url": "https://www.hungryhuy.com/wp-content/uploads/5-banh-xeo2.jpg",
+      "ground_truth_ingredients": [
+        "rice flour",
+        "turmeric",
+        "coconut cream",
+        "pork belly",
+        "shrimp",
+        "bean sprouts",
+        "fish sauce"
+      ]
+    },
+    {
+      "title": "Bún Bò Huế - Spicy Vietnamese Beef and Pork Noodle Soup",
+      "description": "A rich and flavorful Vietnamese soup that is absoultely loaded with aromatics, pork flavor and meat with a refreshing contrast of crisp and light veggies and a spritz of lemon.",
+      "description_expand": "A rich and flavorful Vietnamese soup that is absolutely loaded with aromatics like lemongrass and shrimp paste. It features beef shank, pork hocks, and thick rice noodles in a spicy broth, offering a refreshing contrast of crisp veggies and a spritz of lemon.",
+      "image_file": "images/bún-bò-huế---spicy-vietnamese-beef-and-pork-noodle-soup.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/bun-bo-hue-bowl.jpg",
+      "ground_truth_ingredients": [
+        "lemongrass",
+        "shrimp paste",
+        "beef shank",
+        "pork hocks",
+        "rice noodles",
+        "lemon"
+      ]
+    },
+    {
+      "title": "Bún Nem Nướng - Vietnamese Grilled Pork Meatballs and Rice Noodles",
+      "description": "Savory, flavor-packed grilled pork meatballs over noodles, with a medley of aromatic herbs all married together with a balanced Vietnamese fish sauce. And it's easy to make!",
+      "description_expand": "Savory, flavor-packed grilled pork meatballs seasoned with garlic and fish sauce served over vermicelli noodles. Accompanied by a medley of aromatic herbs and lettuce, it's all married together with a balanced Vietnamese fish sauce.",
+      "image_file": "images/bún-nem-nướng---vietnamese-grilled-pork-meatballs-and-rice-noodles.jpg",
+      "image_url": "https://www.hungryhuy.com/wp-content/uploads/3-bun-nem-nuong-300x198-1.jpg",
+      "ground_truth_ingredients": [
+        "pork meatballs",
+        "garlic",
+        "fish sauce",
+        "vermicelli noodles",
+        "aromatic herbs",
+        "lettuce"
+      ]
+    },
+    {
+      "title": "Bún Thang - Vietnamese Soup with Chicken, Pork, and Egg",
+      "description": "A comforting chicken broth based Vietnamese soup from the North. Topped with shredded chicken, eggs, pork sausage and aromatic Vietnamese coriander.",
+      "description_expand": "A comforting chicken broth based Vietnamese soup from the North. Topped with shredded chicken, thin strips of fried egg, julienned pork sausage (chả lụa), and aromatic Vietnamese coriander over rice vermicelli.",
+      "image_file": "images/bún-thang---vietnamese-soup-with-chicken-pork-and-egg.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/bun-thang-w-shrimp-paste-chile-1.jpg",
+      "ground_truth_ingredients": [
+        "chicken broth",
+        "chicken",
+        "egg",
+        "pork sausage (chả lụa)",
+        "Vietnamese coriander",
+        "rice vermicelli"
+      ]
+    },
+    {
+      "title": "Cá Kho Tộ Recipe - Vietnamese Caramelized and Braised Fish",
+      "description": "This is a Vietnamese classic of caramelized, sweet and salty braised fish with a moutwatering sauce perfect with lots of white rice.",
+      "description_expand": "This is a Vietnamese classic of catfish braised in a clay pot with coconut water and fish sauce. It creates a caramelized, sweet and salty sauce that is perfect with lots of white rice.",
+      "image_file": "images/cá-kho-tộ-recipe---vietnamese-caramelized-and-braised-fish.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/ca-kho-featured.jpg",
+      "ground_truth_ingredients": [
+        "catfish",
+        "coconut water",
+        "fish sauce",
+        "white rice"
+      ]
+    },
+  {
+    "title": "Bánh Cuốn (Vietnamese Rice Rolls)",
+    "description": "There's nothing like warm sheets of bánh cuốn fresh off of the steamer. This recipe shows you how to steam these and fill them with classic pork and veggie filling.",
+    "description_expand": "There's nothing like warm sheets of bánh cuốn fresh off of the steamer, made from a delicate batter of rice flour and tapioca starch. This recipe shows you how to steam these and fill them with a classic savory mixture of ground pork, woodear mushrooms, and minced onions.",
+    "image_file": "images/bánh-cuốn-vietnamese-rice-rolls.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/banh-cuon-w-herbs-sauce.jpg",
+    "ground_truth_ingredients": [
+      "rice flour",
+      "tapioca starch",
+      "ground pork",
+      "woodear mushrooms",
+      "minced onions"
+    ]
+  },
+  {
+    "title": "Bánh Khọt (Vietnamese Mini Savory Pancakes)",
+    "description": "Learn how to customize these extra crispy and delicious bánh khọt at home.",
+    "description_expand": "Learn how to customize these extra crispy and delicious bánh khọt at home, featuring a golden turmeric and rice flour batter enriched with coconut cream. Top them with succulent shrimp and minced pork, then wrap in fresh leafy greens and herbs for the perfect bite.",
+    "image_file": "images/bánh-khọt-vietnamese-mini-savory-pancakes.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/banh-khot-icon.jpg",
+    "ground_truth_ingredients": [
+      "turmeric",
+      "rice flour",
+      "coconut cream",
+      "shrimp",
+      "minced pork",
+      "leafy greens",
+      "herbs"
+    ]
+  },
+  {
+    "title": "Hainanese Chicken Rice",
+    "description": "Making Hainan chicken rice at home is an induglgent and cozy meal to serve to friends and family.",
+    "description_expand": "Making Hainan chicken rice at home is an indulgent and cozy meal. It features a poached whole chicken served alongside aromatic jasmine rice cooked in rendered chicken fat, garlic, and ginger, all brought together with a trio of ginger scallion, chili, and sweet soy sauces.",
+    "image_file": "images/hainanese-chicken-rice.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/hainan-chicken-icon.jpg",
+    "ground_truth_ingredients": [
+      "whole chicken",
+      "jasmine rice",
+      "chicken fat",
+      "garlic",
+      "ginger",
+      "scallion",
+      "chili",
+      "sweet soy sauce"
+    ]
+  },
+  {
+    "title": "Cháo Gà (Vietnamese Chicken Rice Porridge / Congee)",
+    "description": "A simple, and nourishing Vietnamese rice porridge called cháo gà. Perfect for when you're under the weather, or when you simply want a delicious rice porridge that can easily feed a large group.",
+    "description_expand": "A simple, and nourishing Vietnamese rice porridge called cháo gà, simmered with chicken, fresh ginger, and onions. Perfect for when you're under the weather, or when you simply want a delicious rice porridge garnished with fresh herbs and youtiao that can easily feed a large group.",
+    "image_file": "images/cháo-gà-vietnamese-chicken-rice-porridge-congee.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/chao-ga-sq.jpg",
+    "ground_truth_ingredients": [
+      "chicken",
+      "fresh ginger",
+      "onions",
+      "fresh herbs",
+      "youtiao"
+    ]
+  },
+  {
+    "title": "Chinese Sausage with Sticky Rice (Xôi Lạp Xưởng)",
+    "description": "Al dente and sticky rice with plump and juicy pieces of flavorful lap cheong, this recipe will teach you a very simple and easy recipe to enjoy Chinese sausage on a weeknight.",
+    "description_expand": "Al dente and sticky glutinous rice paired with plump and juicy pieces of flavorful Chinese sausage (lap cheong). This recipe will teach you a very simple and easy method to enjoy savory sticky rice seasoned with soy sauce and oyster sauce on a weeknight.",
+    "image_file": "images/chinese-sausage-with-sticky-rice-xôi-lạp-xưởng.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/chinese-sausage-closeup.jpg",
+    "ground_truth_ingredients": [
+      "glutinous rice",
+      "Chinese sausage (lap cheong)",
+      "soy sauce",
+      "oyster sauce"
+    ]
+  },
+  {
+    "title": "Vietnamese Spicy Lemongrass Chicken (Gà Xào Sả Ớt)",
+    "description": "Spicy lemongrass chicken is an aromatic and easy, one-pot recipe that is perfect for a shared family meal.",
+    "description_expand": "Spicy lemongrass chicken is an aromatic and easy, one-pot recipe featuring tender chicken stir-fried with minced lemongrass, garlic, and sambal. It creates a savory, spicy dish with a touch of fish sauce that is perfect for a shared family meal.",
+    "image_file": "images/vietnamese-spicy-lemongrass-chicken-gà-xào-sả-ớt.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/ga-xa-ot.jpg",
+    "ground_truth_ingredients": [
+      "chicken",
+      "lemongrass",
+      "garlic",
+      "sambal",
+      "fish sauce"
+    ]
+  },
+  {
+    "title": "Bò Kho (Vietnamese Beef Stew)",
+    "description": "An easy to make, mouth-meltingly tender braise loaded with herbs and aromatics, in a broth that will have you going back with more Vietnamese baguette!",
+    "description_expand": "An easy to make, mouth-meltingly tender braise using beef shank loaded with herbs and aromatics like lemongrass, star anise, and ginger. Simmered with carrots in a rich tomato and soy-based broth, it will have you going back with more Vietnamese baguette!",
+    "image_file": "images/bò-kho-vietnamese-beef-stew.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/viet-beef-stew-closeup.jpg",
+    "ground_truth_ingredients": [
+      "beef shank",
+      "herbs",
+      "lemongrass",
+      "star anise",
+      "ginger",
+      "carrots",
+      "tomato",
+      "soy sauce",
+      "Vietnamese baguette"
+    ]
+  },
+  {
+    "title": "Bò Lúc Lắc (Vietnamese Shaking Beef) with Tomato Rice",
+    "description": "This homemade shaking beef recipe is full of tender bites of beef, vegetables, and tomato rice that will make you want to eat more.",
+    "description_expand": "This homemade shaking beef recipe is full of tender bites of ribeye steak marinated in oyster sauce and garlic. Paired with sautéed onions, peppers, and savory tomato rice, it's a complete meal that will make you want to eat more.",
+    "image_file": "images/bò-lúc-lắc-vietnamese-shaking-beef-with-tomato-rice.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/bo-luc-lac-n-veggies.jpg",
+    "ground_truth_ingredients": [
+      "ribeye steak",
+      "oyster sauce",
+      "garlic",
+      "onions",
+      "peppers",
+      "tomato rice"
+    ]
+  },
+  {
+    "title": "Mì Khô Xá Xíu (Vietnamese Dry Noodles with Char Xiu Pork)",
+    "description": "This mì khô recipe, aka Vietnamese dry egg noodles, is an amazing dish that always hits the spot, with char siu pork, spare ribs, and crispy pork fat.",
+    "description_expand": "This mì khô recipe, aka Vietnamese dry egg noodles, is an amazing dish that always hits the spot. It combines springy egg noodles with homemade char siu pork shoulder, a savory oyster sauce seasoning, and crispy pork fat for texture.",
+    "image_file": "images/mì-khô-xá-xíu-vietnamese-dry-noodles-with-char-xiu-pork.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/mi-xa-xiu-kho.jpg",
+    "ground_truth_ingredients": [
+      "egg noodles",
+      "char siu pork shoulder",
+      "oyster sauce",
+      "pork fat"
+    ]
+  },
+  {
+    "title": "Bánh Giò Recipe (Vietnamese Steamed Pork \"Dumplings\")",
+    "description": "Originally street food, these little steamed 'dumplings' have an outer layer of savory rice flour, with ground pork and mushroom as the delicious filling.",
+    "description_expand": "Originally street food, these little steamed 'dumplings' are wrapped in banana leaves and have an outer layer of savory rice and corn flour dough, with a seasoned ground pork, onion, and woodear mushroom mixture as the delicious filling.",
+    "image_file": "images/bánh-giò-recipe-vietnamese-steamed-pork-dumplings.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/banh-gio-final.jpg",
+    "ground_truth_ingredients": [
+      "banana leaves",
+      "rice flour",
+      "corn flour",
+      "ground pork",
+      "onion",
+      "woodear mushroom"
+    ]
+  },
+  {
+    "title": "Asian Garlic Noodles (Quick and Easy)",
+    "description": "Super easy and garlicky noodles that I love making with wonton noodles. Of course any kind of pasta would work with this too. An excellent dish to eat on its own, but great when paired with simple seafoods too.",
+    "description_expand": "Super easy and garlicky noodles that I love making with fresh wonton noodles tossed in a rich sauce of butter, abundant minced garlic, and oyster sauce. An excellent dish to eat on its own, but great when paired with simple seafoods too.",
+    "image_file": "images/asian-garlic-noodles-quick-and-easy.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/garlic-noodle-recipe-completed.jpg",
+    "ground_truth_ingredients": [
+      "wonton noodles",
+      "butter",
+      "garlic",
+      "oyster sauce"
+    ]
+  },
+  {
+    "title": "Miến Gà - Vietnamese Chicken Soup w/ Glass Noodles",
+    "description": "A comforting Vietnamese chicken soup with clear glass (mung bean) noodles. Originally from northern Vietnam but now found throughout, and available in restaurants in the US too.",
+    "description_expand": "A comforting Vietnamese chicken soup made with clear glass (mung bean) noodles and tender chicken meat. Simmered in a clear, savory broth and topped with cilantro and fried shallots, it is originally from northern Vietnam but now found throughout.",
+    "image_file": "images/miến-gà---vietnamese-chicken-soup-w-glass-noodles.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/vietnamese-chicken-glass-noodle-soup2.jpg",
+    "ground_truth_ingredients": [
+      "glass (mung bean) noodles",
+      "chicken",
+      "cilantro",
+      "fried shallots"
+    ]
+  },
+  {
+    "title": "Vietnamese Rice Paper Pork Chops (Cơm Sườn Nướng)",
+    "description": "A recipe I had at mom's restaurant as a kid all the time. This is a quintessential Vietnamese rice dish with flavor-packed grilled pork. Easy to make even in batches and a crowd favorite!",
+    "description_expand": "A recipe I had at mom's restaurant as a kid all the time. This is a quintessential Vietnamese rice dish with pork chops marinated in lemongrass, garlic, and fish sauce. Easy to make even in batches and a crowd favorite!",
+    "image_file": "images/vietnamese-pork-chops-sườn-nướng.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/suon-nuong-recipe-card.jpg",
+    "ground_truth_ingredients": [
+      "pork chops",
+      "lemongrass",
+      "garlic",
+      "fish sauce"
+    ]
+  },
+  {
+    "title": "Wonton Soup",
+    "description": "Surprisingly simple and satisfying wonton soup recipe for a quick and easy dinner. Even easier to make if you have helping hands to wrap the wontons.",
+    "description_expand": "Surprisingly simple and satisfying wonton soup recipe featuring delicate wrappers filled with seasoned ground pork. Simmered in a clear chicken broth with baby bok choy, it makes for a quick and easy dinner.",
+    "image_file": "images/wonton-soup.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/landscape-soup.jpg",
+    "ground_truth_ingredients": [
+      "wonton wrappers",
+      "ground pork",
+      "chicken broth",
+      "baby bok choy"
+    ]
+  },
+  {
+    "title": "Bánh Xèo (Vietnamese Sizzling Pancakes / Crêpes)",
+    "description": "Here's a time tested recipe from Mom herself! Nothing like the satisfying crunch of these sizzling crepes, wrapped in veggies and dipped in perfectly balanced fish sauce.",
+    "description_expand": "Here's a time tested recipe from Mom herself! Nothing like the satisfying crunch of these sizzling crepes made from rice flour, turmeric, and coconut cream. They are filled with savory pork belly, shrimp, and bean sprouts, then wrapped in veggies and dipped in fish sauce.",
+    "image_file": "images/bánh-xèo-vietnamese-sizzling-pancakes-crêpes.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/5-banh-xeo2.jpg",
+    "ground_truth_ingredients": [
+      "rice flour",
+      "turmeric",
+      "coconut cream",
+      "pork belly",
+      "shrimp",
+      "bean sprouts",
+      "fish sauce"
+    ]
+  },
+  {
+    "title": "Bún Bò Huế - Spicy Vietnamese Beef and Pork Noodle Soup",
+    "description": "A rich and flavorful Vietnamese soup that is absoultely loaded with aromatics, pork flavor and meat with a refreshing contrast of crisp and light veggies and a spritz of lemon.",
+    "description_expand": "A rich and flavorful Vietnamese soup that is absolutely loaded with aromatics like lemongrass and shrimp paste. It features beef shank, pork hocks, and thick rice noodles in a spicy broth, offering a refreshing contrast of crisp veggies and a spritz of lemon.",
+    "image_file": "images/bún-bò-huế---spicy-vietnamese-beef-and-pork-noodle-soup.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/bun-bo-hue-bowl.jpg",
+    "ground_truth_ingredients": [
+      "lemongrass",
+      "shrimp paste",
+      "beef shank",
+      "pork hocks",
+      "rice noodles",
+      "lemon"
+    ]
+  },
+  {
+    "title": "Bún Nem Nướng - Vietnamese Grilled Pork Meatballs and Rice Noodles",
+    "description": "Savory, flavor-packed grilled pork meatballs over noodles, with a medley of aromatic herbs all married together with a balanced Vietnamese fish sauce. And it's easy to make!",
+    "description_expand": "Savory, flavor-packed grilled pork meatballs seasoned with garlic and fish sauce served over vermicelli noodles. Accompanied by a medley of aromatic herbs and lettuce, it's all married together with a balanced Vietnamese fish sauce.",
+    "image_file": "images/bún-nem-nướng---vietnamese-grilled-pork-meatballs-and-rice-noodles.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/3-bun-nem-nuong-300x198-1.jpg",
+    "ground_truth_ingredients": [
+      "pork meatballs",
+      "garlic",
+      "fish sauce",
+      "vermicelli noodles",
+      "aromatic herbs",
+      "lettuce"
+    ]
+  },
+  {
+    "title": "Bún Thang - Vietnamese Soup with Chicken, Pork, and Egg",
+    "description": "A comforting chicken broth based Vietnamese soup from the North. Topped with shredded chicken, eggs, pork sausage and aromatic Vietnamese coriander.",
+    "description_expand": "A comforting chicken broth based Vietnamese soup from the North. Topped with shredded chicken, thin strips of fried egg, julienned pork sausage (chả lụa), and aromatic Vietnamese coriander over rice vermicelli.",
+    "image_file": "images/bún-thang---vietnamese-soup-with-chicken-pork-and-egg.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/bun-thang-w-shrimp-paste-chile-1.jpg",
+    "ground_truth_ingredients": [
+      "chicken broth",
+      "chicken",
+      "egg",
+      "pork sausage (chả lụa)",
+      "Vietnamese coriander",
+      "rice vermicelli"
+    ]
+  },
+  {
+    "title": "Cá Kho Tộ Recipe - Vietnamese Caramelized and Braised Fish",
+    "description": "This is a Vietnamese classic of caramelized, sweet and salty braised fish with a moutwatering sauce perfect with lots of white rice.",
+    "description_expand": "This is a Vietnamese classic of catfish braised in a clay pot with coconut water and fish sauce. It creates a caramelized, sweet and salty sauce that is perfect with lots of white rice.",
+    "image_file": "images/cá-kho-tộ-recipe---vietnamese-caramelized-and-braised-fish.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/ca-kho-featured.jpg",
+    "ground_truth_ingredients": [
+      "catfish",
+      "coconut water",
+      "fish sauce",
+      "white rice"
+    ]
+  },
+
+  {
+    "title": "Bánh Cuốn (Vietnamese Rice Rolls)",
+    "description": "There's nothing like warm sheets of bánh cuốn fresh off of the steamer. This recipe shows you how to steam these and fill them with classic pork and veggie filling.",
+    "description_expand": "There's nothing like warm sheets of bánh cuốn fresh off of the steamer, made from a delicate batter of rice flour and tapioca starch. This recipe shows you how to steam these and fill them with a classic savory mixture of ground pork, woodear mushrooms, and minced onions.",
+    "image_file": "images/bánh-cuốn-vietnamese-rice-rolls.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/banh-cuon-w-herbs-sauce.jpg",
+    "ground_truth_ingredients": [
+      "rice flour",
+      "tapioca starch",
+      "ground pork",
+      "woodear mushrooms",
+      "minced onions"
+    ]
+  },
+  {
+    "title": "Bánh Khọt (Vietnamese Mini Savory Pancakes)",
+    "description": "Learn how to customize these extra crispy and delicious bánh khọt at home.",
+    "description_expand": "Learn how to customize these extra crispy and delicious bánh khọt at home, featuring a golden turmeric and rice flour batter enriched with coconut cream. Top them with succulent shrimp and minced pork, then wrap in fresh leafy greens and herbs for the perfect bite.",
+    "image_file": "images/bánh-khọt-vietnamese-mini-savory-pancakes.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/banh-khot-icon.jpg",
+    "ground_truth_ingredients": [
+      "turmeric",
+      "rice flour",
+      "coconut cream",
+      "shrimp",
+      "minced pork",
+      "leafy greens",
+      "herbs"
+    ]
+  },
+  {
+    "title": "Hainanese Chicken Rice",
+    "description": "Making Hainan chicken rice at home is an induglgent and cozy meal to serve to friends and family.",
+    "description_expand": "Making Hainan chicken rice at home is an indulgent and cozy meal. It features a poached whole chicken served alongside aromatic jasmine rice cooked in rendered chicken fat, garlic, and ginger, all brought together with a trio of ginger scallion, chili, and sweet soy sauces.",
+    "image_file": "images/hainanese-chicken-rice.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/hainan-chicken-icon.jpg",
+    "ground_truth_ingredients": [
+      "whole chicken",
+      "jasmine rice",
+      "chicken fat",
+      "garlic",
+      "ginger",
+      "scallion",
+      "chili",
+      "sweet soy sauce"
+    ]
+  },
+  {
+    "title": "Cháo Gà (Vietnamese Chicken Rice Porridge / Congee)",
+    "description": "A simple, and nourishing Vietnamese rice porridge called cháo gà. Perfect for when you're under the weather, or when you simply want a delicious rice porridge that can easily feed a large group.",
+    "description_expand": "A simple, and nourishing Vietnamese rice porridge called cháo gà, simmered with chicken, fresh ginger, and onions. Perfect for when you're under the weather, or when you simply want a delicious rice porridge garnished with fresh herbs and youtiao that can easily feed a large group.",
+    "image_file": "images/cháo-gà-vietnamese-chicken-rice-porridge-congee.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/chao-ga-sq.jpg",
+    "ground_truth_ingredients": [
+      "chicken",
+      "fresh ginger",
+      "onions",
+      "fresh herbs",
+      "youtiao"
+    ]
+  },
+  {
+    "title": "Chinese Sausage with Sticky Rice (Xôi Lạp Xưởng)",
+    "description": "Al dente and sticky rice with plump and juicy pieces of flavorful lap cheong, this recipe will teach you a very simple and easy recipe to enjoy Chinese sausage on a weeknight.",
+    "description_expand": "Al dente and sticky glutinous rice paired with plump and juicy pieces of flavorful Chinese sausage (lap cheong). This recipe will teach you a very simple and easy method to enjoy savory sticky rice seasoned with soy sauce and oyster sauce on a weeknight.",
+    "image_file": "images/chinese-sausage-with-sticky-rice-xôi-lạp-xưởng.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/chinese-sausage-closeup.jpg",
+    "ground_truth_ingredients": [
+      "glutinous rice",
+      "Chinese sausage (lap cheong)",
+      "soy sauce",
+      "oyster sauce"
+    ]
+  },
+  {
+    "title": "Vietnamese Spicy Lemongrass Chicken (Gà Xào Sả Ớt)",
+    "description": "Spicy lemongrass chicken is an aromatic and easy, one-pot recipe that is perfect for a shared family meal.",
+    "description_expand": "Spicy lemongrass chicken is an aromatic and easy, one-pot recipe featuring tender chicken stir-fried with minced lemongrass, garlic, and sambal. It creates a savory, spicy dish with a touch of fish sauce that is perfect for a shared family meal.",
+    "image_file": "images/vietnamese-spicy-lemongrass-chicken-gà-xào-sả-ớt.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/ga-xa-ot.jpg",
+    "ground_truth_ingredients": [
+      "chicken",
+      "lemongrass",
+      "garlic",
+      "sambal",
+      "fish sauce"
+    ]
+  },
+  {
+    "title": "Bò Kho (Vietnamese Beef Stew)",
+    "description": "An easy to make, mouth-meltingly tender braise loaded with herbs and aromatics, in a broth that will have you going back with more Vietnamese baguette!",
+    "description_expand": "An easy to make, mouth-meltingly tender braise using beef shank loaded with herbs and aromatics like lemongrass, star anise, and ginger. Simmered with carrots in a rich tomato and soy-based broth, it will have you going back with more Vietnamese baguette!",
+    "image_file": "images/bò-kho-vietnamese-beef-stew.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/viet-beef-stew-closeup.jpg",
+    "ground_truth_ingredients": [
+      "beef shank",
+      "herbs",
+      "lemongrass",
+      "star anise",
+      "ginger",
+      "carrots",
+      "tomato",
+      "soy sauce",
+      "Vietnamese baguette"
+    ]
+  },
+  {
+    "title": "Bò Lúc Lắc (Vietnamese Shaking Beef) with Tomato Rice",
+    "description": "This homemade shaking beef recipe is full of tender bites of beef, vegetables, and tomato rice that will make you want to eat more.",
+    "description_expand": "This homemade shaking beef recipe is full of tender bites of ribeye steak marinated in oyster sauce and garlic. Paired with sautéed onions, peppers, and savory tomato rice, it's a complete meal that will make you want to eat more.",
+    "image_file": "images/bò-lúc-lắc-vietnamese-shaking-beef-with-tomato-rice.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/bo-luc-lac-n-veggies.jpg",
+    "ground_truth_ingredients": [
+      "ribeye steak",
+      "oyster sauce",
+      "garlic",
+      "onions",
+      "peppers",
+      "tomato rice"
+    ]
+  },
+  {
+    "title": "Mì Khô Xá Xíu (Vietnamese Dry Noodles with Char Xiu Pork)",
+    "description": "This mì khô recipe, aka Vietnamese dry egg noodles, is an amazing dish that always hits the spot, with char siu pork, spare ribs, and crispy pork fat.",
+    "description_expand": "This mì khô recipe, aka Vietnamese dry egg noodles, is an amazing dish that always hits the spot. It combines springy egg noodles with homemade char siu pork shoulder, a savory oyster sauce seasoning, and crispy pork fat for texture.",
+    "image_file": "images/mì-khô-xá-xíu-vietnamese-dry-noodles-with-char-xiu-pork.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/mi-xa-xiu-kho.jpg",
+    "ground_truth_ingredients": [
+      "egg noodles",
+      "char siu pork shoulder",
+      "oyster sauce",
+      "pork fat"
+    ]
+  },
+  {
+    "title": "Bánh Giò Recipe (Vietnamese Steamed Pork \"Dumplings\")",
+    "description": "Originally street food, these little steamed 'dumplings' have an outer layer of savory rice flour, with ground pork and mushroom as the delicious filling.",
+    "description_expand": "Originally street food, these little steamed 'dumplings' are wrapped in banana leaves and have an outer layer of savory rice and corn flour dough, with a seasoned ground pork, onion, and woodear mushroom mixture as the delicious filling.",
+    "image_file": "images/bánh-giò-recipe-vietnamese-steamed-pork-dumplings.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/banh-gio-final.jpg",
+    "ground_truth_ingredients": [
+      "banana leaves",
+      "rice flour",
+      "corn flour",
+      "ground pork",
+      "onion",
+      "woodear mushroom"
+    ]
+  },
+  {
+    "title": "Asian Garlic Noodles (Quick and Easy)",
+    "description": "Super easy and garlicky noodles that I love making with wonton noodles. Of course any kind of pasta would work with this too. An excellent dish to eat on its own, but great when paired with simple seafoods too.",
+    "description_expand": "Super easy and garlicky noodles that I love making with fresh wonton noodles tossed in a rich sauce of butter, abundant minced garlic, and oyster sauce. An excellent dish to eat on its own, but great when paired with simple seafoods too.",
+    "image_file": "images/asian-garlic-noodles-quick-and-easy.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/garlic-noodle-recipe-completed.jpg",
+    "ground_truth_ingredients": [
+      "wonton noodles",
+      "butter",
+      "garlic",
+      "oyster sauce"
+    ]
+  },
+  {
+    "title": "Miến Gà - Vietnamese Chicken Soup w/ Glass Noodles",
+    "description": "A comforting Vietnamese chicken soup with clear glass (mung bean) noodles. Originally from northern Vietnam but now found throughout, and available in restaurants in the US too.",
+    "description_expand": "A comforting Vietnamese chicken soup made with clear glass (mung bean) noodles and tender chicken meat. Simmered in a clear, savory broth and topped with cilantro and fried shallots, it is originally from northern Vietnam but now found throughout.",
+    "image_file": "images/miến-gà---vietnamese-chicken-soup-w-glass-noodles.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/vietnamese-chicken-glass-noodle-soup2.jpg",
+    "ground_truth_ingredients": [
+      "glass (mung bean) noodles",
+      "chicken",
+      "cilantro",
+      "fried shallots"
+    ]
+  },
+  {
+    "title": "Vietnamese Rice Paper Pork Chops (Cơm Sườn Nướng)",
+    "description": "A recipe I had at mom's restaurant as a kid all the time. This is a quintessential Vietnamese rice dish with flavor-packed grilled pork. Easy to make even in batches and a crowd favorite!",
+    "description_expand": "A recipe I had at mom's restaurant as a kid all the time. This is a quintessential Vietnamese rice dish with pork chops marinated in lemongrass, garlic, and fish sauce. Easy to make even in batches and a crowd favorite!",
+    "image_file": "images/vietnamese-pork-chops-sườn-nướng.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/suon-nuong-recipe-card.jpg",
+    "ground_truth_ingredients": [
+      "pork chops",
+      "lemongrass",
+      "garlic",
+      "fish sauce"
+    ]
+  },
+  {
+    "title": "Wonton Soup",
+    "description": "Surprisingly simple and satisfying wonton soup recipe for a quick and easy dinner. Even easier to make if you have helping hands to wrap the wontons.",
+    "description_expand": "Surprisingly simple and satisfying wonton soup recipe featuring delicate wrappers filled with seasoned ground pork. Simmered in a clear chicken broth with baby bok choy, it makes for a quick and easy dinner.",
+    "image_file": "images/wonton-soup.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/landscape-soup.jpg",
+    "ground_truth_ingredients": [
+      "wonton wrappers",
+      "ground pork",
+      "chicken broth",
+      "baby bok choy"
+    ]
+  },
+  {
+    "title": "Bánh Xèo (Vietnamese Sizzling Pancakes / Crêpes)",
+    "description": "Here's a time tested recipe from Mom herself! Nothing like the satisfying crunch of these sizzling crepes, wrapped in veggies and dipped in perfectly balanced fish sauce.",
+    "description_expand": "Here's a time tested recipe from Mom herself! Nothing like the satisfying crunch of these sizzling crepes made from rice flour, turmeric, and coconut cream. They are filled with savory pork belly, shrimp, and bean sprouts, then wrapped in veggies and dipped in fish sauce.",
+    "image_file": "images/bánh-xèo-vietnamese-sizzling-pancakes-crêpes.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/5-banh-xeo2.jpg",
+    "ground_truth_ingredients": [
+      "rice flour",
+      "turmeric",
+      "coconut cream",
+      "pork belly",
+      "shrimp",
+      "bean sprouts",
+      "fish sauce"
+    ]
+  },
+  {
+    "title": "Bún Bò Huế - Spicy Vietnamese Beef and Pork Noodle Soup",
+    "description": "A rich and flavorful Vietnamese soup that is absoultely loaded with aromatics, pork flavor and meat with a refreshing contrast of crisp and light veggies and a spritz of lemon.",
+    "description_expand": "A rich and flavorful Vietnamese soup that is absolutely loaded with aromatics like lemongrass and shrimp paste. It features beef shank, pork hocks, and thick rice noodles in a spicy broth, offering a refreshing contrast of crisp veggies and a spritz of lemon.",
+    "image_file": "images/bún-bò-huế---spicy-vietnamese-beef-and-pork-noodle-soup.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/bun-bo-hue-bowl.jpg",
+    "ground_truth_ingredients": [
+      "lemongrass",
+      "shrimp paste",
+      "beef shank",
+      "pork hocks",
+      "rice noodles",
+      "lemon"
+    ]
+  },
+  {
+    "title": "Bún Nem Nướng - Vietnamese Grilled Pork Meatballs and Rice Noodles",
+    "description": "Savory, flavor-packed grilled pork meatballs over noodles, with a medley of aromatic herbs all married together with a balanced Vietnamese fish sauce. And it's easy to make!",
+    "description_expand": "Savory, flavor-packed grilled pork meatballs seasoned with garlic and fish sauce served over vermicelli noodles. Accompanied by a medley of aromatic herbs and lettuce, it's all married together with a balanced Vietnamese fish sauce.",
+    "image_file": "images/bún-nem-nướng---vietnamese-grilled-pork-meatballs-and-rice-noodles.jpg",
+    "image_url": "https://www.hungryhuy.com/wp-content/uploads/3-bun-nem-nuong-300x198-1.jpg",
+    "ground_truth_ingredients": [
+      "pork meatballs",
+      "garlic",
+      "fish sauce",
+      "vermicelli noodles",
+      "aromatic herbs",
+      "lettuce"
+    ]
+  },
+  {
+    "title": "Bún Thang - Vietnamese Soup with Chicken, Pork, and Egg",
+    "description": "A comforting chicken broth based Vietnamese soup from the North. Topped with shredded chicken, eggs, pork sausage and aromatic Vietnamese coriander.",
+    "description_expand": "A comforting chicken broth based Vietnamese soup from the North. Topped with shredded chicken, thin strips of fried egg, julienned pork sausage (chả lụa), and aromatic Vietnamese coriander over rice vermicelli.",
+    "image_file": "images/bún-thang---vietnamese-soup-with-chicken-pork-and-egg.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/bun-thang-w-shrimp-paste-chile-1.jpg",
+    "ground_truth_ingredients": [
+      "chicken broth",
+      "chicken",
+      "egg",
+      "pork sausage (chả lụa)",
+      "Vietnamese coriander",
+      "rice vermicelli"
+    ]
+  },
+  {
+    "title": "Cá Kho Tộ Recipe - Vietnamese Caramelized and Braised Fish",
+    "description": "This is a Vietnamese classic of caramelized, sweet and salty braised fish with a moutwatering sauce perfect with lots of white rice.",
+    "description_expand": "This is a Vietnamese classic of catfish braised in a clay pot with coconut water and fish sauce. It creates a caramelized, sweet and salty sauce that is perfect with lots of white rice.",
+    "image_file": "images/cá-kho-tộ-recipe---vietnamese-caramelized-and-braised-fish.jpg",
+    "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/ca-kho-featured.jpg",
+    "ground_truth_ingredients": [
+      "catfish",
+      "coconut water",
+      "fish sauce",
+      "white rice"
+    ]
+  },
+    {
+      "title": "Vietnamese Chicken Curry Recipe (Cà Ri Gà)",
+      "description": "Easy Vietnamese comfort food with marinated chicken, carrots, potatoes, and a ton of flavor from curry powder and lemongrass. Perfect to make large batches of and served with fresh, toasty baguette or rice!",
+      "description_expand": "Easy Vietnamese comfort food with chicken marinated in curry powder and lemongrass, simmered with tender carrots and potatoes in a rich coconut cream broth. Perfect to make large batches of and served with fresh, toasty baguette or rice!",
+      "image_file": "images/vietnamese-chicken-curry-recipe-cà-ri-gà.jpg",
+      "image_url": "https://www.hungryhuy.com/wp-content/uploads/vietnamese-chicken-curry-baguette.jpg",
+      "ground_truth_ingredients": [
+        "chicken",
+        "curry powder",
+        "lemongrass",
+        "carrots",
+        "potatoes",
+        "coconut cream",
+        "baguette",
+        "rice"
+      ]
+    },
+    {
+      "title": "Bún Thịt Nướng Recipe (Vietnamese Grilled Pork and Rice Noodles)",
+      "description": "Vietnamese bún thịt nướng is a delicious combination of grillled pork, noodles, veggies, and fish sauce.You have your sweet bits, sour bits, caramelization, some crunch, and aromatic herbs in a colorful bowl. And it's easy to make",
+      "description_expand": "Vietnamese bún thịt nướng is a delicious combination of grilled pork shoulder marinated with lemongrass and garlic, served over rice noodles. You have your sweet bits, sour bits, and crunch from egg rolls and peanuts in a colorful bowl.",
+      "image_file": "images/bún-thịt-nướng-recipe-vietnamese-grilled-pork-and-rice-noodles.jpg",
+      "image_url": "https://www.hungryhuy.com/wp-content/uploads/bun-thit-nuong-h2-1.jpg",
+      "ground_truth_ingredients": [
+        "grilled pork shoulder",
+        "lemongrass",
+        "garlic",
+        "rice noodles",
+        "egg rolls",
+        "peanuts"
+      ]
+    },
+    {
+      "title": "Bò Bía - Vietnamese Spring Rolls With Chinese Sausage, Jicama, Carrot, Egg",
+      "description": "This makes about 8-10 rolls, depending on size. This recipe easily doubles.",
+      "description_expand": "This makes about 8-10 rolls, depending on size. These fresh spring rolls are packed with stir-fried jicama and carrots, savory Chinese sausage, dried shrimp, and egg strips, all wrapped in soft rice paper.",
+      "image_file": "images/bò-bía---vietnamese-spring-rolls-with-chinese-sausage-jicama-carrot-egg.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/bo-bia-vert-1.jpg",
+      "ground_truth_ingredients": [
+        "jicama",
+        "carrots",
+        "Chinese sausage",
+        "dried shrimp",
+        "egg strips",
+        "rice paper"
+      ]
+    },
+    {
+      "title": "Gà Kho (Vietnamese Caramelized Chicken)",
+      "description": "Packed with aromatics and spice, balanced with fish sauce to season and create the delicious Vietnamese caramelized chicken, which is pretty easy to make!",
+      "description_expand": "Packed with aromatics like ginger and garlic, this dish uses chicken drumsticks braised in a savory caramel sauce made from fish sauce and brown sugar. It creates a delicious Vietnamese caramelized chicken which is pretty easy to make!",
+      "image_file": "images/gà-kho-vietnamese-caramelized-chicken.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/ga-kho-hero-scaled.jpg",
+      "ground_truth_ingredients": [
+        "chicken drumsticks",
+        "ginger",
+        "garlic",
+        "fish sauce",
+        "brown sugar"
+      ]
+    },
+    {
+      "title": "Vietnamese Egg Rolls and Rice Noodles Recipe (Bún Chả Giò)",
+      "description": "The prep time assumes you have your egg rolls made already.",
+      "description_expand": "The prep time assumes you have your crispy pork egg rolls made already. Serve them over soft vermicelli noodles with fresh cucumbers, lettuce, and herbs, all tied together with sweet and sour dipping sauce.",
+      "image_file": "images/vietnamese-egg-rolls-and-rice-noodles-recipe-bún-chả-giò.jpg",
+      "image_url": "https://cdn.shortpixel.ai/spai2/q_glossy+ret_img+to_auto/www.hungryhuy.com/wp-content/uploads/bun-cha-gio1-1.jpg",
+      "ground_truth_ingredients": [
+        "crispy pork egg rolls",
+        "vermicelli noodles",
+        "cucumbers",
+        "lettuce",
+        "herbs",
+        "sweet and sour dipping sauce"
+      ]
+    },
+    {
+      "title": "Thịt Kho - Vietnamese Braised Pork with Eggs",
+      "description": "Super tender pork, and seasoned hard-boiled eggs, thịt kho is really easy to make, and the comforting, traditional Vietnamese dish that reminds me of my childhood.",
+      "description_expand": "Super tender pork belly and shoulder braised in coconut soda and fish sauce alongside seasoned hard-boiled eggs. Thịt kho is really easy to make, and the comforting, traditional Vietnamese dish that reminds me of my childhood.",
+      "image_file": "images/thịt-kho---vietnamese-braised-pork-with-eggs.jpg",
+      "image_url": "https://www.hungryhuy.com/wp-content/uploads/sq-1-thit-kho.jpg",
+      "ground_truth_ingredients": [
+        "pork belly",
+        "pork shoulder",
+        "coconut soda",
+        "fish sauce",
+        "hard-boiled eggs"
+      ]
+    },
+    {
+      "title": "Chicken Bamboo Noodle Soup (Bún Măng Gà)",
+      "description": "Light, savory, and full of bamboo flavor and crunch, this chicken noodle soup is perfect for a comforting bowl that warms the soul without much effort.",
+      "description_expand": "Light, savory, and full of texture from bamboo shoots and tender chicken, this noodle soup features a clear broth infused with ginger and coriander. It is perfect for a comforting bowl of vermicelli that warms the soul without much effort.",
+      "image_file": "images/chicken-bamboo-noodle-soup-bún-măng-gà.jpg",
+      "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2025/08/2025_08_17-Bun-Mang-Ga59577.jpg?fit=3635%2C3635&ssl=1",
+      "ground_truth_ingredients": [
+        "bamboo shoots",
+        "chicken",
+        "ginger",
+        "coriander",
+        "vermicelli"
+      ]
+    },
+    {
+      "title": "Quick and Delicious Chicken Udon",
+      "description": "This chicken udon is everything you want in a weeknight meal, flavorful and ready in about 30 minutes. Chewy noodles, a light broth, and tender chicken come together in one comforting bowl.",
+      "description_expand": "This chicken udon is everything you want in a weeknight meal, ready in about 30 minutes. Chewy frozen udon noodles, a light dashi and soy broth, and tender chunks of chicken thigh come together with bok choy in one comforting bowl.",
+      "image_file": "images/quick-and-delicious-chicken-udon.jpg",
+      "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2025/07/2025_09_23-Chicken-Udon50356-3.jpg?fit=3941%2C3941&ssl=1",
+      "ground_truth_ingredients": [
+        "frozen udon noodles",
+        "dashi",
+        "soy broth",
+        "chicken thigh",
+        "bok choy"
+      ]
+    },
+    {
+      "title": "Costco Salmon for Sashimi, Sushi and Poke",
+      "description": "Trusting your senses and doing a bit of prep, Costco’s farm-raised salmon can make fresh and delicious sashimi, sushi, or poke.",
+      "description_expand": "Trusting your senses and doing a bit of prep with a simple salt cure, Costco’s farm-raised Atlantic salmon can be transformed into fresh and delicious sashimi, sushi, or poke right at home.",
+      "image_file": "images/costco-salmon-for-sashimi-sushi-and-poke.jpg",
+      "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2025/08/2025_08_08-salmon-costco-sasahimi-and-poke504356.jpg?fit=3631%2C3631&ssl=1",
+      "ground_truth_ingredients": [
+        "Atlantic salmon",
+        "salt"
+      ]
+    },
+    {
+      "title": "Vietnamese Savory Square Cake for Lunar New Year (Bánh Chưng)",
+      "description": "Get ready for Lunar New Year with this easy-to-follow Bánh Chưng recipe! This recipe includes both stovetop and pressure cooker options, plus a step-by-step wrapping tutorials to make preparation a breeze. This recipe makes four cakes with each cake yielding about 4 servings.",
+      "description_expand": "Get ready for Lunar New Year with this easy-to-follow Bánh Chưng recipe! It features a classic filling of seasoned pork belly and mung beans encased in sticky sweet rice and wrapped in banana leaves. This recipe includes both stovetop and pressure cooker options to make preparation a breeze.",
+      "image_file": "images/vietnamese-savory-square-cake-for-lunar-new-year-bánh-chưng.jpg",
+      "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/ea0f5-2024_02_01eosm59351-edit.jpg?fit=1000%2C1000&ssl=1",
+      "ground_truth_ingredients": [
+        "pork belly",
+        "mung beans",
+        "sticky sweet rice",
+        "banana leaves"
+      ]
+    },
+    {
+      "title": "Korean-Style Easy Oxtail Radish Soup",
+      "description": "This Korean-style oxtail and radish soup features a rich, collagen-packed broth with tender oxtail bones and thinly-sliced radish. Enjoy with steamed rice, noodles or on its own.",
+      "description_expand": "This Korean-style oxtail and radish soup features a rich, collagen-packed broth made from simmering tender oxtail bones, aromatics, and thinly-sliced Korean radish. Seasoned simply with soy sauce and garlic, it is perfect to enjoy with steamed rice or noodles.",
+      "image_file": "images/korean-style-easy-oxtail-radish-soup.jpg",
+      "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/bb323-2024_01_11eosm59245.jpg?fit=1000%2C1000&ssl=1",
+      "ground_truth_ingredients": [
+        "oxtail bones",
+        "Korean radish",
+        "soy sauce",
+        "garlic"
+      ]
+    },
+    {
+      "title": "Black Pepper Beef with Noodles and Vegetables Stir Fry",
+      "description": "A delicious combination of vegetables, thick yellow Asian noodles, and tender beef, tossed in a peppery sweet and savory brown sauce. This healthy dinner option is easily customizable and makes excellent leftovers for the next day.",
+      "description_expand": "A delicious combination of fresh bell peppers, onions, thick yellow Asian noodles, and tender marinated beef sirloin. Everything is tossed in a peppery sweet and savory brown sauce made from oyster sauce and dark soy sauce, making for a healthy dinner option.",
+      "image_file": "images/black-pepper-beef-with-noodles-and-vegetables-stir-fry.jpg",
+      "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/e69f3-2023_11_08eosm58472.jpg?fit=2500%2C2500&ssl=1",
+      "ground_truth_ingredients": [
+        "bell peppers",
+        "onions",
+        "thick yellow Asian noodles",
+        "beef sirloin",
+        "oyster sauce",
+        "dark soy sauce"
+      ]
+    },
+    {
+      "title": "Savory Sticky Rice with Chinese Sausage (Xôi Mặn/Lo Mai Fan)",
+      "description": "A yummy dish of warm, fragrant sticky rice infused with the savory goodness of Chinese sausage, dried shrimp, and dried shiitake mushrooms. Top with crunchy fried shallots for texture and scallion oil for an aromatic finish.",
+      "description_expand": "A yummy dish of warm, fragrant sweet rice infused with the savory goodness of Chinese sausage (lap cheong), dried shrimp, and dried shiitake mushrooms. Seasoned with soy sauce and topped with crunchy fried shallots and scallion oil, it offers a perfect balance of texture and flavor.",
+      "image_file": "images/savory-sticky-rice-with-chinese-sausage-xôi-mặnlo-mai-fan.jpg",
+      "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/1d782-2023_11_30eosm58742.jpg?fit=2500%2C2500&ssl=1",
+      "ground_truth_ingredients": [
+        "sweet rice",
+        "Chinese sausage (lap cheong)",
+        "dried shrimp",
+        "dried shiitake mushrooms",
+        "soy sauce",
+        "fried shallots",
+        "scallion oil"
+      ]
+    },
+    {
+      "title": "Vietnamese Beef Stew (Bò Kho)",
+      "description": "A traditional Vietnamese beef stew, is made with tender beef, carrots, and aromatic spices in a savory tomato broth. Enjoy it with rice, a baguette, or noodles.",
+      "description_expand": "A traditional Vietnamese beef stew made with tender beef chuck and carrots simmered in a savory broth enriched with tomato paste, coconut soda, and aromatic spices like lemongrass, star anise, and cinnamon. Enjoy it with rice, a baguette, or noodles.",
+      "image_file": "images/vietnamese-beef-stew-bò-kho.jpg",
+      "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/01079-2023_11_10eosm58558.jpg?fit=2500%2C2500&ssl=1",
+      "ground_truth_ingredients": [
+        "beef chuck",
+        "carrots",
+        "tomato paste",
+        "coconut soda",
+        "lemongrass",
+        "star anise",
+        "cinnamon"
+      ]
+    },
+    {
+      "title": "Vietnamese Steamed Rice Noodle Sheets/Rolls (Bánh Ướt)",
+      "description": "Soft, delicate, and full of flavor, bánh ướt is a Vietnamese street food that you won't want to miss. These thin rice sheets are steamed to perfection and then served with various toppings, such as cucumbers, Vietnamese ham, beansprouts, and a flavorful dipping sauce. This recipe makes 15 rolls/rice sheets.",
+      "description_expand": "Soft, delicate, and full of flavor, bánh ướt is a Vietnamese street food made from a silky batter of rice flour and tapioca starch. These thin sheets are served with toppings like Vietnamese ham (Chả Lụa), bean sprouts, cucumber, and fried shallots, all brought together with a sweet chili dipping sauce.",
+      "image_file": "images/vietnamese-steamed-rice-noodle-sheetsrolls-bánh-ướt.jpg",
+      "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/3b656-2023_09_17eosm507136.jpg?fit=2500%2C2500&ssl=1",
+      "ground_truth_ingredients": [
+        "rice flour",
+        "tapioca starch",
+        "Vietnamese ham (Chả Lụa)",
+        "bean sprouts",
+        "cucumber",
+        "fried shallots",
+        "sweet chili dipping sauce"
+      ]
+    },
+    {
+      "title": "Northern Vietnam Vermicelli Noodles with Grilled Pork Meatballs (Bun Cha Hanoi)",
+      "description": "My favorite Vietnamese dish of all time, this refreshing and light dish is made with rice noodles, charcoal-grilled pork patties, fresh vegetables and Vietnamese herbs. It's served with a sweet chili sauce and pickled vegetables to bring all the wonderful flavors of Vietnam together.",
+      "description_expand": "My favorite Vietnamese dish of all time, featuring rice vermicelli noodles and charcoal-grilled pork patties seasoned with lemongrass and roasted rice powder. It's served with fresh herbs and a dipping sauce made with coconut soda and pickled green papaya to bring all the wonderful flavors together.",
+      "image_file": "images/northern-vietnam-vermicelli-noodles-with-grilled-pork-meatballs-bun-cha-hanoi.jpg",
+      "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/f563b-2023_08_15eosm506634.jpg?fit=2500%2C2500&ssl=1",
+      "ground_truth_ingredients": [
+        "rice vermicelli noodles",
+        "charcoal-grilled pork patties",
+        "lemongrass",
+        "roasted rice powder",
+        "fresh herbs",
+        "coconut soda",
+        "pickled green papaya"
+      ]
+    },
+    {
+      "title": "Hanoi Fried Fish with Turmeric and Dill (Chả Cá Lã Vọng)",
+      "description": "A flavorful fried fish with turmeric and dill, served with rice noodles, peanuts, fresh herbs, vegetables, and a pungent fermented shrimp sauce. A must-try dish from Hanoi's Old Quarter.",
+      "description_expand": "A flavorful fried fish dish marinated with turmeric and galangal, then cooked with abundant fresh dill and green onions. Served with rice noodles, roasted peanuts, and a pungent fermented shrimp sauce (Mắm Tôm), it is a must-try classic from Hanoi.",
+      "image_file": "images/hanoi-fried-fish-with-turmeric-and-dill-chả-cá-lã-vọng.jpg",
+      "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/b922b-2023_07_31eosm506357.jpg?fit=2500%2C2500&ssl=1",
+      "ground_truth_ingredients": [
+        "white fish fillets",
+        "turmeric",
+        "galangal",
+        "dill",
+        "green onions",
+        "rice noodles",
+        "roasted peanuts",
+        "fermented shrimp sauce (Mắm Tôm)"
+      ]
+    },
+    [
+        {
+          "title": "Quick and Easy Beef Pho with Beef Ribs (3 Servings Only)",
+          "description": "This streamlined version of the classic beef phở is perfect for a small family or for one person with a few leftovers. Enjoy an authentic taste of the popular Vietnamese beef noodle soup, made from scratch, without the fuss.",
+          "description_expand": "This streamlined version of the classic beef phở uses meaty beef ribs and spice packets to create a rich broth without the long wait. Enjoy an authentic taste of the popular Vietnamese beef noodle soup with fresh rice noodles and aromatics like ginger and charred onion.",
+          "image_file": "images/quick-and-easy-beef-pho-with-beef-ribs-3-servings-only.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/3240a-2023_07_12eosm57078-enhanced-nr-edit.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "beef ribs",
+            "spice packets",
+            "fresh rice noodles",
+            "ginger",
+            "charred onion"
+          ]
+        },
+        {
+          "title": "Vietnamese Beef Noodle Soup (Pho Bo)",
+          "description": "Enjoy the wonderful flavors of Vietnam's with this traditional beef pho recipe. This Southern-style variation of beef pho features flat rice noodles with tender beef slices in an aromatic and hearty beef broth.",
+          "description_expand": "Enjoy the wonderful flavors of Vietnam with this traditional Southern-style beef pho. It features flat rice noodles and tender eye-round steak submerged in a hearty broth made from 8 lbs of beef bones and oxtail, simmered with charred ginger, star anise, cinnamon, and cloves.",
+          "image_file": "images/vietnamese-beef-noodle-soup-pho-bo.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/48f43-2023_06_09eosm506018.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "flat rice noodles",
+            "eye-round steak",
+            "beef bones",
+            "oxtail",
+            "charred ginger",
+            "star anise",
+            "cinnamon",
+            "cloves"
+          ]
+        },
+        {
+          "title": "Vietnamese Sizzling Steak and Eggs (Bò Né)",
+          "description": "A delicious and popular Vietnamese steak and egg breakfast. Enjoy with a warm baguette for scooping up every bite.",
+          "description_expand": "A delicious and popular Vietnamese breakfast where beef steak is marinated in oyster sauce and fish sauce, then seared in butter with onions and tomatoes. Served sizzling alongside fried eggs, it is best enjoyed with a warm baguette for scooping up every bite.",
+          "image_file": "images/vietnamese-sizzling-steak-and-eggs-bò-né.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/2cbf4-2023_08_05eosm506473-edit.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "beef steak",
+            "oyster sauce",
+            "fish sauce",
+            "butter",
+            "onions",
+            "tomatoes",
+            "fried eggs",
+            "baguette"
+          ]
+        },
+        {
+          "title": "Central Vietnam Must-Eat Noodle Dish: Mi Quang",
+          "description": "A must-try noodle dish from Quang Nam Province. This soup features turmeric rice noodles in a flavorful broth with fresh herbs and vegetables.",
+          "description_expand": "A must-try noodle dish from Quang Nam Province featuring distinctive turmeric-tinted yellow rice noodles. The flavorful broth is made from pork bones, pork belly, and shrimp, seasoned with turmeric and paprika, then finished with crunchy toasted peanuts and sesame rice crackers.",
+          "image_file": "images/central-vietnam-must-eat-noodle-dish-mi-quang.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/e5e0e-2023_04_28eos2bm56728.jpg?fit=1666%2C1666&ssl=1",
+          "ground_truth_ingredients": [
+            "turmeric-tinted yellow rice noodles",
+            "pork bones",
+            "pork belly",
+            "shrimp",
+            "turmeric",
+            "paprika",
+            "toasted peanuts",
+            "sesame rice crackers",
+            "fresh herbs",
+            "vegetables"
+          ]
+        },
+        {
+          "title": "Air Fried Char Siu Chicken Wings (Canh Ga Xa Xiu)",
+          "description": "A quick and tasty Chinese barbecue chicken wings recipe using an air fryer. These chicken wings have a sweet and savory sticky glaze outside, and tender and flavorful inside. Enjoy the wonderful flavor of char siu in chicken form!",
+          "description_expand": "A quick and tasty recipe using an air fryer to create wings with a sweet and savory sticky glaze. The wings are marinated in a blend of Char Siu seasoning, Chinese five-spice, hoisin, and honey, resulting in a tender interior and a flavorful, barbecue-like exterior.",
+          "image_file": "images/air-fried-char-siu-chicken-wings-canh-ga-xa-xiu.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/5c57c-2023_03_02eosm56467.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "chicken wings",
+            "Char Siu seasoning",
+            "Chinese five-spice",
+            "hoisin",
+            "honey"
+          ]
+        },
+        {
+          "title": "Vietnamese Chicken Soup with Glass Noodles (Mien Ga)",
+          "description": "A comforting noodle soup with silky mung bean noodles in a flavorful chicken broth. Perfect for a cozy, light meal at home.",
+          "description_expand": "A comforting noodle soup featuring silky mung bean (glass) noodles in a clear, golden broth made from a whole simmered chicken. Infused with charred ginger, coriander seeds, and a touch of turmeric, it is finished with fried shallots and fresh cilantro.",
+          "image_file": "images/vietnamese-chicken-soup-with-glass-noodles-mien-ga.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/6fd05-2023_04_23eosm56665.jpg?fit=2500%2C1667&ssl=1",
+          "ground_truth_ingredients": [
+            "mung bean (glass) noodles",
+            "whole chicken",
+            "charred ginger",
+            "coriander seeds",
+            "turmeric",
+            "fried shallots",
+            "fresh cilantro"
+          ]
+        },
+        {
+          "title": "Vietnamese Grilled or Baked Snakehead Fish (Ca Loc Nuong)",
+          "description": "Crispy lemongrass fish topped with peanuts and served with nước chấm. Grill, bake, or air fry it. Enjoy it several wraps: wrapped in rice paper, with rice, or in a noodle bowl.",
+          "description_expand": "Crispy snakehead fish marinated with lemongrass and black pepper, then grilled or baked to perfection. It is topped with crunchy toasted peanuts and scallion oil (mỡ hành), ready to be wrapped in rice paper or eaten with rice and savory nước chấm.",
+          "image_file": "images/vietnamese-grilled-or-baked-snakehead-fish-ca-loc-nuong.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/017aa-2023_04_09eosm505544.jpg?fit=2500%2C1667&ssl=1",
+          "ground_truth_ingredients": [
+            "snakehead fish",
+            "lemongrass",
+            "black pepper",
+            "toasted peanuts",
+            "scallion oil (mỡ hành)",
+            "rice paper",
+            "rice",
+            "nước chấm"
+          ]
+        },
+        {
+          "title": "Vietnamese Pork and Seafood Noodle Soup (Hu Tieu Mi)",
+          "description": "A popular Vietnamese noodle soup with a savory broth from simmered pork or chicken bones, dried shrimp, and squid. Served with various noodles, toppings, and styles, it's the most versatile of all Vietnamese noodle soups.",
+          "description_expand": "A popular noodle soup with a rich, savory broth made from simmering pork neckbones with dried shrimp, squid, and daikon. It is the most versatile of Vietnamese soups, loaded with toppings like BBQ pork, shrimp, quail eggs, and garlic chives over your choice of egg or rice noodles.",
+          "image_file": "images/vietnamese-pork-and-seafood-noodle-soup-hu-tieu-mi.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/feae9-2023_03_07eosm505458.jpg?fit=2500%2C1671&ssl=1",
+          "ground_truth_ingredients": [
+            "pork neckbones",
+            "dried shrimp",
+            "squid",
+            "daikon",
+            "BBQ pork",
+            "shrimp",
+            "quail eggs",
+            "garlic chives",
+            "egg noodles",
+            "rice noodles"
+          ]
+        },
+        {
+          "title": "Pan-Fried Soy Sauce Noodles (Mi Xao Xi Dau)",
+          "description": "Here is a quick and easy noodle recipe that is incredibly versatile. Make it a full meal by adding your favorite protein.",
+          "description_expand": "Here is a quick and easy recipe using pan-fried egg noodles tossed in a savory sauce of light and dark soy sauce, oyster sauce, and sesame oil. Stir-fried with crunchy bean sprouts, onions, and garlic chives, it can be a full meal or a base for your favorite protein.",
+          "image_file": "images/pan-fried-soy-sauce-noodles-mi-xao-xi-dau.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/91778-2022_12_18eosm505218.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "pan-fried egg noodles",
+            "light soy sauce",
+            "dark soy sauce",
+            "oyster sauce",
+            "sesame oil",
+            "bean sprouts",
+            "onions",
+            "garlic chives"
+          ]
+        },
+        {
+          "title": "Bún Thịt Nướng (Vietnamese Rice Vermicelli Noodle Bowl)",
+          "description": "The flavors of Vietnam in a bowl. This refreshing rice noodle dish is topped with juicy grilled pork, shrimp, fried spring rolls, fresh herbs, crunchy vegetables, and a drizzle of sweet and savory sauce.",
+          "description_expand": "The flavors of Vietnam in a bowl, featuring cool rice vermicelli noodles topped with lemongrass-marinated grilled pork shoulder and shrimp. Garnished with crispy egg rolls, pickled vegetables, fresh herbs, and peanuts, it is brought together with a drizzle of sweet and savory fish sauce.",
+          "image_file": "images/bún-thịt-nướng-vietnamese-rice-vermicelli-noodle-bowl.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/cea17-2023_02_24eosm56344.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "rice vermicelli noodles",
+            "grilled pork shoulder",
+            "shrimp",
+            "lemongrass",
+            "egg rolls",
+            "pickled vegetables",
+            "fresh herbs",
+            "peanuts",
+            "fish sauce"
+          ]
+        },
+        {
+          "title": "Vietnamese Chicken Porridge (Chao Ga)",
+          "description": "A delicious and comforting dish, Vietnamese chicken porridge is typically made for someone who is sick, someone who can't chew (the elderly), someone who is learning to eat solid foods (babies), or simply for someone who wants good food to warm the belly on a cold winter day.",
+          "description_expand": "A delicious and comforting porridge made by simmering a whole free-range chicken with ginger and onion to create a flavorful stock for the jasmine rice. Seasoned with turmeric and shallot oil, it is served with shredded chicken, Vietnamese coriander, and bean sprouts to warm the belly.",
+          "image_file": "images/vietnamese-chicken-porridge-chao-ga.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/9edfc-2023_01_05eosm55795.jpg?fit=2500%2C1667&ssl=1",
+          "ground_truth_ingredients": [
+            "whole free-range chicken",
+            "ginger",
+            "onion",
+            "jasmine rice",
+            "turmeric",
+            "shallot oil",
+            "Vietnamese coriander",
+            "bean sprouts"
+          ]
+        },
+        {
+          "title": "Vietnamese Crab, Shrimp, Pork and Tomato Noodle Soup (Bun Rieu from Scratch)",
+          "description": "A delicious and authentic Bún Riêu recipe, all from scratch, with added pork hocks, pork blood, and crab/shrimp meatballs. In this recipe, we are skipping the jarred or canned spiced crab and making it all with fresh crab and shrimp.",
+          "description_expand": "A delicious and authentic Bún Riêu recipe made entirely from scratch using fresh crab meat and shrimp to create savory meatballs bound with egg. The broth is rich with pork hocks, tomatoes, and fermented shrimp sauce, served over rice noodles with fried tofu and shredded water spinach.",
+          "image_file": "images/vietnamese-crab-shrimp-pork-and-tomato-noodle-soup-bun-rieu-from-scratch.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/267d2-eosm5_0046-edit.jpg?fit=2500%2C1403&ssl=1",
+          "ground_truth_ingredients": [
+            "fresh crab meat",
+            "shrimp",
+            "egg",
+            "pork hocks",
+            "tomatoes",
+            "fermented shrimp sauce",
+            "rice noodles",
+            "fried tofu",
+            "shredded water spinach"
+          ]
+        },
+        {
+          "title": "30-Minute Pressure Cooker Vietnamese Chicken Noodle Soup Recipe (Instant Pot Pho Ga)",
+          "description": "This Instant Pot chicken pho recipe takes only 30 minutes with the help of a pressure cooker. Enjoy a rich and flavorful bowl of authentic Vietnamese chicken noodle soup without slaving away in the kitchen.",
+          "description_expand": "This Instant Pot recipe yields a rich and flavorful authentic Vietnamese chicken noodle soup in just 30 minutes. A whole chicken is pressure-cooked with charred ginger, onions, cinnamon, and coriander seeds to create a clear, aromatic broth served over soft rice noodles.",
+          "image_file": "images/30-minute-pressure-cooker-vietnamese-chicken-noodle-soup-recipe-instant-pot-pho-ga.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/13660-eosm5_8661.jpg?fit=2500%2C1403&ssl=1",
+          "ground_truth_ingredients": [
+            "whole chicken",
+            "charred ginger",
+            "onions",
+            "cinnamon",
+            "coriander seeds",
+            "soft rice noodles"
+          ]
+        }
+      },
+        {
+          "title": "Vietnamese Steamed Pork Buns (Banh Bao)",
+          "description": "Fluffy steamed buns made with ground pork, quail eggs, woodear mushroom, onions, peas, carrots, and Chinese sausage, Bánh Bao is my favorite for meals on the go. Made with prepackaged flour, this recipe is a great time saver. This recipe makes 12 medium baos.",
+          "image_file": "images/vietnamese-steamed-pork-buns-banh-bao.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/9e353-2023_01_10eosm505276.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "ground pork",
+            "quail eggs",
+            "woodear mushroom",
+            "onions",
+            "peas",
+            "carrots",
+            "Chinese sausage",
+            "prepackaged flour"
+          ]
+        },
+        {
+          "title": "Make Hot Pot at Home: Simple Thai-Style Tom Yum Hot Pot",
+          "description": "A a communal meal featuring a simmering broth in the center of the table, with raw and cooked ingredients for guests to cook themselves. It's a fun way to dine with a group and perfect for warming up on a cold day.",
+          "image_file": "images/make-hot-pot-at-home-simple-thai-style-tom-yum-hot-pot.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/fc66c-after-7576.jpg?fit=2500%2C2000&ssl=1",
+          "ground_truth_ingredients": [
+            "raw and cooked ingredients for guests to cook"
+          ]
+        },
+        {
+          "title": "Vietnamese Coconut Chicken Curry (Cà Ri Gà)",
+          "description": "A warm and delicious bowl of tender chicken and potatoes stewed in a rich and creamy yellow coconut curry broth. Enjoy this three ways: ladled over steamed rice, rice noodles, or serve on the side with a toasty baguette to soak up that bold and amazing flavor.",
+          "image_file": "images/vietnamese-coconut-chicken-curry-cà-ri-gà.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/0f7ca-20220318-eosm5_8336.jpg?fit=2500%2C1403&ssl=1",
+          "ground_truth_ingredients": [
+            "chicken",
+            "potatoes",
+            "yellow coconut curry broth",
+            "steamed rice",
+            "rice noodles",
+            "baguette"
+          ]
+        },
+        {
+          "title": "Easy Char Siu / Chinese Barbecue Chicken Recipe with Spice Premix",
+          "description": "If you love Chinese BBQ pork (char siu), you will love this BBQ chicken recipe. This shortcut uses store-bought Chinese barbecue seasoning mix.",
+          "image_file": "images/easy-char-siu-chinese-barbecue-chicken-recipe-with-spice-premix.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/18d34-eosm50_5696.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "chicken",
+            "Chinese barbecue seasoning mix"
+          ]
+        },
+        {
+          "title": "Quick and Easy Vietnamese Instant Pot Beef Noodle Soup (Pho Bo)",
+          "description": "A quick and easy way to make pho. This Instant Pot pressure cooker pho recipe eliminates a lot of the traditional steps without compromising flavor and authenticity. Enjoy a delicious bowl of pho from scratch in under one hour.",
+          "image_file": "images/quick-and-easy-vietnamese-instant-pot-beef-noodle-soup-pho-bo.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/dd42f-eos2bm50_5872.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "beef bones",
+    "beef (slices or brisket)",
+    "pho rice noodles",
+    "onion",
+    "ginger",
+    "pho spices (star anise, cinnamon, cloves, etc.)",
+    "fish sauce",
+    "sugar",
+    "water"
+          ]
+        },
+        {
+          "title": "15-minute Thai Basil Chicken Stir Fry with Rice, Green Beans and Fried Egg (Pad Krapow Gai)",
+          "description": "Stir fry is an easy way to get a delicious, quick meal on the table. This simple Thai stir fry with chicken and basil, or Pad Krapow Gai, can be whipped up in 15 minutes with easy-to-find ingredients. It's a family favorite, and great for meal prep too!",
+          "image_file": "images/15-minute-thai-basil-chicken-stir-fry-with-rice-green-beans-and-fried-egg-pad-krapow-gai.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/21537-eos-m50_6329.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "chicken",
+            "basil"
+          ]
+        },
+        {
+          "title": "Vietnamese Grilled Beef in Wild Betel / Piper Lolot Leaves (Bò Nướng Lá Lốt)",
+          "description": "A popular Vietnamese street food, these flavorful bites feature marinated ground beef wrapped in fragrant wild betel (Piper Lolot) leaves and grilled over charcoal. Often served as part of the traditional \"Beef Seven Ways\" feast, it's a must-try for any fan of authentic Vietnamese cuisine.",
+          "image_file": "images/vietnamese-grilled-beef-in-wild-betel-piper-lolot-leaves-bò-nướng-lá-lốt.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/6c991-eosm50_5603.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "ground beef",
+            "wild betel (Piper Lolot) leaves"
+          ]
+        },
+        {
+          "title": "Lazy Fried Rice in Rice Cooker Recipe with Chinese Sausage (Cơm Chiên / Cơm Trộn Lạp Xưởng Nồi Cơm Điện)",
+          "description": "Life can get busy. The last thing you want to think about is what to eat. My go-to choice for something quick, delicious, and filling is fried rice. Fried rice is typically made with a wok and stovetop, but this recipe can be done in a rice cooker. Easy-peasy!",
+          "image_file": "images/lazy-fried-rice-in-rice-cooker-recipe-with-chinese-sausage-cơm-chiên-cơm-trộn-lạp-xưởng-nồi-cơm-điện.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/cfdb3-square.jpg?fit=2000%2C2000&ssl=1",
+          "ground_truth_ingredients": [
+            "Chinese sausage"
+          ]
+        },
+        {
+          "title": "Shrimp Fried Rice (Cơm Chiên Tôm)",
+          "description": "A quick and savory meal featuring day-old cold rice stir-fried with tender shrimp, fluffy beaten eggs, and colorful peas and carrots, all seasoned with aromatic garlic, soy sauce, and a hint of white pepper.",
+          "image_file": "images/shrimp-fried-rice-cơm-chiên-tôm.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/07604-eosm5_3601.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "day-old cold rice",
+            "shrimp",
+            "eggs",
+            "peas",
+            "carrots",
+            "garlic",
+            "soy sauce",
+            "white pepper"
+          ]
+        },
+        {
+          "title": "Soy Sauce Whole Roast Chicken (Ga Nuong Xi Dau)",
+          "description": "An Asian-style rotisserie chicken made with a soy sauce or Maggi seasoning sauce base.",
+          "image_file": "images/soy-sauce-whole-roast-chicken-ga-nuong-xi-dau.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/df413-eosm5_3927.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "soy sauce",
+            "Maggi seasoning sauce"
+          ]
+        },
+        {
+          "title": "Traditional Vietnamese Fried Lemongrass Pork Ribs with Fish Sauce (Sườn Chiên Sả)",
+          "description": "A tender and delicious pan-fried, bite-size pork ribs, marinated in an aromatic lemongrass mixture. Serve on its own as an appetizer or with steamed rice for a full meal.",
+          "image_file": "images/traditional-vietnamese-fried-lemongrass-pork-ribs-with-fish-sauce-sườn-chiên-sả.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/1cf86-eosm5_5239.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "pork ribs",
+            "lemongrass",
+            "steamed rice"
+          ]
+        },
+        {
+          "title": "Seafood Bird Nest (Mì Xào Giòn Hải Sản)",
+          "description": "These fried egg noodles, shaped like a bird’s nest, are golden and crunchy on the outside while soaking up a flavorful sauce. Perfect for topping with stir-fried meats and veggies, it's a showstopper.",
+          "image_file": "images/seafood-bird-nest-mì-xào-giòn-hải-sản.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/6a315-untitled-1129.jpg?fit=2500%2C2258&ssl=1",
+          "ground_truth_ingredients": [
+            "egg noodles",
+            "meats",
+            "veggies"
+          ]
+        },
+        {
+          "title": "Easy Vietnamese Crispy Fried Chicken Wing (Restaurant Copycat - Ga Chien Gion)",
+          "description": "This fried chicken recipe is my go-to to quickly satisfy the family without fuss. This recipe uses a ready made batter and seasoning mix that I'm convinced Vietnamese restaurants use as well. Easy, crunchy , and delicious - everything you need in fried chicken.",
+          "image_file": "images/easy-vietnamese-crispy-fried-chicken-wing-restaurant-copycat---ga-chien-gion.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/8e557-eos-m5_1942.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "chicken",
+            "batter",
+            "seasoning mix"
+          ]
+        },
+        {
+          "title": "Vietnamese Grilled Lemongrass and Five-Spice Pork Chop Recipe (Sườn Nướng)",
+          "description": "A sweet and savory Vietnamese grilled pork chops, flavored with lemongrass and five-spice. They're the star of Vietnamese broken rice plates, Cơm Tấm.",
+          "image_file": "images/vietnamese-grilled-lemongrass-and-five-spice-pork-chop-recipe-sườn-nướng.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/5f54c-eos-m5_2698.jpg?fit=2499%2C2499&ssl=1",
+          "ground_truth_ingredients": [
+            "pork chops",
+            "lemongrass",
+            "five-spice"
+          ]
+        },
+        {
+          "title": "Vietnamese Braised Pork Belly and Eggs with Coca Cola / Coke Soda (Thịt Kho Tàu Coca Cola)",
+          "description": "A beloved Vietnamese dish of braised pork belly and eggs. This version uses Coca-Cola to add sweetness, flavor, and rich color to the caramelized pork and eggs. It’s a simple twist that delivers the same delicious, traditional results.",
+          "image_file": "images/vietnamese-braised-pork-belly-and-eggs-with-coca-cola-coke-soda-thịt-kho-tàu-coca-cola.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/f648d-eos-m50_2181.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "pork belly",
+            "eggs",
+            "Coca-Cola"
+          ]
+        },
+        {
+          "title": "Vietnamese Steamed Whole Chicken with Turmeric and Coriander (Gà Hấp Bột Nghệ Rau Răm)",
+          "description": "This steamed chicken recipe is great when you have an abundance of overgrown Vietnamese coriander (rau ram). It’s a whole chicken infused with the amazing aroma of one of the best Vietnamese herbs. Steam it for 45 minutes and serve with a simple lemon, salt, and pepper dipping sauce.",
+          "image_file": "images/vietnamese-steamed-whole-chicken-with-turmeric-and-coriander-gà-hấp-bột-nghệ-rau-răm.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/2f460-untitled-0351.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "whole chicken",
+            "Vietnamese coriander (rau ram)",
+            "lemon",
+            "salt",
+            "pepper"
+          ]
+        },
+        {
+          "title": "Hanoi-Style Beef Noodle Soup with Wok-Seared Steak and Fried Garlic (Pho Tai Lan)",
+          "description": "Pho Tai Lan is a type of Northern-style beef noodle soup where instead of raw slices of beef topping the bowl, it is thin slices of beef and lots of garlic wok-fried in beef fat (tallow). As you can imagine, this extra step adds a whole new level of of flavor to an already very flavorful noodle soup.",
+          "description_expand": "Pho Tai Lan is a unique Northern-style beef noodle soup distinguished by its preparation. Instead of raw beef, thin slices of eye-round steak are wok-seared with an abundance of garlic in beef fat, adding a smoky depth to the rich bone broth infused with cinnamon, star anise, and coriander.",
+          "image_file": "images/hanoi-style-beef-noodle-soup-with-wok-seared-steak-and-fried-garlic-pho-tai-lan.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/91054-pho1.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "eye-round steak",
+            "garlic",
+            "beef fat",
+            "cinnamon",
+            "star anise",
+            "coriander"
+          ]
+        }
+      ]
+
+      [
+        {
+          "title": "Bún Thang (Vietnamese Chicken Noodle Soup)",
+          "description": "An elegant and mild Northern Vietnamese chicken noodle soup topped with thinly sliced chicken, ham, and egg, making it a kid favorite.",
+          "description_expand": "An elegant and mild Northern Vietnamese chicken noodle soup. It features a clear, savory broth made from chicken, dried shrimp, and shiitake mushrooms, beautifully topped with fine julienne strips of tender chicken, egg, and Vietnamese ham (Giò Lụa) over rice vermicelli.",
+          "image_file": "images/bún-thang-vietnamese-chicken-noodle-soup.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/10/bun-thang-hanoi-chicken-noodle-soup-5-watermark.jpg?fit=3167%2C3167&ssl=1",
+          "ground_truth_ingredients": [
+            "chicken",
+            "dried shrimp",
+            "shiitake mushrooms",
+            "egg",
+            "Vietnamese ham (Giò Lụa)",
+            "rice vermicelli"
+          ]
+        },
+        {
+          "title": "Vietnamese Duck Noodle Soup with Bamboo Shoots (Bun Mang Vit)",
+          "description": "A hearty traditional Vietnamese noodle soup with tender duck (or replace with chicken), flavorful broth, and the unique taste of bamboo shoots. An easy to follow recipe, full of traditional flavors.",
+          "description_expand": "A hearty traditional Vietnamese noodle soup pairing tender duck meat with the unique crunch of stewed dried bamboo shoots. Served over vermicelli noodles, the rich broth is balanced by aromatic ginger and accompanied by a zesty ginger fish sauce for dipping.",
+          "image_file": "images/vietnamese-duck-noodle-soup-with-bamboo-shoots-bun-mang-vit.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/09/bun-mang.jpg?fit=2500%2C1575&ssl=1",
+          "ground_truth_ingredients": [
+            "duck meat",
+            "dried bamboo shoots",
+            "vermicelli noodles",
+            "ginger",
+            "ginger fish sauce"
+          ]
+        },
+        {
+          "title": "Banh Canh Cua: Vietnamese Crab Thick Noodle Soup",
+          "description": "Looking for a comforting bowl of soup? This noodle soup comes with shrimp, crab, and thick, chewy noodles in a flavorful broth. It’s a quick and easy seafood dish, perfect for warming the soul during soup season.",
+          "description_expand": "Looking for a comforting bowl of soup? This dish features thick, chewy tapioca noodles in a savory, slightly thickened broth made from pork bones. It is loaded with sweet crab meat and succulent shrimp, making it a perfect warming seafood dish.",
+          "image_file": "images/banh-canh-cua-vietnamese-crab-thick-noodle-soup.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/76d96-banh-canh-cua-crab-1.jpg?fit=2500%2C1667&ssl=1",
+          "ground_truth_ingredients": [
+            "tapioca noodles",
+            "pork bones",
+            "crab meat",
+            "shrimp"
+          ]
+        },
+        {
+          "title": "Chinese-Style Pork and Organ Noodle Soup (Mi Nguoi Hoa)",
+          "description": "A Chinese inspired egg noodle soup in a clear and flavorful pork broth. Choose from a variety of toppings, including blanched choy sum, wontons, squid, shrimp, ground pork, and thinly sliced organs like kidney, heart and liver.",
+          "description_expand": "A Chinese-inspired egg noodle soup served in a clear, flavorful broth simmered with pork bones, dried squid, and shrimp. It offers a variety of textures with toppings like crunchy Choy Sum, savory BBQ pork, wontons, and thinly sliced pork organs.",
+          "image_file": "images/chinese-style-pork-and-organ-noodle-soup-mi-nguoi-hoa.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/1d8ac-chinese-style-pork-noodle-soup-mi-nguoi-hoa1.jpg?fit=2500%2C2286&ssl=1",
+          "ground_truth_ingredients": [
+            "egg noodles",
+            "pork bones",
+            "dried squid",
+            "shrimp",
+            "Choy Sum",
+            "BBQ pork",
+            "wontons",
+            "pork organs (kidney, heart, liver)"
+          ]
+        },
+        {
+          "title": "Seafood Boil Sauce: Garlic Butter Lemon Pepper",
+          "description": "A seafood boil with King crab legs, clams, shrimp, sausage, and sweet corn, all tossed in a fiery garlic lemon pepper sauce—perfect for a feast.",
+          "description_expand": "A seafood boil feast featuring King crab legs, clams, succulent shrimp, sausage, and sweet corn. Everything is tossed in a rich, fiery sauce made from melted butter, abundant garlic, lemon pepper, and Cajun seasoning.",
+          "image_file": "images/seafood-boil-sauce-garlic-butter-lemon-pepper.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/307e9-seafood-boil-sauce-garlic-lemon-pepper5.jpg?fit=2145%2C2145&ssl=1",
+          "ground_truth_ingredients": [
+            "King crab legs",
+            "clams",
+            "shrimp",
+            "sausage",
+            "sweet corn",
+            "butter",
+            "garlic",
+            "lemon pepper",
+            "Cajun seasoning"
+          ]
+        },
+        {
+          "title": "Stir-Fried Water Spinach/Morning Glory with Beef (Rau Muong Xao Thit Bo)",
+          "description": "A quick and flavorful Vietnamese dish with thinly sliced beef stir-fried with water spinach and garlic. It's simple yet delicious, and perfect with steamed rice.",
+          "description_expand": "A quick and flavorful Vietnamese dish featuring thinly sliced beef sirloin stir-fried with crunchy water spinach (Morning Glory). Infused with the aroma of caramelized garlic and seasoned with oyster sauce, it is simple yet delicious.",
+          "image_file": "images/stir-fried-water-spinachmorning-glory-with-beef-rau-muong-xao-thit-bo.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/d227b-rau-muong-xao-thit-bo-toi.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "beef sirloin",
+            "water spinach (Morning Glory)",
+            "garlic",
+            "oyster sauce"
+          ]
+        },
+        {
+          "title": "Vietnamese Caramelized Pork Belly with Young Bamboo Shoots (Thit Ba Chi Kho Mang Tuoi)",
+          "description": "A popular savory side for steamed rice, this dish combines tender pork belly and crunchy young bamboo shoots in one pot.",
+          "description_expand": "A popular savory side dish that combines tender, fatty pork belly braised in coconut soda and fish sauce. The rich meat is paired with the fresh crunch of sliced young bamboo shoots, creating a perfect texture contrast.",
+          "image_file": "images/vietnamese-caramelized-pork-belly-with-young-bamboo-shoots-thit-ba-chi-kho-mang-tuoi.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/62727-thit-ba-chi-kho-mang6.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "pork belly",
+            "coconut soda",
+            "fish sauce",
+            "young bamboo shoots"
+          ]
+        },
+        {
+          "title": "Vietnamese Rice Porridge with Ground Pork (Chao Suon Thit Bam)",
+          "description": "A hot bowl of comforting porridge is perfect for enjoying on a cold winter day. It's also ideal for elders, babies, and those feeling unwell. With less than a cup of rice, you can make a pot to feed the whole family.",
+          "description_expand": "A hot bowl of comforting porridge with a silky texture achieved by mixing rice grains and powder. Simmered in a pork neck bone broth and stirred with seasoned ground pork, it is perfect for warming the belly on a cold day.",
+          "image_file": "images/vietnamese-rice-porridge-with-ground-pork-chao-suon-thit-bam.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/3339a-chao-suon-thit-bam.jpg?fit=2500%2C2109&ssl=1",
+          "ground_truth_ingredients": [
+            "rice grains",
+            "rice powder",
+            "pork neck bones",
+            "ground pork"
+          ]
+        },
+        {
+          "title": "Vietnamese Shaking Beef Recipe (Bò Lúc Lắc)",
+          "description": "A popular Vietnamese beef dish featuring seared cubed steak sautéed with garlic, onion, butter, and a soy marinade. Served on a bed of lettuce, watercress, and tomatoes, it comes with a zesty lime-salt-and-pepper dipping sauce for extra flavor.",
+          "description_expand": "A popular Vietnamese beef dish featuring cubed sirloin steak seared in a hot wok with butter, garlic, and onions. Served on a bed of fresh watercress and tomatoes, it comes with a zesty lime, salt, and pepper dipping sauce.",
+          "image_file": "images/vietnamese-shaking-beef-recipe-bò-lúc-lắc.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/a4431-shaking-beef-bo-luc-lac-2.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "beef sirloin steak",
+            "butter",
+            "garlic",
+            "onions",
+            "watercress",
+            "tomatoes",
+            "lettuce",
+            "cucumbers",
+            "lime",
+            "salt",
+            "pepper"
+          ]
+        },
+        {
+          "title": "Vietnamese Steamed Pork Buns with Dough from Scratch (Banh Bao)",
+          "description": "A childhood favorite, these fluffy Vietnamese steamed buns/baos are filled with savory ground pork, onions, mushrooms, Chinese sausage, and a hard-boiled egg. This recipe shows you how to make the buns from scratch.",
+          "description_expand": "A childhood favorite featuring fluffy, milk-based steamed buns made from scratch. Inside, you'll find a savory filling of ground pork, woodear mushrooms, and onions, hiding a sweet Chinese sausage slice and a hard-boiled quail egg.",
+          "image_file": "images/vietnamese-steamed-pork-buns-with-dough-from-scratch-banh-bao.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/e71b8-banh-bao-pork-steamed-buns-3.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "milk",
+            "flour",
+            "ground pork",
+            "woodear mushrooms",
+            "onions",
+            "Chinese sausage",
+            "quail egg"
+          ]
+        },
+        {
+          "title": "Chinese Bakery Hot Dog Milk Bread",
+          "description": "A kids' favorite! Skip the bakery line and make these soft, buttery Chinese bakery hot dogs with soft and puffy milk buns at home. Perfect for a quick snack or meal on the go.",
+          "description_expand": "A kid's favorite! These soft, puffy buns are made with a sweet and milky yeast dough enriched with condensed milk and butter, wrapped around savory hot dogs for the perfect sweet and salty snack.",
+          "image_file": "images/chinese-bakery-hot-dog-milk-bread.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2025/03/2025_03_25-Milk-Bread-Hot-Dog56417-1.jpg?fit=3681%2C3681&ssl=1",
+          "ground_truth_ingredients": [
+            "yeast dough",
+            "condensed milk",
+            "butter",
+            "hot dogs"
+          ]
+        },
+        {
+          "title": "Hawaiian Spam and Egg Musubi",
+          "description": "Can’t get to Hawaii? Fill the void with this Spam and egg musubi. Crispy air-fried Spam, fluffy eggs, sushi rice, and a sweet soy glaze that ties it all together. Fast, easy, and delicious.",
+          "description_expand": "Fill the void with this Hawaiian classic featuring layers of sushi rice, fluffy eggs, and crispy air-fried Spam. Wrapped in nori and brushed with a sweet soy and sesame glaze, it’s a fast, easy, and delicious snack.",
+          "image_file": "images/hawaiian-spam-and-egg-musubi.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2025/04/2025_04_21-musubi-spam57116.jpg?fit=3950%2C3950&ssl=1",
+          "ground_truth_ingredients": [
+            "sushi rice",
+            "eggs",
+            "Spam",
+            "nori",
+            "soy sauce",
+            "sesame glaze"
+          ]
+        },
+        {
+          "title": "Korean BBQ Bulgogi",
+          "description": "A great Korean BBQ bulgogi is all in the marinade. Here is a sweet soy marinade that you can use with your favorite protein. Use either beef, pork, chicken and even tofu. Enjoy it as is or add Korean red pepper paste or Korean red pepper flakes for a spicy kick.",
+          "description_expand": "A great Korean BBQ dish defined by its marinade. Thinly sliced beef is soaked in a savory-sweet blend of soy sauce, sugar, sesame oil, garlic, and ginger, ready to be grilled or pan-seared to perfection.",
+          "image_file": "images/korean-bbq-bulgogi.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2025/04/2025_04_13-Bulgogi-Korean-BBQ56884.jpg?fit=4000%2C4000&ssl=1",
+          "ground_truth_ingredients": [
+            "beef",
+            "soy sauce",
+            "sugar",
+            "sesame oil",
+            "garlic",
+            "ginger"
+          ]
+        },
+        {
+          "title": "Vietnamese Pork Organ Porridge (Cháo Lòng)",
+          "description": "An authentic and comforting bowl of silky porridge topped with pork organs and blood sausage, served with fresh herbs and a sweet and savory ginger fish sauce for dipping the organ meat.",
+          "description_expand": "An authentic and comforting bowl of silky porridge cooked with pork blood for a rich flavor and color. It is topped with pork blood sausage and various organs, served with a side of ginger fish sauce for dipping.",
+          "image_file": "images/vietnamese-pork-organ-porridge-Cháo-Lòng.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2025/04/2024_10_02-Pork-Sausag-Chao-Long-UNFINISH50431.jpg?fit=4000%2C4000&ssl=1",
+          "ground_truth_ingredients": [
+            "rice",
+            "pork blood",
+            "pork blood sausage",
+            "pork organs",
+            "ginger fish sauce"
+          ]
+        },
+        {
+          "title": "Vietnamese Macaroni Pork Rib Soup (Súp Nui)",
+          "description": "An easy kid-friendly meal with tender pork ribs, soft macaroni, and hearty vegetables in a light broth.",
+          "description_expand": "An easy kid-friendly meal featuring tender pork spare ribs and soft macaroni pasta. Simmered in a clear, light broth with hearty vegetables like carrots, potatoes, and cauliflower, it's finished with quail eggs.",
+          "image_file": "images/vietnamese-macaroni-pork-rib-soup-súp-nui.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2025/03/2025_03_09-Sup-Nui503520-1.jpg?fit=3765%2C3765&ssl=1",
+          "ground_truth_ingredients": [
+            "pork spare ribs",
+            "macaroni pasta",
+            "carrots",
+            "potatoes",
+            "cauliflower",
+            "quail eggs"
+          ]
+        },
+        {
+          "title": "Miso Ramen",
+          "description": "This miso ramen recipe delivers a rich, umami-packed bowl of Japanese comfort food. Featuring a savory miso broth, tender noodles, and a variety of flavorful toppings like sliced pork, soft-boiled eggs, and green onions, it’s a satisfying and delicious meal.",
+          "description_expand": "This recipe delivers a rich, umami-packed bowl of Japanese comfort food. It features springy ramen noodles in a savory pork bone and miso broth, topped with sliced BBQ pork, soft-boiled eggs, and buttered corn.",
+          "image_file": "images/miso-ramen.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/d1617-ramen.jpg?fit=1000%2C1000&ssl=1",
+          "ground_truth_ingredients": [
+            "ramen noodles",
+            "pork bone",
+            "miso",
+            "BBQ pork",
+            "soft-boiled eggs",
+            "buttered corn"
+          ]
+        },
+        {
+          "title": "Slow Cooker Mexican Pork Carnitas",
+          "description": "This pork carnitas recipe is made in a slow cooker for juicy, tender and flavorful Mexican pulled pork.",
+          "description_expand": "This pork carnitas recipe transforms a humble pork shoulder into a feast of juicy, tender, and flavorful Mexican pulled pork using the convenience of a slow cooker. The meat is seasoned with a robust blend of Mexican oregano, cumin, chili powder, and a hint of cinnamon for warmth, then braised until it falls apart with the touch of a fork. Cooking it low and slow with onions, garlic, and a bay leaf infuses every bite with deep, savory notes.",
+          "image_file": "images/slow-cooker-mexican-pork-carnitas.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/e6974-taco.jpg?fit=1000%2C1000&ssl=1",
+          "ground_truth_ingredients": [
+            "pork shoulder",
+            "Mexican oregano",
+            "cumin",
+            "chili powder",
+            "cinnamon",
+            "onions",
+            "garlic",
+            "bay leaf"
+          ]
+        },
+        {
+          "title": "Fried Rice with Chinese Sausage (Com Chien Lap Xuong)",
+          "description": "Fluffy fried rice with sweet Chinese sausage that comes together in less than 15 minutes. Perfect for busy weeknights and an easy meal that’s sure to please both adults and kids.",
+          "description_expand": "This fluffy fried rice recipe features the distinct, savory-sweet flavor of Chinese sausage (lap cheong), making it an instant crowd-pleaser. Using day-old rice ensures each grain remains separate and chewy, absorbing the aromatic garlic and savory chicken bouillon seasoning. With the addition of colorful peas, carrots, and scrambled eggs, this dish is a complete meal in itself.",
+          "image_file": "images/fried-rice-with-chinese-sausage-com-chien-lap-xuong.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/0dba1-asian-fried-rice-chinese-sausage-recipe.jpg?fit=750%2C500&ssl=1",
+          "ground_truth_ingredients": [
+            "day-old rice",
+            "Chinese sausage (lap cheong)",
+            "garlic",
+            "chicken bouillon",
+            "peas",
+            "carrots",
+            "eggs"
+          ]
+        },
+        {
+          "title": "Vietnamese Thick Noodle Soup (Banh Canh)",
+          "description": "A childhood favorite with thick noodles in a rich pork broth. The trickiest part is keeping those slippery noodles on the spoon!",
+          "description_expand": "Bánh Canh is a beloved Vietnamese childhood favorite characterized by its signature thick, chewy noodles made from tapioca and rice flour. These slippery noodles swim in a rich, velvety broth simmered from pork bones, onions, and simple seasonings like fish sauce and sugar. The soup is traditionally topped with slices of Vietnamese ham (Chả Lụa) and fried fish cakes, adding layers of texture and flavor.",
+          "image_file": "images/vietnamese-thick-noodle-soup-banh-canh.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/8f83c-banh2bcanh2bvietnamese2bthick2bnoodle2bsoup2brecipe.jpg?fit=1000%2C1000&ssl=1",
+          "ground_truth_ingredients": [
+            "tapioca flour",
+            "rice flour",
+            "pork bones",
+            "onions",
+            "fish sauce",
+            "sugar",
+            "Vietnamese ham (Chả Lụa)",
+            "fried fish cakes"
+          ]
+        },
+        {
+          "title": "Vietnamese Fermented Fish and Seafood Vermicelli Soup Recipe (Bun Mam)",
+          "description": "This dish features rice vermicelli noodles, eggplant, shrimp, squid, pork belly, and flaky white fish, served with a platter of crunchy vegetables, herbs, lime, and chilies. Its standout feature is the broth: murky, salty, and infused with fermented fish, a quintessential Vietnamese flavor.",
+          "description_expand": "Bún Mắm is a bold and flavorful noodle soup that truly captures the rustic essence of the Mekong Delta. Its standout feature is the dark, murky broth infused with fermented fish (mắm cá sặc), creating a pungent, salty, and deeply umami base that is quintessential to Vietnamese cuisine. This soup is a seafood lover's dream, packed with shrimp, squid, flaky white fish, and tender pork belly, along with soft chunks of eggplant.",
+          "image_file": "images/vietnamese-fermented-fish-and-seafood-vermicelli-soup-recipe-bun-mam.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/2ae98-vietnamese2bfermented2bfish2b262bseafood2bvermicelli2bsoup2brecipe2bbc3ban2bme1baafm.jpg?fit=750%2C500&ssl=1",
+          "ground_truth_ingredients": [
+            "rice vermicelli noodles",
+            "fermented fish (mắm cá sặc)",
+            "shrimp",
+            "squid",
+            "white fish",
+            "pork belly",
+            "eggplant",
+            "vegetables",
+            "herbs",
+            "lime",
+            "chilies"
+          ]
+        },
+        {
+          "title": "Vietnamese Egg Noodle Soup with Wontons (Mì Hoanh Thanh)",
+          "description": "A comforting bowl of authentic Vietnamese goodness, featuring a rich, homemade broth, wontons, and egg noodles. It’s a comforting bowl of authentic Vietnamese goodness.",
+          "description_expand": "Mì Hoành Thánh is a comforting bowl of authentic Vietnamese goodness that combines springy egg noodles with plump, savory pork and shrimp wontons. The foundation of this dish is a rich, clear homemade broth simmered from pork and chicken bones, dried shrimp, and roasted onions for depth. Topped with slices of sweet and savory Char Siu (Chinese barbecue pork), fish balls, and whole shrimp.",
+          "image_file": "images/vietnamese-egg-noodle-soup-with-wontons-mì-hoanh-thanh.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/cdea5-download28229.jpg?fit=750%2C500&ssl=1",
+          "ground_truth_ingredients": [
+            "egg noodles",
+            "pork",
+            "shrimp",
+            "pork bones",
+            "chicken bones",
+            "dried shrimp",
+            "onions",
+            "Char Siu",
+            "fish balls"
+          ]
+        },
+        {
+          "title": "Vietnamese Fried Fish with Tomato Sauce (Ca Chien Sot Ca Chua)",
+          "description": "Crispy fried fish in fresh tomato sauce. Serve with steamed rice for wonderful taste of childhood.",
+          "description_expand": "Cá Chiên Sốt Cà Chua is a classic Vietnamese family dish that brings back memories of childhood. It features fish fillets (like salmon) that are lightly dusted with cornstarch and pan-fried until the skin is wonderfully crispy and the flesh is tender. The fish is then bathed in a sweet and tangy sauce made from fresh tomatoes, garlic, and shallots.",
+          "image_file": "images/vietnamese-fried-fish-with-tomato-sauce-ca-chien-sot-ca-chua.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/7aa9f-download2b252812529.jpg?fit=465%2C465&ssl=1",
+          "ground_truth_ingredients": [
+            "fish fillets (salmon)",
+            "cornstarch",
+            "tomatoes",
+            "garlic",
+            "shallots",
+            "steamed rice"
+          ]
+        },
+        {
+          "title": "Vietnamese Meatloaf (Mam Chung)",
+          "description": "A Vietnamese meatloaf eaten with steamed white rice and fresh slices of cucumber for a traditional family meal.",
+          "description_expand": "Mắm Chưng is a savory, rustic Vietnamese meatloaf that is a staple in traditional family meals. Made from a mixture of ground pork, eggs, and pungent ground salted fish (mắm cá), it has a distinctive and bold umami flavor. The texture is enhanced by wood ear mushrooms and bean thread vermicelli.",
+          "image_file": "images/vietnamese-meatloaf-mam-chung.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/3c127-mam2bchung2bcucumbers.jpg?fit=750%2C500&ssl=1",
+          "ground_truth_ingredients": [
+            "ground pork",
+            "eggs",
+            "ground salted fish (mắm cá)",
+            "wood ear mushrooms",
+            "bean thread vermicelli",
+            "steamed white rice",
+            "cucumber"
+          ]
+        },
+        {
+          "title": "Simple and Delicious Teriyaki Chicken Recipe",
+          "description": "A simple and delicious Western-style teriyaki chicken, pan-fried to golden perfection and coated in a sweet, savory homemade teriyaki sauce. Perfect for an easy weeknight dinner served over steamed rice with veggies.",
+          "description_expand": "This recipe delivers a simple yet incredibly delicious Western-style teriyaki chicken. Boneless chicken thighs are pan-fried until golden and juicy, then coated in a rich, homemade teriyaki sauce made from soy sauce, brown sugar, honey, ginger, and garlic. Serve it over a bed of fluffy steamed rice with a side of broccoli or stir-fried vegetables.",
+          "image_file": "images/simple-and-delicious-teriyaki-chicken-recipe.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/9c547-moist-teriyaki-chicken-recipe.jpg?fit=750%2C500&ssl=1",
+          "ground_truth_ingredients": [
+            "boneless chicken thighs",
+            "soy sauce",
+            "brown sugar",
+            "honey",
+            "ginger",
+            "garlic",
+            "steamed rice",
+            "broccoli",
+            "vegetables"
+          ]
+        },
+        {
+          "title": "Light and Fluffy Sour Cream Pancakes",
+          "description": "Fluffy and soft sour cream pancakes are the perfect way to use up that large Costco-sized pack of sour cream. They make for a delicious breakfast (or anytime snack). This recipe yields 5 medium pancakes (about 6-inches wide).",
+          "description_expand": "These light and fluffy sour cream pancakes are a game-changer for your breakfast routine. The acidity in the sour cream reacts with the baking powder to create an incredibly tender and soft texture. Enriched with melted butter and vanilla extract, these pancakes have a rich, tangy flavor that pairs perfectly with sweet maple syrup.",
+          "image_file": "images/light-and-fluffy-sour-cream-pancakes.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/214a8-download.jpg?fit=1000%2C667&ssl=1",
+          "ground_truth_ingredients": [
+            "sour cream",
+            "baking powder",
+            "butter",
+            "vanilla extract",
+            "maple syrup"
+          ]
+        },
+        {
+          "title": "Vietnamese Beef and Tomato Stir Fry Recipe (Thit Bo Xao Ca)",
+          "description": "A quick stir fry recipe with beef and tomatoes. Enjoy with rice or noodles for a complete meal.",
+          "description_expand": "Thịt Bò Xào Cà is a quick and vibrant stir-fry that brings together tender beef and juicy tomatoes in a savory sauce. The flank steak is marinated and flash-fried to maintain its tenderness, then tossed with wedges of fresh tomatoes, mushrooms, and bell peppers. The sauce, a blend of fish sauce, oyster sauce, and sugar, balances the acidity of the tomatoes with savory umami notes.",
+          "image_file": "images/vietnamese-beef-and-tomato-stir-fry-recipe-thit-bo-xao-ca.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/3f67d-vietnamese2bbeef2btomato2bstirfry2bthit2bbo2bxao2bca2brecipe.jpg?fit=1000%2C667&ssl=1",
+          "ground_truth_ingredients": [
+            "beef (flank steak)",
+            "tomatoes",
+            "mushrooms",
+            "bell peppers",
+            "fish sauce",
+            "oyster sauce",
+            "sugar",
+            "rice",
+            "noodles"
+          ]
+        },
+        {
+          "title": "Vietnamese Pork Meatballs in Tomato Sauce (Xiu Mai)",
+          "description": "A popular Vietnamese pork meatballs simmered in a sweet and savory tomato sauce. Enjoy it in a Bánh Mì sandwich or simply with a baguette and a warm bowl of meatballs on the side for dipping.",
+          "description_expand": "Xíu Mại consists of tender, juicy pork meatballs simmered in a vibrant, sweet and savory tomato sauce. The meatballs are packed with flavor from minced shrimp, jicama, and onions. The sauce, seasoned with fish sauce and garlic, is rich and perfect for soaking up with bread. This dish is a versatile classic—you can stuff the meatballs into a crispy baguette for a traditional Bánh Mì Xíu Mại.",
+          "image_file": "images/vietnamese-pork-meatballs-in-tomato-sauce-xiu-mai.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/cea96-vietnamese2bmeatballs2bxiu2bmai2brecipe.jpg?fit=1000%2C1250&ssl=1",
+          "ground_truth_ingredients": [
+            "pork",
+            "shrimp",
+            "jicama",
+            "onions",
+            "tomatoes",
+            "fish sauce",
+            "garlic",
+            "baguette (Bánh Mì)"
+          ]
+        }
+      ]
+      [
+        {
+          "title": "Copycat Recipe: Boiling Crab Shrimp",
+          "description": "Love the flavors of Boiling Crab? Now you can recreate their famous shrimp at home!",
+          "description_expand": "Craving the bold, spicy flavors of The Boiling Crab but want to stay in? This copycat recipe lets you recreate their famous \"Whole Shebang\" style shrimp right in your own kitchen. It starts with plump, shell-on shrimp boiled to perfection, then tossed in a mouthwatering sauce made from a whole stick of butter and a mountain of chopped garlic. The seasoning blend—featuring paprika, cayenne, lemon pepper, Cajun spices, and Old Bay—delivers that signature kick and addictive heat.",
+          "image_file": "images/copycat-recipe-boiling-crab-shrimp.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/6036f-boiling2bcrab2bshrimp.jpg?fit=1000%2C667&ssl=1",
+          "ground_truth_ingredients": [
+            "shell-on shrimp",
+            "butter",
+            "garlic",
+            "paprika",
+            "cayenne",
+            "lemon pepper",
+            "Cajun spices",
+            "Old Bay"
+          ]
+        },
+        {
+          "title": "Tamarind Crab (Cua Rang Me)",
+          "description": "Crab pieces deep fried, then stir-fried with a sweet tamarind sauce. It’s a sweet, sour and savory dish that is sure to impress.",
+          "description_expand": "Cua Rang Me is a spectacular seafood dish where pieces of fresh crab are lightly coated in tapioca starch and deep-fried until the shell is bright red and crispy. The star of the show is the sticky, glossy sauce made from tamarind pulp, fish sauce, and sugar. This sauce coats the crab in a perfect balance of sweet, sour, and savory flavors.",
+          "image_file": "images/tamarind-crab-cua-rang-me.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/02139-cua2brang2bme2btamarind2bcrab.jpg?fit=1000%2C810&ssl=1",
+          "ground_truth_ingredients": [
+            "fresh crab",
+            "tapioca starch",
+            "tamarind pulp",
+            "fish sauce",
+            "sugar",
+            "chilies"
+          ]
+        },
+        {
+          "title": "Bánh Ú (Vietnamese Pyramid Sticky Rice Cakes with Pork and Mung Beans)",
+          "description": "A traditional Vietnamese glutinous rice cake filled with pork belly and mung beans, wrapped in banana leaves. Known for its pyramid shape, it’s a must for Lunar New Year—or a Tuesday.",
+          "description_expand": "Bánh Ú is a traditional Vietnamese savory cake made from sticky (glutinous) rice, known for its distinctive pyramid shape wrapped carefully in banana leaves. Inside the chewy rice exterior lies a savory filling of seasoned pork belly, shallots, and creamy mung beans.",
+          "image_file": "images/bánh-ú-vietnamese-pyramid-sticky-rice-cakes-with-pork-and-mung-beans.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2025/01/2025_01_27-Banh-U54114-1.jpg?fit=3754%2C3754&ssl=1",
+          "ground_truth_ingredients": [
+            "sticky (glutinous) rice",
+            "banana leaves",
+            "pork belly",
+            "shallots",
+            "mung beans"
+          ]
+        },
+        {
+          "title": "Reverse Seared Air Fryer Steak with Asian Chimichurri Sauce",
+          "description": "Juicy, reversed-seared, air-fried steaks with a golden crust, basted in butter, and topped with a bold, herbaceous Asian chimichurri sauce.",
+          "description_expand": "This recipe takes ribeye steaks to the next level using the reverse sear method in an air fryer. Basted in butter for richness, the juicy steak is then sliced and served with a vibrant Asian chimichurri sauce. This bold sauce swaps traditional herbs for cilantro, Thai basil, and mint, and incorporates ginger, garlic, sesame oil, and fish sauce.",
+          "image_file": "images/reverse-seared-air-fryer-steak-with-asian-chimichurri-sauce.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2025/02/2025_02_09-Steak-Asian-Chimichurri-Herb-Sauce55202.jpg?fit=3505%2C3505&ssl=1",
+          "ground_truth_ingredients": [
+            "ribeye steaks",
+            "butter",
+            "cilantro",
+            "Thai basil",
+            "mint",
+            "ginger",
+            "garlic",
+            "sesame oil",
+            "fish sauce"
+          ]
+        },
+        {
+          "title": "Vegetarian Pho (Phở Chay)",
+          "description": "A hearty vegetarian or vegan pho (phở chay) with a rich vegetable broth—perfect for a light meal or meat-free days.",
+          "description_expand": "Phở Chay is a hearty and comforting vegetarian version of the classic Vietnamese noodle soup. The key is the rich, aromatic broth made from simmering dried jujubes, shiitake mushrooms, snow fungus, roasted onions, and ginger. Seasoned with traditional pho spices like star anise and cinnamon, and served over flat rice noodles with toppings like fried tofu and fresh herbs.",
+          "image_file": "images/vegetarian-pho-phở-chay.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2025/02/2025_02_16-Pho-Chay-vegetarian-vegan-pho55651-6.jpg?fit=3832%2C3832&ssl=1",
+          "ground_truth_ingredients": [
+            "dried jujubes",
+            "shiitake mushrooms",
+            "snow fungus",
+            "onions",
+            "ginger",
+            "star anise",
+            "cinnamon",
+            "flat rice noodles",
+            "fried tofu",
+            "fresh herbs"
+          ]
+        },
+        {
+          "title": "Vietnamese Stir-Fried Flat Rice Noodles with Beef (Phở Xào Bò)",
+          "description": "This stir-fried Vietnamese beef and rice noodle dish features tender beef slices, flat rice noodles, and a savory sauce.",
+          "description_expand": "Phở Xào Bò is a delicious stir-fry dish featuring wide, flat rice noodles stir-fried until slightly charred and chewy, paired with tender slices of marinated beef, crisp bok choy, and onions. The dish is brought together by a savory, rich sauce made from soy sauce, oyster sauce, and a hint of five-spice powder.",
+          "image_file": "images/vietnamese-stir-fried-flat-rice-noodles-with-beef-phở-xào-bò.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2025/01/2025_01_24-Pho-Bo-Xao53680-1.jpg?fit=3515%2C3515&ssl=1",
+          "ground_truth_ingredients": [
+            "flat rice noodles",
+            "beef",
+            "bok choy",
+            "onions",
+            "soy sauce",
+            "oyster sauce",
+            "five-spice powder"
+          ]
+        },
+        {
+          "title": "Easy Asian-Style Turkey",
+          "description": "Forget complicated steps and enjoy this super-easy Asian-style turkey recipe with a simple dry rub marinade. Spatchcocked for quick, even roasting, it’s moist, delicious, and packed with bold Asian flavors.",
+          "description_expand": "The secret lies in the simple yet bold dry rub marinade featuring Chinese five-spice powder, garlic, onion, and Old Bay seasoning. Rubbed under the skin with plenty of salted butter, the turkey roasts to golden perfection.",
+          "image_file": "images/easy-asian-style-turkey.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/12/2024_11_24-Turkey52174-2.jpg?fit=3421%2C3421&ssl=1",
+          "ground_truth_ingredients": [
+            "turkey",
+            "Chinese five-spice powder",
+            "garlic",
+            "onion",
+            "Old Bay seasoning",
+            "salted butter"
+          ]
+        },
+        {
+          "title": "Lemongrass Prime Rib Roast with Asian-Style Au Jus Sauce",
+          "description": "Impress your friends and family with this herby and citrusy lemongrass prime rib roast. Great for the holidays or just because! Serve it with the optional Asian-style au jus for an extra layer of flavor.",
+          "description_expand": "The boneless rib roast is crusted with a fragrant blend of lemongrass, garlic, onion, and Chinese five-spice powder. Serve it with the optional Asian-style Au Jus—a savory dipping sauce made from pan drippings, soy sauce, and rice vinegar.",
+          "image_file": "images/lemongrass-prime-rib-roast-with-asian-style-au-jus-sauce.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/12/2025_08_02-prime-rib-au-ju504309-2.jpg?fit=3953%2C3953&ssl=1",
+          "ground_truth_ingredients": [
+            "boneless rib roast",
+            "lemongrass",
+            "garlic",
+            "onion",
+            "Chinese five-spice powder",
+            "pan drippings",
+            "soy sauce",
+            "rice vinegar"
+          ]
+        },
+        {
+          "title": "Pork Wonton Soup",
+          "description": "Juicy, plump pork wontons in delicious broth—perfect for a cold winter day. Wrapping wontons is easier than it looks, and you’ll have this delicious dish ready in about 40 minutes.",
+          "description_expand": "This Pork Wonton Soup features juicy, plump wontons filled with seasoned ground pork, scallions, and sesame oil, floating in a comforting, clear chicken broth. Combined with fresh greens like bok choy or choy sum.",
+          "image_file": "images/pork-wonton-soup.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/12/2024_12_21-Pork-wontons-soup502219-2.jpg?fit=3103%2C3103&ssl=1",
+          "ground_truth_ingredients": [
+            "ground pork",
+            "scallions",
+            "sesame oil",
+            "chicken broth",
+            "bok choy",
+            "choy sum"
+          ]
+        },
+        {
+          "title": "Chicken Fried Rice with Broccoli",
+          "description": "Easy fried rice recipe with perfectly seasoned chicken, fluffy eggs, and broccoli for a quick one-wok meal.",
+          "description_expand": "Thinly sliced chicken breast or thighs are velveted with cornstarch to ensure they stay incredibly tender. They are then stir-fried with fluffy scrambled eggs, crisp-tender broccoli florets, and aromatics like garlic and shallots. Using day-old jasmine rice ensures the grains fry up perfectly. Seasoned with soy sauce and a touch of dark soy sauce.",
+          "image_file": "images/chicken-fried-rice-with-broccoli.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/10/chicken-fried-rice_4.jpg?fit=3686%2C3686&ssl=1",
+          "ground_truth_ingredients": [
+            "chicken",
+            "cornstarch",
+            "eggs",
+            "broccoli",
+            "garlic",
+            "shallots",
+            "jasmine rice",
+            "soy sauce",
+            "dark soy sauce"
+          ]
+        },
+        {
+          "title": "Cơm Gà Hải Nam (Hainanese Chicken Rice)",
+          "description": "Hainanese chicken rice consists of juicy, tender poached chicken and fragrant ginger rice, served with a green ginger-scallion sauce.",
+          "description_expand": "It starts with a free-range chicken poached gently to maintain a juicy texture. The real magic lies in the rice, which is cooked using the flavorful poaching broth and rendered chicken fat. Served with a zesty, aromatic ginger-scallion sauce.",
+          "image_file": "images/cơm-gà-hải-nam-hainanese-chicken-rice.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/11/com-ga-55-5.jpg?fit=3421%2C3421&ssl=1",
+          "ground_truth_ingredients": [
+            "free-range chicken",
+            "rice",
+            "chicken fat",
+            "ginger-scallion sauce"
+          ]
+        },
+        {
+          "title": "Air Fryer Miso Soy Garlic Salmon Bites",
+          "description": "A quick air fryer salmon recipe. No marinating needed—just coat the salmon in a savory miso, garlic, honey and soy sauce mix, then air fry.",
+          "description_expand": "Simply toss bite-sized salmon chunks in a savory-sweet mixture of miso paste, soy sauce, honey, and fresh garlic. The air fryer cooks them to perfection in minutes.",
+          "image_file": "images/air-fryer-miso-soy-garlic-salmon-bites.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/6ac1f-2024_07_06eosm50067.jpg?fit=1000%2C1000&ssl=1",
+          "ground_truth_ingredients": [
+            "salmon",
+            "miso paste",
+            "soy sauce",
+            "honey",
+            "garlic"
+          ]
+        },
+        {
+          "title": "Lion King Roll (Sushi)",
+          "description": "Try this easy Lion King Roll at home—California roll with baked salmon and a rich, flavorful house sauce.",
+          "description_expand": "This decadent roll starts with a classic California roll base filled with crab, cucumber, and avocado. It's then topped with generous slices of salmon and smothered in a rich, creamy house sauce made from Kewpie mayo and sriracha. Finished with savory Unagi sauce, masago, and green onions.",
+          "image_file": "images/lion-king-roll-sushi.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/09/2024_09_05EOS-M501337.jpg?fit=2818%2C2818&ssl=1",
+          "ground_truth_ingredients": [
+            "sushi rice",
+            "crab",
+            "cucumber",
+            "avocado",
+            "salmon",
+            "Kewpie mayo",
+            "sriracha",
+            "Unagi sauce",
+            "masago",
+            "green onions"
+          ]
+        },
+        {
+          "title": "Spam Fried Rice with Oyster Sauce (Cơm Chiên Spam Dầu Hào)",
+          "description": "Simply seasoned and everything comes together in 15 minutes.",
+          "description_expand": "Savory cubes of Spam are pan-fried until crispy and tossed with day-old rice, fluffy eggs, and sweet peas and carrots. The dish is seasoned simply with oyster sauce and garlic. Finished with a drizzle of sesame oil and white pepper.",
+          "image_file": "images/spam-fried-rice-with-oyster-sauce-cơm-chiên-spam-dầu-hào.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/6ad22-eos-m50_4498.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "Spam",
+            "day-old rice",
+            "eggs",
+            "peas",
+            "carrots",
+            "oyster sauce",
+            "garlic",
+            "sesame oil",
+            "white pepper"
+          ]
+        },
+        {
+          "title": "Vietnamese Crab and Tomato Noodle Soup with Pork (Bun Rieu)",
+          "description": "Enjoy one of Vietnam's favorite noodle soups with our family recipe. It's packed with umami flavor, tasty toppings, and slurp-worthy noodles.",
+          "description_expand": "Bún Riêu family recipe features a rich broth made from pork ribs and dried shrimp, infused with the tanginess of ripe tomatoes and the distinct savory punch of shrimp paste (mắm ruốc). The highlight is the fluffy crab and pork meatball mixture. Served over vermicelli noodles with fried tofu and blood cake.",
+          "image_file": "images/vietnamese-crab-and-tomato-noodle-soup-with-pork-bun-rieu.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/33fdc-2024_08_22eosm500835.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "pork ribs",
+            "dried shrimp",
+            "tomatoes",
+            "shrimp paste (mắm ruốc)",
+            "crab",
+            "pork",
+            "vermicelli noodles",
+            "fried tofu",
+            "blood cake"
+          ]
+        },
+        {
+          "title": "Vietnamese Instant Pot Beef Noodle Soup with Oxtail (Phở Đuôi Bò)",
+          "description": "This simple recipe uses the Instant Pot pressure cooker to create a rich and flavorful beef pho with oxtail.",
+          "description_expand": "Phở Đuôi Bò uses oxtail to create an incredibly gelatinous and flavorful broth. Infused with charred ginger, onions, and traditional pho spices like star anise and cloves, this authentic bowl is served with rice noodles and beef balls.",
+          "image_file": "images/vietnamese-instant-pot-beef-noodle-soup-with-oxtail-phở-đuôi-bò.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/c878b-2024_06_13eosm509611-edit.jpg?fit=1280%2C720&ssl=1",
+          "ground_truth_ingredients": [
+            "oxtail",
+            "charred ginger",
+            "onions",
+            "star anise",
+            "cloves",
+            "rice noodles",
+            "beef balls"
+          ]
+        },
+        {
+          "title": "Vietnamese Shrimp and Pork Wontons (Hoanh Thanh Tom Thit)",
+          "description": "Packed full of flavor, incredibly juicy, and quick to cook. Enjoy them various ways. This recipe makes about 50 wontons.",
+          "description_expand": "Delightful Vietnamese wontons packed with a savory filling of ground pork and chopped shrimp. The addition of finely chopped jicama provides crunch. Seasoned with oyster sauce, sesame oil, and white pepper.",
+          "image_file": "images/vietnamese-shrimp-and-pork-wontons-hoanh-thanh-tom-thit.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/227c5-wonton.jpg?fit=1577%2C1577&ssl=1",
+          "ground_truth_ingredients": [
+            "ground pork",
+            "shrimp",
+            "jicama",
+            "oyster sauce",
+            "sesame oil",
+            "white pepper",
+            "wonton wrappers"
+          ]
+        },
+        {
+          "title": "Spaghetti and Meatballs",
+          "description": "A sweet version of spaghetti and meatballs. Homemade beef meatballs kept incredibly moist and tender by using a panade of milk-soaked bread.",
+          "description_expand": "The real stars are the homemade beef meatballs, which are kept incredibly moist by using a panade of milk-soaked bread. Seasoned with garlic, onion, and Italian herbs, they pair perfectly with the sweetened tomato sauce over spaghetti noodles.",
+          "image_file": "images/spaghetti-and-meatballs.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/b6e0c-2024_04_12eosm508731.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "beef",
+            "bread",
+            "milk",
+            "garlic",
+            "onion",
+            "Italian herbs",
+            "tomato sauce",
+            "spaghetti noodles"
+          ]
+        },
+        {
+          "title": "Taiwanese Popcorn Chicken",
+          "description": "My version of Taiwanese popcorn chicken with a Vietnamese flair. Crispy, bite-sized pieces of chicken, seasoned to perfection.",
+          "description_expand": "Bite-sized pieces of boneless chicken thighs marinated in soy sauce, five-spice powder, and white pepper. Coated in cornstarch and deep-fried. The finishing touch is a toss with fresh basil leaves (or Vietnamese coriander).",
+          "image_file": "images/taiwanese-popcorn-chicken.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/cca15-2024_04_28eosm508930.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "chicken thighs",
+            "soy sauce",
+            "five-spice powder",
+            "white pepper",
+            "cornstarch",
+            "basil (or Vietnamese coriander)"
+          ]
+        },
+        {
+          "title": "Vietnamese Beef Noodle Salad (Bún Bò Xào)",
+          "description": "A Vietnamese noodle salad featuring tender marinated beef, fresh herbs, leafy lettuce, pickled vegetables, crunchy peanuts, and crispy fried shallots.",
+          "description_expand": "Bed of cool rice vermicelli noodles, topped with fresh herbs, leafy lettuce, and crunchy pickled daikon and carrots. The star is tender beef, stir-fried with onions and garlic. Garnished with roasted peanuts and crispy fried shallots, dressed with Nước Chấm sauce.",
+          "image_file": "images/vietnamese-beef-noodle-salad-bún-bò-xào.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/eeb2a-2024_06_26eosm509732.jpg?fit=1000%2C1000&ssl=1",
+          "ground_truth_ingredients": [
+            "rice vermicelli noodles",
+            "beef",
+            "onions",
+            "garlic",
+            "herbs",
+            "lettuce",
+            "pickled daikon and carrots",
+            "peanuts",
+            "fried shallots",
+            "Nước Chấm sauce"
+          ]
+        },
+        {
+          "title": "Vietnamese Chicken Noodle Soup (Phở Gà)",
+          "description": "A lighter alternative to beef pho, this Vietnamese chicken noodle soup warms the soul.",
+          "description_expand": "This recipe uses a whole chicken to create a golden broth fragrant with ginger, coriander seeds, and a hint of cinnamon. Served with tender shredded chicken, fresh rice noodles, and a garnish of cilantro and scallions.",
+          "image_file": "images/vietnamese-chicken-noodle-soup-phở-gà.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/77225-2024_05_05eosm509072.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "whole chicken",
+            "ginger",
+            "coriander seeds",
+            "cinnamon",
+            "fresh rice noodles",
+            "cilantro",
+            "scallions"
+          ]
+        },
+        {
+          "title": "Asian Garlic Butter Noodles (Mi Xao Toi Bo)",
+          "description": "Packed with garlicky goodness, a touch of sweetness, and umami richness.",
+          "description_expand": "Mì Xào Tỏi Bơ features spaghetti tossed in a rich sauce made from butter, minced garlic, oyster sauce, Maggi, and fish sauce. Parmesan cheese adds a nutty, creamy finish.",
+          "image_file": "images/asian-garlic-butter-noodles-mi-xao-toi-bo.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/97f2f-2024_03_23eosm508415.jpg?fit=1000%2C1000&ssl=1",
+          "ground_truth_ingredients": [
+            "spaghetti",
+            "butter",
+            "garlic",
+            "oyster sauce",
+            "Maggi",
+            "fish sauce",
+            "Parmesan cheese"
+          ]
+        },
+        {
+          "title": "Chicken Pot Stickers (Dumplings)",
+          "description": "Tender, juicy potstickers filled with flavorful ground chicken and crisp vegetables.",
+          "description_expand": "The filling is a flavorful mix of ground chicken, crisp bok choy, carrots, and aromatics like shallots and garlic, seasoned with oyster sauce and sesame oil. Wrapped in thin skins, they can be pan-fried or boiled in pork bone broth.",
+          "image_file": "images/chicken-pot-stickers-dumplings-perfect-for-pan-frying-or-soup.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/e5932-2024_02_21eosm508076-edit.jpg?fit=1000%2C1000&ssl=1",
+          "ground_truth_ingredients": [
+            "ground chicken",
+            "bok choy",
+            "carrots",
+            "shallots",
+            "garlic",
+            "oyster sauce",
+            "sesame oil",
+            "pot sticker wrappers",
+            "pork bone broth"
+          ]
+        },
+        {
+          "title": "An Even Simpler Instant Pot Beef Pho Recipe",
+          "description": "A super simplified Instant Pot Vietnamese beef noodle soup with just three essential ingredients: meaty bones, aromatics, and a store-bought soup base.",
+          "description_expand": "By combining meaty beef chuck short ribs, fresh ginger and onion, and a store-bought Quoc Viet soup base, you can achieve a restaurant-quality bowl of pho in 60 minutes.",
+          "image_file": "images/an-even-simpler-instant-pot-beef-pho-recipe-with-store-bought-soup-base.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/8308b-2024_02_17eosm508026-edit.jpg?fit=1000%2C1000&ssl=1",
+          "ground_truth_ingredients": [
+            "beef chuck short ribs",
+            "ginger",
+            "onion",
+            "Quoc Viet soup base",
+            "rice noodles"
+          ]
+        },
+        {
+          "title": "Vietnamese Poached Chicken (Gà Luộc)",
+          "description": "A succulent whole chicken, poached to perfection with its head, feet, and innards, and brushed with turmeric for an iconic yellow hue.",
+          "description_expand": "Poaching a whole free-range chicken with ginger, scallions, and salt. The skin is brushed with turmeric oil to achieve that vibrant golden-yellow hue. Served with lime-salt-pepper dipping sauce and ginger fish sauce.",
+          "image_file": "images/vietnamese-poached-chicken-gà-luộc.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/7ab69-2024_02_13eosm508000_edited.jpg?fit=1000%2C1000&ssl=1",
+          "ground_truth_ingredients": [
+            "free-range chicken",
+            "ginger",
+            "scallions",
+            "salt",
+            "turmeric oil",
+            "lime-salt-pepper sauce",
+            "ginger fish sauce"
+          ]
+        },
+        {
+          "title": "Make Hot Pot at Home: Simple Thai-Style Tom Yum Hot Pot",
+          "description": "A communal meal featuring a simmering broth in the center of the table, with raw and cooked ingredients for guests to cook themselves.",
+          "description_expand": "The base is a savory chicken stock infused with zesty Tom Yum paste and fresh chili peppers. Guests cook proteins like thinly sliced beef, shrimp, scallops, and fish cakes, alongside mushrooms, Napa cabbage, and chrysanthemum greens.",
+          "image_file": "images/make-hot-pot-at-home-simple-thai-style-tom-yum-hot-pot.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/fc66c-after-7576.jpg?fit=2500%2C2000&ssl=1",
+          "ground_truth_ingredients": [
+            "chicken stock",
+            "Tom Yum paste",
+            "chili peppers",
+            "beef",
+            "shrimp",
+            "scallops",
+            "fish cakes",
+            "mushrooms",
+            "Napa cabbage",
+            "chrysanthemum greens"
+          ]
+        },
+        {
+          "title": "15-minute Thai Basil Chicken Stir Fry (Pad Krapow Gai)",
+          "description": "Stir fry is an easy way to get a delicious, quick meal on the table. This simple Thai stir fry with chicken and basil can be whipped up in 15 minutes.",
+          "description_expand": "Roughly chopped chicken thighs cooked with aromatic garlic, shallots, and spicy chili peppers. The sauce is a blend of dark soy sauce, oyster sauce, and fish sauce. Tossed with green beans and Thai basil leaves, served over rice with a fried egg.",
+          "image_file": "images/15-minute-thai-basil-chicken-stir-fry-with-rice-green-beans-and-fried-egg-pad-krapow-gai.jpg",
+          "image_url": "https://i0.wp.com/vickypham.com/wp-content/uploads/2024/08/21537-eos-m50_6329.jpg?fit=2500%2C2500&ssl=1",
+          "ground_truth_ingredients": [
+            "chicken thighs",
+            "garlic",
+            "shallots",
+            "chili peppers",
+            "dark soy sauce",
+            "oyster sauce",
+            "fish sauce",
+            "green beans",
+            "Thai basil",
+            "rice",
+            "fried egg"
+          ]
+        }
+      ]
+    
+  ]
