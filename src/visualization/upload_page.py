@@ -9,25 +9,97 @@ Provides UI for:
 
 import os
 import time
+import io
+import json
+import csv
 from typing import Any
 
 import requests
 import streamlit as st
 from PIL import Image
-import io
+
+
+def parse_json_file(file_content: bytes) -> list[dict]:
+    """Parse JSON file and extract dish data.
+
+    JSON is expected to provide only image URLs for upload purposes.
+    Any image_file fields in the JSON are ignored by the pipeline.
+    """
+    data = json.loads(file_content.decode("utf-8"))
+
+    if isinstance(data, dict) and "dishes" in data:
+        dishes = data.get("dishes", [])
+    elif isinstance(data, list):
+        dishes = data
+    else:
+        dishes = [data]
+
+    parsed: list[dict] = []
+    for dish in dishes:
+        if not isinstance(dish, dict):
+            continue
+        name = dish.get("title") or dish.get("name") or dish.get("dish_name") or ""
+        description = (
+            dish.get("description_expand")
+            or dish.get("description")
+            or dish.get("desc")
+            or ""
+        )
+        image_url = dish.get("image_url") or dish.get("imageUrl") or ""
+
+        if name or description or image_url:
+            parsed.append(
+                {
+                    "name": name,
+                    "description": description,
+                    "image_url": image_url,
+                }
+            )
+
+    return parsed
+
+
+def parse_csv_file(file_content: bytes) -> list[dict]:
+    """Parse CSV file and extract dish data."""
+    content = file_content.decode("utf-8")
+    reader = csv.DictReader(io.StringIO(content))
+
+    parsed: list[dict] = []
+    for row in reader:
+        name = row.get("name") or row.get("title") or row.get("dish_name") or ""
+        description = (
+            row.get("description")
+            or row.get("desc")
+            or row.get("description_expand")
+            or ""
+        )
+        image_url = row.get("image_url") or row.get("imageUrl") or ""
+
+        if name or description or image_url:
+            parsed.append(
+                {
+                    "name": name,
+                    "description": description,
+                    "image_url": image_url,
+                }
+            )
+
+    return parsed
 
 
 def api_upload_and_process(
     api_base_url: str,
-    images: list[tuple[str, bytes, str]],
-    names: list[str],
-    descriptions: list[str],
+    images: list[tuple[str, bytes, str]] | None = None,
+    image_urls: list[str] | None = None,
+    names: list[str] | None = None,
+    descriptions: list[str] | None = None,
 ) -> dict:
     """Upload images and start processing via API.
     
     Args:
         api_base_url: Base URL for the FastAPI server
-        images: List of (filename, content, content_type) tuples
+        images: List of (filename, content, content_type) tuples (optional)
+        image_urls: List of image URLs (optional)
         names: List of dish names
         descriptions: List of dish descriptions
         
@@ -35,19 +107,30 @@ def api_upload_and_process(
         API response dict
     """
     url = f"{api_base_url.rstrip('/')}/dishes/upload-and-process"
-    
-    files = [
-        ("images", (filename, content, content_type))
-        for filename, content, content_type in images
-    ]
-    
-    data = {}
+
+    # Prepare files (if any)
+    files: list[tuple[str, tuple[str, bytes, str]]] = []
+    if images:
+        files = [
+            ("images", (filename, content, content_type))
+            for filename, content, content_type in images
+        ]
+
+    # Backend expects Form(...), not JSON body
+    data: dict[str, Any] = {}
     if names:
         data["names"] = names
     if descriptions:
         data["descriptions"] = descriptions
-    
-    response = requests.post(url, files=files, data=data, timeout=60)
+    if image_urls:
+        data["image_urls"] = image_urls
+
+    # Always send form-data (data=...), with or without files
+    if files:
+        response = requests.post(url, files=files, data=data, timeout=60)
+    else:
+        response = requests.post(url, data=data, timeout=60)
+
     response.raise_for_status()
     return response.json()
 
@@ -105,69 +188,141 @@ def api_upload_dish_image(api_base_url: str, dish_id: str, image_file: Any) -> d
     return response.json()
 
 
-def render_upload_form() -> tuple[list, list[str], list[str]]:
+def render_upload_form() -> tuple[list, list[str], list[str], list[str]]:
     """Render the upload form and return collected data.
     
     Returns:
-        Tuple of (uploaded_files, names, descriptions)
+        Tuple of (uploaded_files, names, descriptions, image_urls)
     """
     st.subheader("📤 Upload Dish Images")
-    
-    # File uploader
-    uploaded_files = st.file_uploader(
-        "Choose dish images",
-        type=["jpg", "jpeg", "png", "gif", "webp"],
-        accept_multiple_files=True,
-        help="Upload one or more dish images. Supported formats: JPG, PNG, GIF, WebP",
+
+    # Option: upload metadata file (JSON/CSV)
+    metadata_file = st.file_uploader(
+        "Upload JSON or CSV metadata (optional)",
+        type=["json", "csv"],
+        help="Provide dish metadata with name, description, image_url fields",
+        key="metadata_file",
     )
-    
+
+    uploaded_files: list[Any] = []
     names: list[str] = []
     descriptions: list[str] = []
-    
-    if uploaded_files:
-        st.markdown("---")
-        st.subheader("📝 Dish Details")
-        st.markdown(
-            "Provide names and descriptions for each dish. "
-            "**Descriptions are important for ingredient extraction.**"
-        )
-        
-        # Create input fields for each uploaded file
-        for i, file in enumerate(uploaded_files):
-            with st.expander(f"📷 {file.name}", expanded=True):
-                col1, col2 = st.columns([1, 2])
-                
-                with col1:
-                    # Show image preview
+    image_urls: list[str] = []
+
+    if metadata_file:
+        try:
+            content = metadata_file.read()
+            if metadata_file.name.lower().endswith(".json"):
+                dishes = parse_json_file(content)
+            else:
+                dishes = parse_csv_file(content)
+
+            st.success(f"Loaded {len(dishes)} dishes from metadata file.")
+
+            # Detailed preview for each dish (title, description, image_url)
+            with st.expander("Preview", expanded=False):
+                for i, dish in enumerate(dishes):
+                    name = dish.get("name") or "<no name>"
+                    desc = dish.get("description", "") or ""
+                    image_url = dish.get("image_url") or ""
+
+                    st.markdown(f"### Dish {i+1}")
+                    st.markdown(f"**Title**: {name}")
+
+                    st.markdown("**Description:**")
+                    st.write(desc)
+
+                    st.markdown("**Image URL:**")
+                    if image_url:
+                        st.code(image_url, language="text")
+                    else:
+                        st.caption("No image_url provided")
+
+                    st.markdown("---")
+
+            # Populate output lists for downstream processing
+            for dish in dishes:
+                name = dish.get("name") or ""
+                names.append(name)
+                descriptions.append(dish.get("description", "") or "")
+                image_urls.append(dish.get("image_url", "") or "")
+                uploaded_files.append(None)  # No local files in metadata mode
+
+            return uploaded_files, names, descriptions, image_urls
+        except Exception as e:
+            st.error(f"Failed to parse metadata file: {e}")
+
+    # Manual entry mode
+    st.markdown("---")  # Divider before number input
+    num_dishes = st.number_input(
+        "Number of dishes to add",
+        min_value=1,
+        max_value=100,
+        value=1,
+        step=1,
+        help="Add multiple dishes at once. Each dish can use an uploaded file or an image URL.",
+    )
+
+    st.subheader("📝 Dish Details")
+    st.markdown(
+        "Provide names,descriptions and image for each dish."
+    )
+
+    for i in range(num_dishes):
+        with st.expander(f"Dish {i+1}", expanded=(i < 3)):
+            # Show both file and URL options together
+            col_file, col_url = st.columns(2)
+
+            file_obj = None
+            image_url = ""
+
+            with col_file:
+                file_obj = st.file_uploader(
+                    "Choose image",
+                    type=["jpg", "jpeg", "png", "gif", "webp"],
+                    key=f"file_{i}",
+                )
+                if file_obj:
                     try:
-                        image = Image.open(file)
-                        st.image(image, width=200, caption=file.name)
-                        # Reset file pointer for later reading
-                        file.seek(0)
+                        image = Image.open(file_obj)
+                        st.image(image, width=200, caption=file_obj.name)
+                        file_obj.seek(0)
                     except Exception as e:
-                        st.error(f"Cannot preview image: {e}")
-                
-                with col2:
-                    # Name input
-                    name = st.text_input(
-                        "Dish Name",
-                        key=f"name_{i}",
-                        placeholder="e.g., Pad Thai, Pho, Spaghetti Carbonara",
-                        help="Enter the name of the dish",
-                    )
-                    names.append(name)
-                    
-                    # Description input
-                    description = st.text_area(
-                        "Description (for ingredient extraction)",
-                        key=f"desc_{i}",
-                        placeholder="Describe the dish, including its main ingredients...\n\nExample: A classic Vietnamese noodle soup with rice noodles, beef broth, thinly sliced beef, bean sprouts, fresh herbs like basil and cilantro, and lime wedges.",
-                        help="Provide a detailed description including ingredients. This is used by Gemma 3 for ingredient extraction.",
-                        height=120,
-                    )
-                    descriptions.append(description)
-    
-    return uploaded_files, names, descriptions
+                        st.warning(f"Cannot preview: {e}")
+
+            with col_url:
+                image_url = st.text_input(
+                    "Image URL",
+                    key=f"url_{i}",
+                    placeholder="https://example.com/image.jpg",
+                )
+                if image_url:
+                    try:
+                        resp = requests.get(image_url, timeout=5)
+                        resp.raise_for_status()
+                        img = Image.open(io.BytesIO(resp.content))
+                        st.image(img, width=200, caption="Preview")
+                    except Exception as e:
+                        st.warning(f"Could not preview URL: {e}")
+
+            name = st.text_input(
+                "Dish Name",
+                key=f"name_{i}",
+                placeholder="e.g., Pad Thai, Pho, Spaghetti Carbonara",
+            )
+            description = st.text_area(
+                "Description (required)",
+                key=f"desc_{i}",
+                placeholder="Describe the dish and its main ingredients...",
+                height=120,
+            )
+
+            uploaded_files.append(file_obj)
+            image_urls.append(image_url)
+            names.append(name)
+            descriptions.append(description)
+
+    return uploaded_files, names, descriptions, image_urls
 
 
 def render_job_status(api_base_url: str, job_id: str) -> dict | None:
@@ -345,31 +500,52 @@ def render_upload_page(api_base_url: str) -> None:
         
         else:
             # Render upload form
-            uploaded_files, names, descriptions = render_upload_form()
+            uploaded_files, names, descriptions, image_urls = render_upload_form()
             
-            if not uploaded_files:
-                st.info("👆 Upload one or more dish images to get started.")
+            has_any_input = any(f is not None for f in uploaded_files) or any(
+                url.strip() for url in image_urls
+            )
+            
+            if not has_any_input:
                 
+
                 # Show example/instructions
                 with st.expander("ℹ️ How it works"):
-                    st.markdown("""
-                    ### Processing Pipeline
-                    
-                    1. **Upload**: Select one or more dish images
-                    2. **Describe**: Add names and descriptions for each dish
-                    3. **Process**: The system will:
-                       - Extract ingredients from descriptions using **Gemma 3**
-                       - Generate image embeddings using **CLIP**
-                       - Store everything in **Neo4j** database
-                    4. **Review**: Check extracted ingredients and processing results
-                    
-                    """)
+                    st.markdown(
+                        """
+### Processing Pipeline
+
+1. **Provide dish metadata**
+   - Option A: Upload a JSON/CSV metadata file (with title/name, description, image_url).
+   - Option B: Manually add dishes using **Choose image** (file upload) or **Image URL**.
+
+2. **Describe each dish**
+   - Each dish should have:
+     - A **Dish Name**
+     - A detailed **Description**.
+
+3. **Process**
+   - The system starts a **background job** that:
+     - Uses **Gemma 3** to extract ingredients from the description text.
+     - Uses **CLIP** to generate image embeddings from images.
+     - Stores dishes, ingredients, and embeddings in the **Neo4j** graph database.
+
+4. **Review**
+   - Check extracted ingredients and processing results.
+                        """
+                    )
             else:
-                # Validation - only when files are uploaded
+                # Validation
                 missing_descriptions = [
-                    names[i] or uploaded_files[i].name
-                    for i in range(len(uploaded_files))
-                    if not descriptions[i].strip()
+                    names[i] or f"Dish {i+1}"
+                    for i in range(len(names))
+                    if i >= len(descriptions) or not descriptions[i].strip()
+                ]
+                missing_sources = [
+                    names[i] or f"Dish {i+1}"
+                    for i in range(len(names))
+                    if (i >= len(uploaded_files) or uploaded_files[i] is None)
+                    and (i >= len(image_urls) or not image_urls[i].strip())
                 ]
                 
                 if missing_descriptions:
@@ -379,13 +555,22 @@ def render_upload_page(api_base_url: str) -> None:
                         "Descriptions are required for ingredient extraction."
                     )
                 
+                if missing_sources:
+                    st.warning(
+                        f"⚠️ Missing image source (file or URL) for: {', '.join(missing_sources[:3])}"
+                        f"{'...' if len(missing_sources) > 3 else ''}."
+                    )
+                
                 # Submit button
                 st.markdown("---")
                 
                 col1, col2, col3 = st.columns([1, 2, 1])
                 
                 with col2:
-                    submit_disabled = not all(d.strip() for d in descriptions)
+                    submit_disabled = (
+                        not all(d.strip() for d in descriptions)
+                        or bool(missing_sources)
+                    )
                     
                     if st.button(
                         "🚀 Upload & Process",
@@ -394,27 +579,31 @@ def render_upload_page(api_base_url: str) -> None:
                         disabled=submit_disabled,
                     ):
                         if api_base_url:
-                            # Prepare files for upload
                             images_data: list[tuple[str, bytes, str]] = []
                             names_to_send: list[str] = []
-                            for file, name in zip(uploaded_files, names):
-                                content = file.read()
-                                content_type = file.type or "image/jpeg"
+                            urls_to_send: list[str] = []
 
-                                # Preserve original filename with extension so the API passes allowed_file checks
-                                filename = file.name
-
-                                # Fallback to filename stem if the user left the name blank
-                                clean_name = name.strip() or os.path.splitext(file.name)[0]
-
-                                images_data.append((filename, content, content_type))
+                            for i in range(len(names)):
+                                file_obj = uploaded_files[i] if i < len(uploaded_files) else None
+                                url = image_urls[i] if i < len(image_urls) else ""
+                                clean_name = names[i].strip() or f"Dish {i+1}"
                                 names_to_send.append(clean_name)
-                            
+
+                                if file_obj:
+                                    content = file_obj.read()
+                                    content_type = getattr(file_obj, "type", None) or "image/jpeg"
+                                    filename = file_obj.name
+                                    images_data.append((filename, content, content_type))
+                                    urls_to_send.append("")  # placeholder
+                                else:
+                                    urls_to_send.append(url.strip())
+
                             try:
                                 with st.spinner("Uploading and starting processing..."):
                                     response = api_upload_and_process(
                                         api_base_url,
-                                        images_data,
+                                        images_data if images_data else None,
+                                        urls_to_send if any(urls_to_send) else None,
                                         names_to_send,
                                         descriptions,
                                     )
@@ -427,7 +616,7 @@ def render_upload_page(api_base_url: str) -> None:
                                     # Show upload errors if any
                                     upload_errors = response.get("upload_errors", [])
                                     if upload_errors:
-                                        st.warning(f"⚠️ {len(upload_errors)} file(s) had upload errors:")
+                                        st.warning(f"⚠️ {len(upload_errors)} item(s) had upload errors:")
                                         for err in upload_errors:
                                             st.error(f"  • {err.get('filename')}: {err.get('error')}")
                                     
@@ -448,7 +637,7 @@ def render_upload_page(api_base_url: str) -> None:
                             st.error("Please configure the API base URL in the sidebar.")
                     
                     if submit_disabled:
-                        st.caption("Please fill in all descriptions to enable processing.")
+                        st.caption("Please fill in all descriptions and image sources to enable processing.")
     
     with tab2:
         render_image_upload_for_existing_dishes(api_base_url)

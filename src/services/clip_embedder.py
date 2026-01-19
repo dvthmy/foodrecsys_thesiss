@@ -8,8 +8,10 @@ import logging
 import threading
 from pathlib import Path
 from typing import Any
+from io import BytesIO
 
 import torch
+import requests
 from PIL import Image
 from transformers import CLIPProcessor, CLIPModel
 
@@ -96,7 +98,7 @@ class CLIPEmbedder:
         """Generate embedding for a single image.
 
         Args:
-            image_path: Path to the image file.
+            image_path: Path to the image file OR URL to an image.
 
         Returns:
             List of floats representing the image embedding.
@@ -105,13 +107,28 @@ class CLIPEmbedder:
             FileNotFoundError: If image file doesn't exist.
             ValueError: If image cannot be processed.
         """
-        image_path = Path(image_path)
-        if not image_path.exists():
-            raise FileNotFoundError(f"Image not found: {image_path}")
+        image_path_str = str(image_path)
+        is_url = image_path_str.startswith(("http://", "https://"))
+
+        # Load image either from local path or URL
+        if is_url:
+            try:
+                response = requests.get(image_path_str, timeout=30, stream=True)
+                response.raise_for_status()
+                image = Image.open(response.raw).convert("RGB")
+            except Exception as e:
+                raise ValueError(f"Failed to download image from URL {image_path_str}: {e}")
+        else:
+            image_path_obj = Path(image_path)
+            if not image_path_obj.exists():
+                raise FileNotFoundError(f"Image not found: {image_path_obj}")
+            try:
+                image = Image.open(image_path_obj).convert("RGB")
+            except Exception as e:
+                raise ValueError(f"Failed to open image file {image_path_obj}: {e}")
 
         try:
-            # Load and preprocess image
-            image = Image.open(image_path).convert("RGB")
+            # Preprocess image
             inputs = self.processor(images=image, return_tensors="pt")
             inputs = {k: v.to(self._device) for k, v in inputs.items()}
 

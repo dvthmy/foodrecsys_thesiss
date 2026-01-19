@@ -16,6 +16,7 @@ import json
 import uuid
 from pathlib import Path
 from typing import Annotated
+import requests
 
 from fastapi import APIRouter, File, Form, HTTPException, UploadFile, status
 from pydantic import BaseModel, Field
@@ -446,6 +447,59 @@ async def save_uploaded_file(file: UploadFile) -> dict:
     }
 
 
+async def download_image_from_url(url: str) -> dict:
+    """Download image from URL and save to temporary storage.
+
+    Returns:
+        Dict with the same shape as save_uploaded_file output.
+    """
+    # Derive filename and extension from URL
+    parsed_name = Path(url.split("?")[0]).name
+    ext = Path(parsed_name).suffix.lower()
+
+    # Fallback to extension from Content-Type
+    if not ext or ext.replace(".", "") not in config.ALLOWED_EXTENSIONS:
+        try:
+            head = requests.head(url, timeout=10)
+            content_type = head.headers.get("Content-Type", "")
+            if "/" in content_type:
+                guessed_ext = content_type.split("/")[-1].split(";")[0].lower()
+                if guessed_ext in config.ALLOWED_EXTENSIONS:
+                    ext = f".{guessed_ext}"
+        except Exception:
+            # Ignore HEAD failures; will fallback to default
+            pass
+
+    if not ext or ext.replace(".", "") not in config.ALLOWED_EXTENSIONS:
+        ext = ".jpg"
+
+    filename = secure_filename(parsed_name or f"downloaded{ext}")
+    file_id = str(uuid.uuid4())
+
+    # Ensure temp directory exists
+    config.ensure_temp_dir()
+    temp_path = config.TEMP_UPLOAD_DIR / f"{file_id}{ext}"
+
+    try:
+        response = requests.get(url, timeout=30)
+        response.raise_for_status()
+        temp_path.write_bytes(response.content)
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail={
+                "error": f"Failed to download image from URL: {e}",
+                "code": "DOWNLOAD_FAILED",
+            },
+        )
+
+    return {
+        "id": file_id,
+        "original_name": filename,
+        "temp_path": str(temp_path),
+    }
+
+
 @router.get("/health", response_model=HealthResponse)
 async def health_check() -> HealthResponse:
     """Health check endpoint.
@@ -462,12 +516,15 @@ async def health_check() -> HealthResponse:
     responses={400: {"model": ErrorResponse}},
 )
 async def upload_and_process(
-    images: Annotated[list[UploadFile], File(description="Dish images to upload")],
+    images: Annotated[list[UploadFile] | None, File(description="Dish images to upload")] = None,
+    image_urls: Annotated[
+        list[str] | None, Form(description="Image URLs (alternative to file uploads)")
+    ] = None,
     names: Annotated[
-        list[str] | None, Form(description="Names for each dish (matching image order)")
+        list[str] | None, Form(description="Names for each dish (matching order of files + URLs)")
     ] = None,
     descriptions: Annotated[
-        list[str] | None, Form(description="Descriptions for each image (required for ingredient extraction)")
+        list[str] | None, Form(description="Descriptions for each image/URL (required for ingredient extraction)")
     ] = None,
 ) -> ProcessResponse:
     """Upload and immediately process dish images.
@@ -487,10 +544,13 @@ async def upload_and_process(
     Returns:
         Job ID for tracking progress.
     """
-    if not images:
+    images = images or []
+    image_urls = image_urls or []
+
+    if not images and not image_urls:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail={"error": "No images provided", "code": "NO_IMAGES"},
+            detail={"error": "No images or URLs provided", "code": "NO_INPUT"},
         )
 
     names = names or []
@@ -498,20 +558,22 @@ async def upload_and_process(
     items: list[dict] = []
     errors: list[UploadError] = []
 
-    for idx, file in enumerate(images):
+    total_index = 0  # Track index across files + URLs for names/descriptions
+
+    # Process uploaded files
+    for file in images:
         if not file.filename:
+            total_index += 1
             continue
 
         if allowed_file(file.filename):
             try:
                 item = await save_uploaded_file(file)
 
-                # Add name if provided
-                if idx < len(names):
-                    item["name"] = names[idx]
-                    
-                if idx < len(descriptions):
-                    item["description"] = descriptions[idx]
+                if total_index < len(names):
+                    item["name"] = names[total_index]
+                if total_index < len(descriptions):
+                    item["description"] = descriptions[total_index]
 
                 items.append(item)
             except Exception as e:
@@ -523,6 +585,29 @@ async def upload_and_process(
                     error=f"Invalid file type. Allowed: {', '.join(config.ALLOWED_EXTENSIONS)}",
                 )
             )
+        total_index += 1
+
+    # Process image URLs
+    for url in image_urls:
+        url = url.strip()
+        if not url:
+            total_index += 1
+            continue
+
+        try:
+            item = await download_image_from_url(url)
+            if total_index < len(names):
+                item["name"] = names[total_index]
+            if total_index < len(descriptions):
+                item["description"] = descriptions[total_index]
+            items.append(item)
+        except HTTPException as e:
+            # Preserve HTTPException with detail
+            errors.append(UploadError(filename=url, error=e.detail.get("error", str(e))))
+        except Exception as e:
+            errors.append(UploadError(filename=url, error=str(e)))
+
+        total_index += 1
 
     if not items:
         raise HTTPException(
