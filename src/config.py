@@ -47,6 +47,20 @@ class Config:
     SIMILARITY_THRESHOLD_LOW: float = float(os.getenv("SIMILARITY_THRESHOLD_LOW", "0.7"))
     CANONICAL_TOP_K: int = int(os.getenv("CANONICAL_TOP_K", "3"))
 
+    # Ollama Integration Flags
+    # When enabled, services will prefer Ollama-backed models and fall back
+    # to local SentenceTransformers/Transformers implementations on error.
+    USE_OLLAMA_INGREDIENTS: bool = os.getenv("USE_OLLAMA_INGREDIENTS", "true").lower() in {
+        "1",
+        "true",
+        "yes",
+    }
+    USE_OLLAMA_EXTRACTION: bool = os.getenv("USE_OLLAMA_EXTRACTION", "true").lower() in {
+        "1",
+        "true",
+        "yes",
+    }
+
     @classmethod
     def validate(cls) -> list[str]:
         """Validate that all required configuration is present.

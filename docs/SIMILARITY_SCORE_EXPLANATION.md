@@ -23,8 +23,8 @@ Input: "tomato" (ingredient name)
 4. So Sánh với Threshold
    best_score = 0.95
    - best_score >= 0.8 (high_threshold) → Auto-merge
-   - 0.6 <= best_score < 0.8 → Pending (medium)
-   - best_score < 0.6 → Pending (low)
+   - 0.7 <= best_score < 0.8 → Pending (medium)
+   - best_score < 0.7 → Pending (low)
 ```
 
 ## Chi Tiết Cách Tính Score
@@ -62,8 +62,8 @@ score = 0.98 / (0.99 * 1.00) ≈ 0.99
 - **1.0** = hoàn toàn giống nhau
 - **0.0** = không liên quan
 - **> 0.8** = rất giống (high confidence)
-- **0.6-0.8** = khá giống (medium confidence)
-- **< 0.6** = ít giống (low confidence)
+- **0.7-0.8** = khá giống (medium confidence)
+- **< 0.7** = ít giống (low confidence)
 
 ### 3. Neo4j Vector Index
 
@@ -83,7 +83,7 @@ if best_score >= 0.8:  # high_threshold
     # Auto-merge: Tự động merge vào canonical ingredient
     action = "auto_merge"
     
-elif best_score >= 0.6:  # low_threshold
+elif best_score >= 0.7:  # low_threshold
     # Pending với confidence "medium"
     action = "new_pending"
     confidence = "medium"
@@ -112,7 +112,7 @@ Input: "roma tomato"
 Query embedding: [0.4, 0.25, ...]
 Best match: "tomatoes" với score = 0.72
 
-0.6 <= 0.72 < 0.8 → Pending (medium)
+0.7 <= 0.72 < 0.8 → Pending (medium)
 Result: canonical_name = "roma tomato", is_canonical = False, confidence = "medium"
 ```
 
@@ -122,7 +122,7 @@ Input: "xyz ingredient"
 Query embedding: [0.1, 0.05, ...]
 Best match: "some ingredient" với score = 0.45
 
-0.45 < 0.6 → Pending (low)
+0.45 < 0.7 → Pending (low)
 Result: canonical_name = "xyz ingredient", is_canonical = False, confidence = "low"
 ```
 

@@ -155,8 +155,8 @@ def parse_ingredients_field(ingredients_str: str) -> list[str]:
 
 
 def create_ground_truth(
-    input_file: str = "evaluation/recipes_test.json",
-    output_file: str = "evaluation/ground_truth.json",
+    input_file: str = "result/recipes_test.json",
+    output_file: str = "result/ground_truth.json",
     num_recipes: int = 100,
 ):
     """Tạo ground truth từ recipes_test.json.
@@ -270,8 +270,8 @@ def create_ground_truth(
 
 if __name__ == "__main__":
     create_ground_truth(
-        input_file="evaluation/recipes_test.json",
-        output_file="evaluation/ground_truth.json",
+        input_file="result/recipes_test.json",
+        output_file="result/ground_truth.json",
         num_recipes=100
     )
 

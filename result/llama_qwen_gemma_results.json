@@ -1,0 +1,30 @@
+{
+  "evaluation_summary": {
+    "total_samples": 100,
+    "evaluation_date": "2026-01-15 13:28:06",
+    "ground_truth_hash": "5d418a85589937fbcb0303cfbb5706da93a2416805d051d94b0db916ebd6c786",
+    "baseline": {
+      "precision_macro": 0.66383658008658,
+      "recall_macro": 0.5978795093795093,
+      "f1_macro": 0.6077482851685637
+    },
+    "llama": {
+      "precision_macro": 0.8114196636696636,
+      "recall_macro": 0.7710685425685425,
+      "f1_macro": 0.7692157620501273,
+      "errors": 0
+    },
+    "qwen": {
+      "precision_macro": 0.8749476911976914,
+      "recall_macro": 0.833747113997114,
+      "f1_macro": 0.838079662941118,
+      "errors": 0
+    },
+    "gemma": {
+      "precision_macro": 0.8839792429792428,
+      "recall_macro": 0.8378217893217892,
+      "f1_macro": 0.8447982712162279,
+      "errors": 0
+    }
+  }
+}

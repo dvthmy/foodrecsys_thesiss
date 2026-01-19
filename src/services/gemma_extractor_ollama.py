@@ -12,11 +12,16 @@ Design Principle:
 
 import json
 import logging
+import os
 import re
 import subprocess
 import tempfile
 from pathlib import Path
 from typing import Any
+
+
+class OllamaUnavailableError(RuntimeError):
+    """Raised when Ollama extraction API is unavailable or returns an error."""
 
 try:
     import ollama
@@ -55,78 +60,7 @@ class GemmaExtractorOllama:
     # Default Ollama model name
     DEFAULT_MODEL = "gemma-3-1b-it-Q8_0"
 
-    # Prompt template for Pass 1: Strict extraction
-    PASS1_PROMPT = """Extract ONLY ingredients that are EXPLICITLY mentioned in this food dish description.
 
-Description: {description}
-
-Extract ONLY ingredients that are EXPLICITLY mentioned.
-
-Do NOT infer.
-Do NOT add common ingredients.
-If unsure, omit the ingredient.
-
-Return ONLY valid JSON:
-{{
-    "dish_name": "Name of the dish if mentioned, otherwise 'Unknown Dish'",
-    "ingredients": ["ingredient1", "ingredient2", ...],
-    "cuisine": "Name of the country or regional cuisine (e.g., 'vietnamese', 'italian', 'sichuan'), or null if not identifiable",
-    "confidence": "high" | "medium" | "low"
-}}
-
-CRITICAL GUIDELINES FOR INGREDIENTS:
-- Extract ONLY ingredients that are EXPLICITLY mentioned in the description text
-- Do NOT infer, assume, or add common ingredients that are not mentioned
-- Do NOT add generic ingredients like "salt", "pepper", "water", "oil" unless they are explicitly stated
-- If an ingredient is mentioned, extract it (including optional ones marked as "optional")
-- Extract specific ingredient names exactly as mentioned, but normalize format:
-  * Main ingredients (meats, vegetables, grains, starches) - only if explicitly mentioned
-  * Sauces and condiments (e.g., "soy sauce", "fish sauce") - only if explicitly mentioned
-  * Garnishes and toppings (e.g., "cilantro", "fried shallots") - only if explicitly mentioned
-  * Seasonings and spices - ONLY if explicitly mentioned in the description (do NOT add default salt/pepper)
-- Use lowercase for ingredient names
-- Be specific with ingredient names (keep modifiers like "ground pork", not just "pork" if description says "ground pork")
-- Remove quantities and measurements, keep only the ingredient name
-- If the description mentions "with X" or "featuring X", extract X as an ingredient
-- If the description says "seasoned with X", extract X as an ingredient
-
-WHAT NOT TO DO:
-- Do NOT infer common ingredients (e.g., do NOT add "dough" just because description mentions "pizza")
-- Do NOT add ingredients based on dish name alone
-- Do NOT add generic cooking ingredients unless explicitly mentioned (no default salt, pepper, water, oil)
-- Do NOT extract cooking methods or techniques as ingredients (e.g., "stir-fried" is not an ingredient)
-- Do NOT extract serving suggestions or accompaniments unless they are part of the dish itself
-
-Guidelines for cuisine:
-- ONLY return a real, recognized country name (e.g., "vietnamese", "japanese", "mexican") or regional cuisine name (e.g., "sichuan", "cantonese", "cajun")
-- Use lowercase for cuisine names
-- If you cannot confidently identify the cuisine or the dish is fusion/international, return null
-- Do NOT make up cuisine names - if unsure, return null
-
-Respond with ONLY the JSON object, no additional text."""
-
-    # Prompt template for Pass 2: Find missed ingredients
-    PASS2_PROMPT = """You previously extracted the following ingredients:
-
-{ingredients_from_pass1}
-
-Now review the ORIGINAL description again:
-
-Description: {description}
-
-List any ingredients that are EXPLICITLY mentioned
-but were possibly missed before.
-
-Rules:
-- ONLY list additional ingredients
-- Do NOT repeat existing ones
-- Do NOT infer
-- If none, return an empty list
-
-Return ONLY valid JSON:
-{{
-    "additional_ingredients": []
-}}"""
 
     # Prompt template for ingredient extraction from text descriptions - SAME AS Transformers version (kept for backward compatibility)
     TEXT_PROMPT = """Extract ONLY ingredients that are EXPLICITLY mentioned in this food dish description.
@@ -146,8 +80,9 @@ CRITICAL GUIDELINES FOR INGREDIENTS:
 - Do NOT infer, assume, or add common ingredients that are not mentioned
 - Do NOT add generic ingredients like "salt", "pepper", "water", "oil" unless they are explicitly stated
 - If an ingredient is mentioned, extract it (including optional ones marked as "optional")
-- Extract specific ingredient names exactly as mentioned, but normalize format:
+-Extract specific ingredient names exactly as mentioned, but normalize format:
   * Main ingredients (meats, vegetables, grains, starches) - only if explicitly mentioned
+  * Prepared/pre-processed ingredients (e.g., "beaten eggs", "scrambled eggs", "minced garlic", "ground beef") ARE ingredients - extract the base ingredient (e.g., "eggs", "garlic", "beef")
   * Sauces and condiments (e.g., "soy sauce", "fish sauce") - only if explicitly mentioned
   * Garnishes and toppings (e.g., "cilantro", "fried shallots") - only if explicitly mentioned
   * Seasonings and spices - ONLY if explicitly mentioned in the description (do NOT add default salt/pepper)
@@ -361,10 +296,10 @@ PARAMETER stop "<start_of_turn>"
                     self._client = ollama
             except Exception as e:
                 logger.error("Failed to initialize Ollama client: %s", e)
-                raise ConnectionError(
+                raise OllamaUnavailableError(
                     f"Failed to connect to Ollama server at {self._base_url}. "
                     f"Make sure Ollama is running. Error: {e}"
-                )
+                ) from e
         return self._client
 
     def _check_model_availability(self) -> None:
@@ -399,17 +334,17 @@ PARAMETER stop "<start_of_turn>"
             normalized_model = self._model.split(':')[0]
             
             if normalized_model not in normalized_model_names and self._model not in model_names:
-                raise ValueError(
+                raise OllamaUnavailableError(
                     f"Model '{self._model}' not found locally. "
                     f"Available models: {', '.join(model_names) if model_names else 'none'}. "
                     f"Please pull the model first: ollama pull {self._model}"
                 )
             logger.info("Model %s is available", self._model)
-        except ConnectionError:
-            raise ConnectionError(
+        except ConnectionError as exc:
+            raise OllamaUnavailableError(
                 f"Cannot connect to Ollama server at {self._base_url}. "
                 f"Make sure Ollama is running: ollama serve"
-            )
+            ) from exc
         except Exception as e:
             logger.error("Failed to check model availability: %s", e)
             raise
@@ -439,7 +374,7 @@ PARAMETER stop "<start_of_turn>"
             Parsed JSON dictionary from model response.
 
         Raises:
-            ConnectionError: If Ollama server is not accessible.
+            OllamaUnavailableError: If Ollama server is not accessible or returns an error.
             ValueError: If response cannot be parsed.
         """
         logger.debug("Calling Ollama with prompt (first 200 chars): %s...", prompt[:200])
@@ -495,11 +430,9 @@ PARAMETER stop "<start_of_turn>"
             # Parse and return the response
             return self._parse_json_response(response_text)
 
-        except ConnectionError:
-            raise
         except Exception as e:
             logger.error("Error during Ollama chat: %s", e)
-            raise ValueError(f"Failed to call Ollama: {e}")
+            raise OllamaUnavailableError(f"Failed to call Ollama: {e}") from e
 
     def _parse_json_response(self, text: str) -> dict[str, Any]:
         """Parse JSON from model response, handling markdown code blocks.
@@ -695,7 +628,7 @@ _gemma_extractor_ollama: GemmaExtractorOllama | None = None
 
 def get_gemma_extractor_ollama(
     model: str | None = None,
-    base_url: str = "http://localhost:11434",
+    base_url: str | None = None,
     preload: bool = False,
 ) -> GemmaExtractorOllama:
     """Get or create a singleton GemmaExtractorOllama instance.
@@ -705,13 +638,20 @@ def get_gemma_extractor_ollama(
 
     Args:
         model: Ollama model name. Only used on first call.
-        base_url: Ollama server URL. Only used on first call.
+        base_url: Ollama server URL. If None, will use:
+            - OLLAMA_BASE_URL environment variable if set
+            - otherwise "http://localhost:11434"
         preload: Check model availability immediately. Only used on first call.
 
     Returns:
         GemmaExtractorOllama instance.
     """
     global _gemma_extractor_ollama
+
+    # Resolve base_url from environment if not explicitly provided
+    if base_url is None:
+        base_url = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
+
     if _gemma_extractor_ollama is None:
         _gemma_extractor_ollama = GemmaExtractorOllama(
             model=model, base_url=base_url, preload=preload

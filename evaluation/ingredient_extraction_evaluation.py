@@ -133,23 +133,31 @@ def calculate_precision_recall_f1(
     
     if fuzzy_match:
         # Fuzzy matching: check substring relationships
-        intersection = 0
+        # Track both matched predictions and ground truth to avoid double-counting
         matched_pred = set()
+        matched_gt = set()
         
         for pred in pred_set:
             for gt in gt_set:
+                # Skip if this GT was already matched
+                if gt in matched_gt:
+                    continue
+                    
                 # Exact match
                 if pred == gt:
-                    intersection += 1
                     matched_pred.add(pred)
+                    matched_gt.add(gt)
                     break
                 # Substring match (fuzzy)
                 elif pred in gt or gt in pred:
                     # Only match if significant overlap (avoid matching "salt" with "kosher salt")
                     if len(pred) > 3 and len(gt) > 3:  # Both must be meaningful
-                        intersection += 1
                         matched_pred.add(pred)
+                        matched_gt.add(gt)
                         break
+        
+        # Intersection is the number of matched ground truth items (or matched predictions, they should be equal)
+        intersection = len(matched_gt)
     else:
         # Exact matching only
         intersection = len(pred_set.intersection(gt_set))
@@ -285,7 +293,7 @@ def evaluate_ingredient_extraction():
     
     # Load test data
     print("\n[Step 1/6] Loading ground truth data...", flush=True)
-    input_file = Path("evaluation/ground_truth.json")
+    input_file = Path("result/ground_truth.json")
     if not input_file.exists():
         print(f"Error: Ground truth file {input_file} not found!", flush=True)
         print("Please run create_ground_truth.py first to generate ground truth.", flush=True)
@@ -563,7 +571,7 @@ def evaluate_ingredient_extraction():
         }
     }
     
-    output_file = Path("evaluation/ingredient_extraction_results_1.json")
+    output_file = Path("result/ingredient_extraction_results_1.json")
     output_file.parent.mkdir(parents=True, exist_ok=True)
     with open(output_file, 'w', encoding='utf-8') as f:
         json.dump(results, f, indent=2, ensure_ascii=False)

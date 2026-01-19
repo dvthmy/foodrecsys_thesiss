@@ -17,7 +17,7 @@ assist human review.
 Threshold Justification:
 The thresholds (θhigh=0.8, θlow=0.7) were determined through empirical evaluation
 on 100 ingredient pairs with ground truth labels using Precision-Recall analysis.
-See: evaluation/THRESHOLD_JUSTIFICATION.md and evaluation/threshold_evaluation_report.json
+See: result/THRESHOLD_JUSTIFICATION.md and result/threshold_evaluation_report.json
 for detailed methodology and results.
 """
 
@@ -25,7 +25,7 @@ import logging
 from typing import Any
 
 from src.config import config
-from src.services.ingredient_embedder import IngredientEmbedder, get_ingredient_embedder
+from src.services.ingredient_embedder import IngredientEmbedder
 from src.services.neo4j_service import Neo4jService
 
 logger = logging.getLogger(__name__)
@@ -37,7 +37,7 @@ class IngredientCanonicalizer:
     Uses empirically-determined thresholds (θhigh=0.8, θlow=0.7) for tri-state
     classification based on similarity scores. Thresholds were selected through
     Precision-Recall analysis on 100 ingredient pairs with ground truth labels.
-    See evaluation/THRESHOLD_JUSTIFICATION.md for justification details.
+    See result/THRESHOLD_JUSTIFICATION.md for justification details.
     """
 
     def __init__(
@@ -74,7 +74,8 @@ class IngredientCanonicalizer:
     def embedder(self) -> IngredientEmbedder:
         """Get or create Ingredient embedder."""
         if self._embedder is None:
-            self._embedder = get_ingredient_embedder()
+            from src.services import get_ingredient_embedder_with_fallback
+            self._embedder = get_ingredient_embedder_with_fallback()
         return self._embedder
 
     def canonicalize(self, ingredient_name: str) -> dict[str, Any]:

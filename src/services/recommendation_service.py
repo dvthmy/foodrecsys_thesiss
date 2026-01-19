@@ -65,6 +65,7 @@ class RecommendationResult:
     
     recommendations: list[DishRecommendation]
     excluded_dishes: list[ExcludedDish] = field(default_factory=list)
+    is_cold_start: bool = False
 
 
 class RecommendationService:
@@ -345,6 +346,7 @@ class RecommendationService:
                 user_id=user_id,
                 k=k,
                 apply_dietary_filter=apply_dietary_filter,
+                is_cold_start=True,
             )
 
         return self._recommend_collaborative(
@@ -386,7 +388,7 @@ class RecommendationService:
             
             if not liked_dishes:
                 logging.info("No liked dishes with ingredient embeddings found for %s", user_id)
-                return RecommendationResult(recommendations=[], excluded_dishes=[])
+                return RecommendationResult(recommendations=[], excluded_dishes=[], is_cold_start=False)
             
             # 2. Aggregate ingredient embeddings for each liked dish to create dish embeddings
             dish_embeddings = []
@@ -410,7 +412,7 @@ class RecommendationService:
             
             if not dish_embeddings:
                 logging.info("No valid dish embeddings computed for %s", user_id)
-                return RecommendationResult(recommendations=[], excluded_dishes=[])
+                return RecommendationResult(recommendations=[], excluded_dishes=[], is_cold_start=False)
             
             # 3. Compute user profile vector (mean of aggregated dish embeddings)
             user_profile = np.array(np.mean(dish_embeddings, axis=0))
@@ -423,7 +425,7 @@ class RecommendationService:
             
             if not candidate_dishes:
                 logging.info("No candidate dishes found for %s", user_id)
-                return RecommendationResult(recommendations=[], excluded_dishes=[])
+                return RecommendationResult(recommendations=[], excluded_dishes=[], is_cold_start=False)
             
             # 5. Compute similarity scores in Python
             similarities = []
@@ -470,7 +472,7 @@ class RecommendationService:
 
         if not raw_recs:
             logging.info("No content-based recommendations found for %s", user_id)
-            return RecommendationResult(recommendations=[], excluded_dishes=[])
+            return RecommendationResult(recommendations=[], excluded_dishes=[], is_cold_start=False)
 
         # Apply dietary restriction filter and track excluded dishes
         if apply_dietary_filter:
@@ -514,6 +516,7 @@ class RecommendationService:
         return RecommendationResult(
             recommendations=recommendations,
             excluded_dishes=excluded_dishes,
+            is_cold_start=False,
         )
     
 
@@ -522,6 +525,7 @@ class RecommendationService:
         user_id: str,
         k: int = 3,
         apply_dietary_filter: bool = True,
+        is_cold_start: bool = False,
     ) -> RecommendationResult:
         """Recommend popular dishes for cold start users.
 
@@ -597,6 +601,7 @@ class RecommendationService:
         return RecommendationResult(
             recommendations=recommendations,
             excluded_dishes=excluded_dishes,
+            is_cold_start=is_cold_start,
         )
 
     def _recommend_collaborative(
@@ -632,6 +637,7 @@ class RecommendationService:
                 user_id=user_id,
                 k=k,
                 apply_dietary_filter=apply_dietary_filter,
+                is_cold_start=False,
             )
 
         similar_user_ids = [u.user_id for u in similar_users]

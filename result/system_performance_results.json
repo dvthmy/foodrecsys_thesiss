@@ -1,0 +1,73 @@
+{
+  "evaluation_date": "2026-01-14 18:27:44",
+  "evaluation_mode": "single_sample",
+  "system_info": {
+    "total_gb": 31.285938262939453,
+    "available_gb": 8.627471923828125,
+    "used_gb": 22.658466339111328,
+    "percent": 72.4
+  },
+  "components": {
+    "clip_encoding": {
+      "component": "CLIP Image Encoding",
+      "device": "cpu",
+      "test_image": "0e1d0117-bb49-4b03-b3f8-92f397083627.webp",
+      "total_runs": 10,
+      "latency_stats": {
+        "mean_ms": 105.22879999916768,
+        "median_ms": 104.22639999887906,
+        "min_ms": 98.46369999286253,
+        "max_ms": 110.47569999936968,
+        "std_ms": 4.565081828151529,
+        "p95_ms": 110.35001499840291,
+        "p99_ms": 110.45056299917633
+      },
+      "memory_usage": {
+        "baseline_mb": 431.140625,
+        "peak_mb": 819.8046875
+      },
+      "gpu_memory": null
+    },
+    "gemma_extraction": {
+      "component": "Gemma 3 1B Ingredient Extraction",
+      "device": "auto",
+      "description_preview": "There's nothing like warm sheets of bánh cuốn fresh off of the steamer, made fro...",
+      "total_runs": 10,
+      "latency_stats": {
+        "mean_ms": 1045.4860500001814,
+        "median_ms": 1034.9616999956197,
+        "min_ms": 981.8487000011373,
+        "max_ms": 1176.4400999963982,
+        "std_ms": 54.66951370289223,
+        "p95_ms": 1137.7074299984088,
+        "p99_ms": 1168.6935659968003
+      },
+      "memory_usage": {
+        "baseline_mb": 820.0234375,
+        "peak_mb": 820.14453125
+      },
+      "gpu_memory": null
+    },
+    "neo4j_safety_gate": {
+      "component": "Neo4j Safety Gate Query (Multi-step Lookup)",
+      "restriction_combination": [
+        "vegetarian"
+      ],
+      "total_runs": 10,
+      "latency_stats": {
+        "mean_ms": 25.020139999105595,
+        "median_ms": 12.66584998666076,
+        "min_ms": 9.607700005290098,
+        "max_ms": 137.4775000003865,
+        "std_ms": 39.566867739993654,
+        "p95_ms": 82.74328000406955,
+        "p99_ms": 126.53065600112315
+      },
+      "avg_results_count": 8,
+      "memory_usage": {
+        "baseline_mb": 820.14453125,
+        "peak_mb": 820.84765625
+      }
+    }
+  }
+}

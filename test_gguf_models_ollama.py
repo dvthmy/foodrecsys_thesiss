@@ -17,7 +17,7 @@ import numpy as np
 from datetime import datetime
 
 # Import functions from ingredient_extraction_evaluation.py
-from ingredient_extraction_evaluation import (
+from evaluation.ingredient_extraction_evaluation import (
     normalize_ingredient,
     calculate_precision_recall_f1,
     calculate_map_score,
@@ -79,7 +79,7 @@ def discover_gguf_files(models_dir: Path) -> list[Path]:
 def run_evaluation_for_model(
     gguf_path: Path,
     max_samples: int = 100,
-    ground_truth_file: Path = Path("evaluation/ground_truth.json"),
+    ground_truth_file: Path = Path("result/ground_truth.json"),
 ) -> dict[str, Any]:
     """Run evaluation for a specific GGUF model.
     
@@ -304,7 +304,7 @@ def compare_model_results(all_results: dict[str, dict]) -> None:
     print(f"{'='*80}\n", flush=True)
     
     # Save results to JSON
-    output_file = Path("evaluation/gguf_models_comparison.json")
+    output_file = Path("result/gguf_models_comparison.json")
     output_file.parent.mkdir(parents=True, exist_ok=True)
     
     comparison_data = {
@@ -342,7 +342,7 @@ def main():
     # Configuration
     models_dir = Path("models/gemma-3-1b-it-GGUF")
     max_samples = 100
-    ground_truth_file = Path("evaluation/ground_truth.json")
+    ground_truth_file = Path("result/ground_truth.json")
     
     # Discover GGUF files
     print(f"\n[Step 1/3] Discovering GGUF files in {models_dir}...", flush=True)

@@ -16,7 +16,8 @@ from enum import Enum
 from pathlib import Path
 from typing import Any
 from src.config import config
-from src.services.gemma_extractor import GemmaExtractor, get_gemma_extractor
+from src.services.gemma_extractor import GemmaExtractor
+from src.services import get_gemma_extractor_with_fallback
 from src.services.neo4j_service import Neo4jService
 from src.services.clip_embedder import CLIPEmbedder, get_clip_embedder
 from src.services.ingredient_canonicalizer import IngredientCanonicalizer, get_canonicalizer
@@ -220,7 +221,7 @@ class BatchProcessor:
         """Get or create Extractor instance."""
         if self._gemma is None:
             # Reuse singleton so the model can be preloaded at setup.
-            self._gemma = get_gemma_extractor()
+            self._gemma = get_gemma_extractor_with_fallback(preload=False)
         return self._gemma
 
     @property
@@ -789,6 +790,6 @@ def get_processor() -> BatchProcessor:
     with _processor_lock:
         if _processor is None:
             # Preload Gemma during setup so the first extraction call doesn't fail.
-            extractor = get_gemma_extractor(preload=False)
+            extractor = get_gemma_extractor_with_fallback(preload=False)
             _processor = BatchProcessor(extractor=extractor)
         return _processor

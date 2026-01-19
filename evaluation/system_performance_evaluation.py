@@ -20,7 +20,7 @@ from typing import Any
 from datetime import datetime
 
 # Add project root to Python path
-PROJECT_ROOT = Path(__file__).parent
+PROJECT_ROOT = Path(__file__).parent.parent  # Go up one level from evaluation/ to project root
 sys.path.insert(0, str(PROJECT_ROOT))
 
 import numpy as np
@@ -40,7 +40,7 @@ except AttributeError:
     sys.stdout = os.fdopen(sys.stdout.fileno(), 'w', buffering=1)
 
 from src.services.clip_embedder import get_clip_embedder
-from src.services.gemma_extractor import get_gemma_extractor
+from src.services.gemma_extractor_ollama import get_gemma_extractor_ollama
 from src.services.neo4j_service import Neo4jService
 from src.data.dietary_restrictions import DIETARY_RESTRICTIONS
 
@@ -233,7 +233,9 @@ def benchmark_gemma_extraction(
     baseline_memory = monitor.get_memory_usage_mb()
     baseline_gpu = monitor.get_gpu_memory_mb()
     
-    print(f"\n🔧 Device: {gemma_extractor._device}", flush=True)
+    # Support both legacy extractor with _device and new Ollama-based one with device property
+    device = getattr(gemma_extractor, "_device", getattr(gemma_extractor, "device", "auto"))
+    print(f"\n🔧 Device: {device}", flush=True)
     print(f"📊 Baseline Memory: {baseline_memory:.2f} MB", flush=True)
     if baseline_gpu:
         for device, stats in baseline_gpu.items():
@@ -279,12 +281,12 @@ def benchmark_gemma_extraction(
     if not latencies:
         return {
             "error": "No successful runs",
-            "device": gemma_extractor._device,
+            "device": device,
         }
     
     results = {
         "component": "Gemma 3 1B Ingredient Extraction",
-        "device": gemma_extractor._device,
+        "device": device,
         "description_preview": desc_preview,
         "total_runs": len(latencies),
         "latency_stats": {
@@ -564,7 +566,7 @@ def evaluate_system_performance():
     print("="*80, flush=True)
     
     # Load 1 test description từ recipes_test.json
-    recipes_file = PROJECT_ROOT / "evaluation" / "recipes_test.json"
+    recipes_file = PROJECT_ROOT / "result" / "recipes_test.json"
     test_description = load_test_description(recipes_file)
     
     if not test_description:
@@ -574,7 +576,7 @@ def evaluate_system_performance():
     print(f"📝 Test Description: {test_description[:80]}... (from {recipes_file})", flush=True)
     
     try:
-        gemma_extractor = get_gemma_extractor(preload=True)
+        gemma_extractor = get_gemma_extractor_ollama(preload=True)
         gemma_results = benchmark_gemma_extraction(
             gemma_extractor=gemma_extractor,
             description=test_description,
@@ -636,7 +638,7 @@ def evaluate_system_performance():
             print(f"   Memory: {mem.get('baseline_mb', 0):.2f} MB baseline, {mem.get('peak_mb', 0):.2f} MB peak", flush=True)
     
     # Save results
-    output_file = PROJECT_ROOT / "evaluation" / "system_performance_results.json"
+    output_file = PROJECT_ROOT / "result" / "system_performance_results.json"
     output_file.parent.mkdir(parents=True, exist_ok=True)
     
     with open(output_file, 'w', encoding='utf-8') as f:

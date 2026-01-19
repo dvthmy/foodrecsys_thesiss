@@ -235,7 +235,7 @@ def render_recommendations_page(api_base_url: str = "https://api.foodrecys.capte
             
             # Show excluded dishes section if any
             if all_excluded:
-                with st.expander(f"🚫 Dishes Excluded by Dietary Restrictions ({len(all_excluded)})", expanded=True):
+                with st.expander(f"🚫 Dishes Excluded by Dietary Restrictions ({len(all_excluded)})", expanded=False):
                     st.caption(f"Your restrictions: **{', '.join(dietary_restrictions)}**")
                     st.markdown("These recommended dishes were filtered out because they contain unsuitable ingredients:")
                     for dish in all_excluded:
@@ -244,11 +244,10 @@ def render_recommendations_page(api_base_url: str = "https://api.foodrecys.capte
                         st.markdown(f"- **{dish['name']}** — contains: _{', '.join(bad_ings)}_")
                 st.divider()
             
-            # Check if user is in cold start (popular_fallback method)
+            # Check if user is in cold start using is_cold_start field from API
             is_cold_start = False
             if cf_rec_data:
-                method_used = cf_rec_data.get("method", "")
-                is_cold_start = "popular_fallback" in method_used or "popular_dish" in method_used
+                is_cold_start = cf_rec_data.get("is_cold_start", False)
             
             if is_cold_start:
                 # Cold start: Only show Top Rated Dishes
@@ -271,7 +270,7 @@ def render_recommendations_page(api_base_url: str = "https://api.foodrecys.capte
                 if cf_rec_data:
                     method_used = cf_rec_data.get("method", "")
                     if "popular_fallback" in method_used:
-                        st.info("ℹ️ Showing popular dishes (not enough similar users found)")
+                        st.info("ℹ️ Showing popular dishes (not enough similar users found). You can try this.")
                     
                     cf_recs = cf_rec_data.get("recommendations", [])
                     if not cf_recs:

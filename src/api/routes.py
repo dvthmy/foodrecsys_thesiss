@@ -371,6 +371,10 @@ class RecommendationsResponse(BaseModel):
         default_factory=list,
         description="Dishes that were candidates but excluded due to dietary restrictions",
     )
+    is_cold_start: bool = Field(
+        default=False,
+        description="True if user has < 3 ratings (cold start), False otherwise",
+    )
 
 
 class SimilarUsersResponse(BaseModel):
@@ -838,8 +842,9 @@ async def approve_ingredient(
     new_embedding = None
     if request is not None and request.new_name:
         # Generate new embedding for the new name
-        from src.services.ingredient_embedder import get_ingredient_embedder
-        embedder = get_ingredient_embedder()
+        from src.services import get_ingredient_embedder_with_fallback
+
+        embedder = get_ingredient_embedder_with_fallback()
         new_embedding = embedder.embed_ingredient(request.new_name, mode="document")
         
         # Approve with new name and embedding
@@ -1318,6 +1323,7 @@ async def get_recommendations(
             )
             for ex in result.excluded_dishes
         ],
+        is_cold_start=result.is_cold_start,
     )
 
 

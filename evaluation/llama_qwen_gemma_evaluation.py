@@ -4,7 +4,7 @@ Multi-Model Ingredient Extraction Evaluation Script
 Evaluates and compares:
 - Baseline: Keyword Matching từ description
 - Llama-3.2-1B: meta-llama/Llama-3.2-1B-Instruct
-- Qwen3-1.7B: Qwen/Qwen3-1.7B
+- Qwen3-1.7B: "Qwen/Qwen2.5-1.5B-Instruct",  
 - Gemma 3 1B: google/gemma-3-1b-it
 
 Ground Truth: Parsed từ ingredients field (KHÔNG dùng models để tránh bias)
@@ -167,21 +167,34 @@ def calculate_precision_recall_f1(
         return 0.0, 0.0, 0.0
     
     if fuzzy_match:
-        intersection = 0
+        # Fuzzy matching: check substring relationships
+        # Track both matched predictions and ground truth to avoid double-counting
         matched_pred = set()
+        matched_gt = set()
         
         for pred in pred_set:
             for gt in gt_set:
+                # Skip if this GT was already matched
+                if gt in matched_gt:
+                    continue
+                    
+                # Exact match
                 if pred == gt:
-                    intersection += 1
                     matched_pred.add(pred)
+                    matched_gt.add(gt)
                     break
+                # Substring match (fuzzy)
                 elif pred in gt or gt in pred:
-                    if len(pred) > 3 and len(gt) > 3:
-                        intersection += 1
+                    # Only match if significant overlap (avoid matching "salt" with "kosher salt")
+                    if len(pred) > 3 and len(gt) > 3:  # Both must be meaningful
                         matched_pred.add(pred)
+                        matched_gt.add(gt)
                         break
+        
+        # Intersection is the number of matched ground truth items (or matched predictions, they should be equal)
+        intersection = len(matched_gt)
     else:
+        # Exact matching only
         intersection = len(pred_set.intersection(gt_set))
     
     precision = intersection / len(pred_set) if pred_set else 0.0
@@ -294,7 +307,7 @@ def save_model_metrics(model_name: str, predictions: list[list[str]],
         }
     }
     
-    output_file = Path(f"evaluation/{model_name}_metrics.json")
+    output_file = Path(f"result/{model_name}_metrics.json")
     output_file.parent.mkdir(parents=True, exist_ok=True)
     with open(output_file, 'w', encoding='utf-8') as f:
         json.dump(metrics, f, indent=2, ensure_ascii=False)
@@ -688,7 +701,7 @@ def evaluate_models(refresh_cache: bool = False, models_to_evaluate: list[str] |
     
     # Load test data
     print("\n[Step 1/7] Loading ground truth data...", flush=True)
-    input_file = Path("evaluation/ground_truth.json")
+    input_file = Path("result/ground_truth.json")
     if not input_file.exists():
         print(f"Error: Ground truth file {input_file} not found!", flush=True)
         print("Please run create_ground_truth.py first to generate ground truth.", flush=True)
@@ -745,7 +758,7 @@ def evaluate_models(refresh_cache: bool = False, models_to_evaluate: list[str] |
     print(f"  Ground truth hash: {gt_hash[:16]}...", flush=True)
     
     # Check cache
-    cache_path = Path("evaluation/models_extraction_cache.json")
+    cache_path = Path("result/models_extraction_cache.json")
     cache = None
     cache_valid = False
     if not refresh_cache:
@@ -1142,32 +1155,53 @@ def evaluate_models(refresh_cache: bool = False, models_to_evaluate: list[str] |
     
     # Save results to JSON
     print(f"\n[Final Step] Saving results...", flush=True)
-    results = {
-        "evaluation_summary": {
-            "total_samples": len(ground_truths),
-            "evaluation_date": datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
-            "ground_truth_hash": gt_hash,
-            "baseline": {
-                "precision_macro": float(baseline_prec),
-                "recall_macro": float(baseline_rec),
-                "f1_macro": float(baseline_f1),
-            },
-        }
-    }
+    output_file = Path("result/llama_qwen_gemma_results.json")
+    output_file.parent.mkdir(parents=True, exist_ok=True)
     
+    # Load existing results if file exists
+    existing_results: dict[str, Any] = {}
+    if output_file.exists():
+        try:
+            with open(output_file, 'r', encoding='utf-8') as f:
+                existing_results = json.load(f)
+            print(f"  Loaded existing results from {output_file}", flush=True)
+        except Exception as e:
+            print(f"  ⚠ Warning: Could not load existing results: {e}", flush=True)
+            existing_results = {}
+    
+    # Ensure evaluation_summary exists
+    if "evaluation_summary" not in existing_results:
+        existing_results["evaluation_summary"] = {}
+    
+    results_summary = existing_results["evaluation_summary"]
+    
+    # Update metadata
+    results_summary["total_samples"] = len(ground_truths)
+    results_summary["evaluation_date"] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    results_summary["ground_truth_hash"] = gt_hash
+    
+    # Update baseline only if not present or when evaluating all models
+    if "baseline" not in results_summary or set(models_to_evaluate) == {"llama", "qwen", "gemma"}:
+        results_summary["baseline"] = {
+            "precision_macro": float(baseline_prec),
+            "recall_macro": float(baseline_rec),
+            "f1_macro": float(baseline_f1),
+        }
+    
+    # Update only the models that were evaluated in this run
     for model_name in models_to_evaluate:
         if model_name in model_results:
-            results["evaluation_summary"][model_name] = {
+            results_summary[model_name] = {
                 "precision_macro": float(np.mean(model_results[model_name]["precisions"])),
                 "recall_macro": float(np.mean(model_results[model_name]["recalls"])),
                 "f1_macro": float(np.mean(model_results[model_name]["f1s"])),
                 "errors": model_results[model_name]["errors"],
             }
+            print(f"  Updated {model_name} results", flush=True)
     
-    output_file = Path("evaluation/llama_qwen_gemma_results.json")
-    output_file.parent.mkdir(parents=True, exist_ok=True)
+    # Save merged results back to file
     with open(output_file, 'w', encoding='utf-8') as f:
-        json.dump(results, f, indent=2, ensure_ascii=False)
+        json.dump(existing_results, f, indent=2, ensure_ascii=False)
     
     print(f"✓ Saved results to {output_file}", flush=True)
     
