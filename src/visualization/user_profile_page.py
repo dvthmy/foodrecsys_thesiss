@@ -179,7 +179,7 @@ def render_rating_card(rating: dict, user_id: str, api_base_url: str, key_prefix
                     try:
                         st.image(full_url, width=200, caption="")
                     except Exception:
-                        st.caption("🖼️")
+                        st.caption("Image")
             
             with col_info:
                 st.subheader(dish_name)
@@ -193,11 +193,11 @@ def render_rating_card(rating: dict, user_id: str, api_base_url: str, key_prefix
             with col_actions:
                 # Edit button
                 edit_key = f"{key_prefix}_edit_{dish_id}"
-                if st.button("✏️ Edit", key=edit_key, use_container_width=True):
+                if st.button("Edit", key=edit_key, use_container_width=True):
                     st.session_state[f"editing_{dish_id}"] = True
                 # Delete button
                 delete_key = f"{key_prefix}_delete_{dish_id}"
-                if st.button("🗑️ Delete", key=delete_key, use_container_width=True):
+                if st.button("Delete", key=delete_key, use_container_width=True):
                     st.session_state[f"deleting_{dish_id}"] = True
         else:
             # No image - use simpler layout
@@ -215,11 +215,11 @@ def render_rating_card(rating: dict, user_id: str, api_base_url: str, key_prefix
             with col_actions:
                 # Edit button
                 edit_key = f"{key_prefix}_edit_{dish_id}"
-                if st.button("✏️ Edit", key=edit_key, use_container_width=True):
+                if st.button("Edit", key=edit_key, use_container_width=True):
                     st.session_state[f"editing_{dish_id}"] = True
                 # Delete button
                 delete_key = f"{key_prefix}_delete_{dish_id}"
-                if st.button("🗑️ Delete", key=delete_key, use_container_width=True):
+                if st.button("Delete", key=delete_key, use_container_width=True):
                     st.session_state[f"deleting_{dish_id}"] = True
         
         # Edit form (shown when edit button is clicked)
@@ -253,7 +253,7 @@ def render_rating_card(rating: dict, user_id: str, api_base_url: str, key_prefix
         
         # Delete confirmation (shown when delete button is clicked)
         if st.session_state.get(f"deleting_{dish_id}", False):
-            st.warning(f"⚠️ Are you sure you want to delete your rating for '{dish_name}'?")
+            st.warning(f"Are you sure you want to delete your rating for '{dish_name}'?")
             col_confirm, col_cancel_del = st.columns(2)
             with col_confirm:
                 if st.button("Yes, Delete", key=f"confirm_delete_{dish_id}", type="primary"):
@@ -272,7 +272,7 @@ def render_rating_card(rating: dict, user_id: str, api_base_url: str, key_prefix
 
 def render_user_profile_page(api_base_url: str = "http://localhost:8000/api/v1") -> None:
     """Render the user profile page."""
-    st.title("👤 User Profile")
+    st.title("User Profile")
     st.caption("View user information and rating history")
     
     # Fetch users and restrictions
@@ -280,7 +280,7 @@ def render_user_profile_page(api_base_url: str = "http://localhost:8000/api/v1")
     restrictions = api_get_dietary_restrictions(api_base_url)
     
     # Create New User Section
-    with st.expander("➕ Create New User", expanded=not users):
+    with st.expander("Create New User", expanded=not users):
         
         col_name, col_age = st.columns(2)
         with col_name:
@@ -314,7 +314,7 @@ def render_user_profile_page(api_base_url: str = "http://localhost:8000/api/v1")
                     dietary_restrictions=new_user_restrictions if new_user_restrictions else None,
                 )
                 if result and result.get("success"):
-                    st.success(f"✅ {result.get('message', 'User created!')}")
+                    st.success(f"{result.get('message', 'User created!')}")
                     st.caption(f"User ID: `{result.get('user_id')}`")
                     st.rerun()
     
@@ -384,7 +384,7 @@ def render_user_profile_page(api_base_url: str = "http://localhost:8000/api/v1")
         return
     
     # Display User Info Section
-    st.header("📋 Profile Information")
+    st.header("Profile Information")
     
     col1, col2 = st.columns(2)
     
@@ -412,7 +412,7 @@ def render_user_profile_page(api_base_url: str = "http://localhost:8000/api/v1")
     st.divider()
     
     # Display Rating History Section
-    st.header("⭐ Rating History")
+    st.header("Rating History")
     
     ratings = user_data.get('ratings', [])
     

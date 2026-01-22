@@ -195,7 +195,7 @@ def api_check_dishes_excluded(api_base_url: str, user_id: str, dish_ids: list[st
 
 def render_recommendations_page(api_base_url: str = "https://api.foodrecys.captechvn.com/api/v1") -> None:
     """Render the recommendation page."""
-    st.title("🍽️ Dish Recommendations")
+    st.title("Dish Recommendations")
     
     tab1, tab2 = st.tabs(["User Recommendations", "Image Search"])
     
@@ -208,11 +208,11 @@ def render_recommendations_page(api_base_url: str = "https://api.foodrecys.capte
         # Display user info header or prompt to select user
         if selected_user_id and selected_user_name:
             # User info header
-            st.markdown(f"**👤 User:** {selected_user_name}")
+            st.markdown(f"**User:** {selected_user_name}")
             if dietary_restrictions:
-                st.markdown(f"**🥗 Dietary Restrictions:** {', '.join(dietary_restrictions)}")
+                st.markdown(f"**Dietary Restrictions:** {', '.join(dietary_restrictions)}")
             else:
-                st.markdown("**🥗 Dietary Restrictions:** None")
+                st.markdown("**Dietary Restrictions:** None")
             
             st.divider()
             
@@ -251,7 +251,7 @@ def render_recommendations_page(api_base_url: str = "https://api.foodrecys.capte
             
             if is_cold_start:
                 # Cold start: Only show Top Rated Dishes
-                st.header("⭐ Top Rated Dishes")
+                st.header("⭐Top Rated Dishes")
                 st.caption("You haven't rated enough dishes yet. Here are the most popular dishes to get you started!")
                 
                 if cf_rec_data:
@@ -269,9 +269,8 @@ def render_recommendations_page(api_base_url: str = "https://api.foodrecys.capte
                 
                 if cf_rec_data:
                     method_used = cf_rec_data.get("method", "")
-                    if "popular_fallback" in method_used:
-                        st.info("ℹ️ Showing popular dishes (not enough similar users found). You can try this.")
                     
+                        
                     cf_recs = cf_rec_data.get("recommendations", [])
                     if not cf_recs:
                         st.info("No recommendations found.")
@@ -320,7 +319,7 @@ def render_recommendations_page(api_base_url: str = "https://api.foodrecys.capte
         
         else:
             # No user selected - show top rated dishes
-            st.info("👤 No user selected. Please go to **User Profile** page to select a user.")
+            st.info("No user selected. Please go to **User Profile** page to select a user.")
             st.caption("Showing top rated dishes below:")
             st.divider()
             
@@ -338,7 +337,7 @@ def render_recommendations_page(api_base_url: str = "https://api.foodrecys.capte
                 st.info("No popular dishes found.")
     
     with tab2:
-        st.header("📷 Search by Image")
+        st.header("Search by Image")
         st.caption("Upload a food image to find similar dishes and their ingredients.")
         
         # Show user info if selected (for suitability check)
@@ -347,9 +346,9 @@ def render_recommendations_page(api_base_url: str = "https://api.foodrecys.capte
         dietary_restrictions = st.session_state.get("selected_dietary_restrictions", [])
         
         if selected_user_id and selected_user_name:
-            st.markdown(f"**👤 User:** {selected_user_name}")
+            st.markdown(f"**User:** {selected_user_name}")
             if dietary_restrictions:
-                st.markdown(f"**🥗 Dietary Restrictions:** {', '.join(dietary_restrictions)}")
+                st.markdown(f"**Dietary Restrictions:** {', '.join(dietary_restrictions)}")
                 st.caption("_Results will show suitability based on your dietary restrictions_")
             st.divider()
         

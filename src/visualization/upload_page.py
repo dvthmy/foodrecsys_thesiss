@@ -194,7 +194,7 @@ def render_upload_form() -> tuple[list, list[str], list[str], list[str]]:
     Returns:
         Tuple of (uploaded_files, names, descriptions, image_urls)
     """
-    st.subheader("📤 Upload Dish Images")
+    st.subheader("Upload Dishes from File (JSON/CSV)")
 
     # Option: upload metadata file (JSON/CSV)
     metadata_file = st.file_uploader(
@@ -254,6 +254,11 @@ def render_upload_form() -> tuple[list, list[str], list[str], list[str]]:
 
     # Manual entry mode
     st.markdown("---")  # Divider before number input
+    
+    st.subheader("Add Dishes Manually")
+    st.markdown(
+        "Provide names,descriptions and image for each dish."
+    )
     num_dishes = st.number_input(
         "Number of dishes to add",
         min_value=1,
@@ -263,10 +268,7 @@ def render_upload_form() -> tuple[list, list[str], list[str], list[str]]:
         help="Add multiple dishes at once. Each dish can use an uploaded file or an image URL.",
     )
 
-    st.subheader("📝 Dish Details")
-    st.markdown(
-        "Provide names,descriptions and image for each dish."
-    )
+    
 
     for i in range(num_dishes):
         with st.expander(f"Dish {i+1}", expanded=(i < 3)):
@@ -343,7 +345,7 @@ def render_job_status(api_base_url: str, job_id: str) -> dict | None:
             job_status = api_get_job_status(api_base_url, job_id)
         except requests.exceptions.ReadTimeout:
             st.warning(
-                "⏱️ API timeout when getting job status. "
+                "API timeout when getting job status. "
                 "The server may be restarting or busy. Please try again in a few seconds."
             )
             return None
@@ -363,13 +365,13 @@ def render_job_status(api_base_url: str, job_id: str) -> dict | None:
         # Status display
         with status_container.container():
             if status == "processing":
-                st.info(f"⏳ Processing... {completed}/{total} items ({progress*100:.0f}%)")
+                st.info(f"Processing... {completed}/{total} items ({progress*100:.0f}%)")
             elif status == "completed":
-                st.success(f"✅ Completed! {completed}/{total} items processed successfully.")
+                st.success(f"Completed! {completed}/{total} items processed successfully.")
                 if failed > 0:
-                    st.warning(f"⚠️ {failed} items failed.")
+                    st.warning(f" {failed} items failed.")
             elif status == "failed":
-                st.error(f"❌ Job failed. {failed}/{total} items failed.")
+                st.error(f" Job failed. {failed}/{total} items failed.")
             else:
                 st.info(f"Status: {status}")
         
@@ -388,7 +390,7 @@ def render_job_results(job_status: dict) -> None:
         job_status: The final job status dict
     """
     st.markdown("---")
-    st.subheader("📊 Processing Results")
+    st.subheader("Processing Results")
     
     results = job_status.get("results", {})
     
@@ -423,9 +425,9 @@ def render_job_results(job_status: dict) -> None:
         success = result.get("success", False)
         dish_name = result.get("dish_name") or result.get("name") or result.get("original_name", f"Item {i+1}")
         
-        icon = "✅" if success else "❌"
         
-        with st.expander(f"{icon} {dish_name}", expanded=not success):
+        
+        with st.expander(f"{dish_name}", expanded=not success):
             if success:
                 # Show extracted ingredients
                 ingredients = result.get("ingredients", [])
@@ -451,7 +453,7 @@ def render_job_results(job_status: dict) -> None:
                 # Show embedding status
                 has_embedding = result.get("has_embedding", False)
                 if has_embedding:
-                    st.caption("✅ Image embedding generated")
+                    st.caption("Image embedding generated")
             else:
                 # Show error
                 error = result.get("error", "Unknown error")
@@ -464,7 +466,7 @@ def render_upload_page(api_base_url: str) -> None:
     Args:
         api_base_url: Base URL for the FastAPI server
     """
-    st.title("🍜 Upload & Process Dishes")
+    st.title("Upload & Process Dishes")
     st.markdown(
         "Upload dish images with descriptions to extract ingredients and store in the database. "
         "The system uses **Gemma 3** for ingredient extraction from text and **CLIP** for image embeddings."
@@ -476,14 +478,14 @@ def render_upload_page(api_base_url: str) -> None:
     with tab1:
         # Check if there's an ongoing job in session state
         if "current_job_id" in st.session_state and st.session_state.current_job_id:
-            st.info(f"📋 Monitoring job: `{st.session_state.current_job_id}`")
+            st.info(f"Monitoring job: `{st.session_state.current_job_id}`")
             
             col1, col2 = st.columns([1, 4])
             with col1:
-                if st.button("🔄 Refresh Status"):
+                if st.button("Refresh Status"):
                     st.rerun()
             with col2:
-                if st.button("🗑️ Clear & Upload New"):
+                if st.button("Clear & Upload New"):
                     st.session_state.current_job_id = None
                     st.rerun()
             
@@ -494,7 +496,7 @@ def render_upload_page(api_base_url: str) -> None:
                 render_job_results(job_status)
                 
                 # Option to start new upload
-                if st.button("📤 Upload More Dishes"):
+                if st.button("Upload More Dishes"):
                     st.session_state.current_job_id = None
                     st.rerun()
         
@@ -510,7 +512,7 @@ def render_upload_page(api_base_url: str) -> None:
                 
 
                 # Show example/instructions
-                with st.expander("ℹ️ How it works"):
+                with st.expander("How it works"):
                     st.markdown(
                         """
 ### Processing Pipeline
@@ -550,14 +552,14 @@ def render_upload_page(api_base_url: str) -> None:
                 
                 if missing_descriptions:
                     st.warning(
-                        f"⚠️ Missing descriptions for: {', '.join(missing_descriptions[:3])}"
+                        f"Missing descriptions for: {', '.join(missing_descriptions[:3])}"
                         f"{'...' if len(missing_descriptions) > 3 else ''}. "
                         "Descriptions are required for ingredient extraction."
                     )
                 
                 if missing_sources:
                     st.warning(
-                        f"⚠️ Missing image source (file or URL) for: {', '.join(missing_sources[:3])}"
+                        f"Missing image source (file or URL) for: {', '.join(missing_sources[:3])}"
                         f"{'...' if len(missing_sources) > 3 else ''}."
                     )
                 
@@ -573,7 +575,7 @@ def render_upload_page(api_base_url: str) -> None:
                     )
                     
                     if st.button(
-                        "🚀 Upload & Process",
+                        "Upload & Process",
                         type="primary",
                         use_container_width=True,
                         disabled=submit_disabled,
@@ -611,12 +613,12 @@ def render_upload_page(api_base_url: str) -> None:
                                 job_id = response.get("job_id")
                                 if job_id:
                                     st.session_state.current_job_id = job_id
-                                    st.success(f"✅ Upload successful! Job ID: `{job_id}`")
+                                    st.success(f"Upload successful! Job ID: `{job_id}`")
                                     
                                     # Show upload errors if any
                                     upload_errors = response.get("upload_errors", [])
                                     if upload_errors:
-                                        st.warning(f"⚠️ {len(upload_errors)} item(s) had upload errors:")
+                                        st.warning(f"{len(upload_errors)} item(s) had upload errors:")
                                         for err in upload_errors:
                                             st.error(f"  • {err.get('filename')}: {err.get('error')}")
                                     
@@ -626,13 +628,13 @@ def render_upload_page(api_base_url: str) -> None:
                                     
                             except requests.exceptions.ConnectionError:
                                 st.error(
-                                    f"❌ Cannot connect to API at `{api_base_url}`. "
+                                    f"Cannot connect to API at `{api_base_url}`. "
                                     "Please check if the server is running."
                                 )
                             except requests.exceptions.HTTPError as e:
-                                st.error(f"❌ API error: {e.response.text if e.response else str(e)}")
+                                st.error(f"API error: {e.response.text if e.response else str(e)}")
                             except Exception as e:
-                                st.error(f"❌ Unexpected error: {e}")
+                                st.error(f"Unexpected error: {e}")
                         else:
                             st.error("Please configure the API base URL in the sidebar.")
                     
@@ -649,23 +651,23 @@ def render_image_upload_for_existing_dishes(api_base_url: str) -> None:
     Args:
         api_base_url: Base URL for the FastAPI server
     """
-    st.subheader("📷 Upload Images for Existing Dishes")
+    st.subheader("Upload Images for Existing Dishes")
     st.markdown("Add images to dishes that are already in the database.")
     
     if not api_base_url:
-        st.error("⚠️ API URL not configured. Please set it in the sidebar.")
+        st.error("API URL not configured. Please set it in the sidebar.")
         return
     
     # Fetch all dishes
     try:
         all_dishes = api_get_all_dishes(api_base_url)
     except Exception as e:
-        st.error(f"❌ Error fetching dishes: {e}")
+        st.error(f"Error fetching dishes: {e}")
         return
     
     if not all_dishes:
         st.warning("No dishes found in database. Please upload some dishes first.")
-        st.info("💡 Go to 'Upload New Dishes' tab to add dishes first.")
+        st.info("Go to 'Upload New Dishes' tab to add dishes first.")
         return
     
     # Separate dishes with and without images
@@ -695,10 +697,10 @@ def render_image_upload_for_existing_dishes(api_base_url: str) -> None:
     st.markdown("---")
     
     # Single dish upload
-    st.markdown("### 🖼️ Upload Image for a Dish")
+    st.markdown("### Upload Image for a Dish")
     
     if not dishes_without_images:
-        st.success("🎉 All dishes have images!")
+        st.success("All dishes have images!")
         st.info("You can still update images for existing dishes below.")
         dishes_to_show = all_dishes
     else:
@@ -730,7 +732,7 @@ def render_image_upload_for_existing_dishes(api_base_url: str) -> None:
         if selected_dish:
             # Show current status
             if selected_dish.get('image_url'):
-                st.info(f"ℹ️ This dish already has an image. You can replace it.")
+                st.info(f"This dish already has an image. You can replace it.")
             
             # File uploader
             uploaded_image = st.file_uploader(
@@ -750,7 +752,7 @@ def render_image_upload_for_existing_dishes(api_base_url: str) -> None:
                         st.caption(f"Description: {selected_dish['description']}")
                 
                 # Upload button
-                if st.button("📤 Upload Image", type="primary", key=f"upload_btn_{selected_dish_id}"):
+                if st.button("Upload Image", type="primary", key=f"upload_btn_{selected_dish_id}"):
                     try:
                         with st.spinner("Uploading image..."):
                             # Reset file pointer
@@ -766,9 +768,9 @@ def render_image_upload_for_existing_dishes(api_base_url: str) -> None:
                             st.error("Upload failed. Please try again.")
                     
                     except requests.exceptions.HTTPError as e:
-                        st.error(f"❌ API error: {e.response.text if e.response else str(e)}")
+                        st.error(f"API error: {e.response.text if e.response else str(e)}")
                     except Exception as e:
-                        st.error(f"❌ Error: {e}")
+                        st.error(f"Error: {e}")
 
 
 def render_batch_upload_page(api_base_url: str) -> None:
@@ -777,13 +779,13 @@ def render_batch_upload_page(api_base_url: str) -> None:
     Args:
         api_base_url: Base URL for the FastAPI server
     """
-    st.title("📦 Batch Upload")
+    st.title("Batch Upload")
     st.markdown("Upload multiple dishes at once using a metadata file.")
     
     st.info("🚧 Batch upload with metadata file coming soon!")
     
     # Placeholder for future implementation
-    with st.expander("📋 Expected Format"):
+    with st.expander("Expected Format"):
         st.markdown("""
         ### JSON Format
         ```json

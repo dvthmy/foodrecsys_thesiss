@@ -1,0 +1,69 @@
+{
+  "comparison_date": "2026-01-14 14:47:28",
+  "total_models_tested": 2,
+  "successful_evaluations": 2,
+  "best_model": {
+    "name": "gemma-3-1b-it-UD-Q8_K_XL",
+    "metrics": {
+      "precision_macro": 0.9387619047619047,
+      "recall_macro": 0.8455800865800864,
+      "f1_macro": 0.8692972511664463,
+      "exact_match_ratio": 0.15,
+      "map": 0.6555235529362872
+    }
+  },
+  "all_results": {
+    "gemma-3-1b-it-Q8_0": {
+      "model_name": "gemma-3-1b-it-Q8_0",
+      "gguf_file": "models\\gemma-3-1b-it-GGUF\\gemma-3-1b-it-Q8_0.gguf",
+      "success": true,
+      "total_samples": 100,
+      "errors": 0,
+      "metrics": {
+        "precision_macro": 0.9354642857142857,
+        "recall_macro": 0.8459487734487735,
+        "f1_macro": 0.8623056037529722,
+        "exact_match_ratio": 0.14,
+        "map": 0.6446979604311933
+      },
+      "timing": {
+        "total_seconds": 109.05791,
+        "avg_per_sample": 1.0905791
+      },
+      "evaluation_date": "2026-01-14 14:45:18"
+    },
+    "gemma-3-1b-it-UD-Q8_K_XL": {
+      "model_name": "gemma-3-1b-it-UD-Q8_K_XL",
+      "gguf_file": "models\\gemma-3-1b-it-GGUF\\gemma-3-1b-it-UD-Q8_K_XL.gguf",
+      "success": true,
+      "total_samples": 100,
+      "errors": 0,
+      "metrics": {
+        "precision_macro": 0.9387619047619047,
+        "recall_macro": 0.8455800865800864,
+        "f1_macro": 0.8692972511664463,
+        "exact_match_ratio": 0.15,
+        "map": 0.6555235529362872
+      },
+      "timing": {
+        "total_seconds": 129.972952,
+        "avg_per_sample": 1.2997295199999999
+      },
+      "evaluation_date": "2026-01-14 14:47:28"
+    }
+  },
+  "ranking": [
+    {
+      "rank": 1,
+      "model_name": "gemma-3-1b-it-UD-Q8_K_XL",
+      "f1_score": 0.8692972511664463,
+      "map": 0.6555235529362872
+    },
+    {
+      "rank": 2,
+      "model_name": "gemma-3-1b-it-Q8_0",
+      "f1_score": 0.8623056037529722,
+      "map": 0.6446979604311933
+    }
+  ]
+}

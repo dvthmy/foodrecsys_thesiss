@@ -120,7 +120,7 @@ def api_delete_ingredient(api_base_url: str, name: str) -> dict:
 
 
 def render_pending_ingredients_page(api_base_url: str) -> None:
-    st.title("🧪 Pending Ingredients")
+    st.title("Pending Ingredients")
     st.markdown("Review pending ingredients and either approve them or merge them into an existing ingredient.")
 
     col_a, col_b = st.sidebar.columns(2)
@@ -305,7 +305,7 @@ def render_pending_ingredients_page(api_base_url: str) -> None:
 
         dish_count = selected_meta.get("dish_count", 0)
         if dish_count > 0:
-            st.warning(f"⚠️ This will affect {dish_count} dish(es)!")
+            st.warning(f"This will affect {dish_count} dish(es)!")
 
         confirm_delete = st.checkbox("I confirm I want to delete this ingredient", key="confirm_delete")
 
@@ -693,14 +693,14 @@ def main():
         plt.close(fig)
 
     # Show raw data in expander
-    with st.expander("📊 View Raw Similarity Data"):
+    with st.expander(" View Raw Similarity Data"):
         import pandas as pd
 
         df = pd.DataFrame(matrix, index=labels, columns=labels)
         st.dataframe(df.style.background_gradient(cmap="RdYlGn", vmin=0, vmax=1))
 
     # Most similar pairs
-    with st.expander("🔗 Most Similar Pairs"):
+    with st.expander("Most Similar Pairs"):
         pairs = []
         for i in range(len(labels)):
             for j in range(i + 1, len(labels)):
@@ -777,7 +777,7 @@ def main():
                     
                     # Display shared ingredients
                     if comparison.get("shared_ingredients"):
-                        st.markdown("**📌 Shared Ingredients (Similarity = 1.0):**")
+                        st.markdown("**Shared Ingredients (Similarity = 1.0):**")
                         shared_list = comparison["shared_ingredients"]
                         st.markdown(f"• {', • '.join(shared_list)}")
                         st.markdown("")
@@ -794,13 +794,13 @@ def main():
                     
                     # Display unique ingredients
                     if comparison.get("unique_to_A"):
-                        st.markdown(f"**📋 Unique to {dish_A_name}:**")
+                        st.markdown(f"**Unique to {dish_A_name}:**")
                         unique_A_list = comparison["unique_to_A"]
                         st.markdown(f"• {', • '.join(unique_A_list)}")
                         st.markdown("")
                     
                     if comparison.get("unique_to_B"):
-                        st.markdown(f"**📋 Unique to {dish_B_name}:**")
+                        st.markdown(f"**Unique to {dish_B_name}:**")
                         unique_B_list = comparison["unique_to_B"]
                         st.markdown(f"• {', • '.join(unique_B_list)}")
                         st.markdown("")
@@ -838,7 +838,7 @@ def main():
                     if comparison.get("overall_similarity") is not None:
                         overall_sim = comparison['overall_similarity']
                         if metric_name == "ingredient_embedding":
-                            st.caption(
+                            Fst.caption(
                                 f"**Overall Dish Similarity: {overall_sim:.4f}** "
                                 f"(Semantic similarity based on aggregated ingredient embeddings, "
                                 f"not exact ingredient matches)"

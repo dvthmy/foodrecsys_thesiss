@@ -1,0 +1,21 @@
+{
+  "evaluation_summary": {
+    "total_samples": 50,
+    "evaluation_date": "2026-01-10 18:18:03",
+    "baseline": {
+      "precision_macro": 0.8526262626262625,
+      "recall_macro": 0.8063167388167387,
+      "f1_macro": 0.8025554641436995,
+      "exact_match_ratio": 0.0,
+      "map": 0.26876673166429454
+    },
+    "gemma_3_1b": {
+      "precision_macro": 0.880547619047619,
+      "recall_macro": 0.8868961038961038,
+      "f1_macro": 0.8682382650029707,
+      "exact_match_ratio": 0.1,
+      "map": 0.7477473305797221,
+      "errors": 0
+    }
+  }
+}
