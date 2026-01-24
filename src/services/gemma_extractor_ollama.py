@@ -82,21 +82,15 @@ CRITICAL GUIDELINES FOR INGREDIENTS:
 - If an ingredient is mentioned, extract it (including optional ones marked as "optional")
 -Extract specific ingredient names exactly as mentioned, but normalize format:
   * Main ingredients (meats, vegetables, grains, starches) - only if explicitly mentioned
-  * Prepared/pre-processed ingredients (e.g., "beaten eggs", "scrambled eggs", "minced garlic", "ground beef") ARE ingredients - extract the base ingredient (e.g., "eggs", "garlic", "beef")
   * Sauces and condiments (e.g., "soy sauce", "fish sauce") - only if explicitly mentioned
-  * Garnishes and toppings (e.g., "cilantro", "fried shallots") - only if explicitly mentioned
   * Seasonings and spices - ONLY if explicitly mentioned in the description (do NOT add default salt/pepper)
 - Use lowercase for ingredient names
-- Be specific with ingredient names (keep modifiers like "ground pork", not just "pork" if description says "ground pork")
 - Remove quantities and measurements, keep only the ingredient name
-- If the description mentions "with X" or "featuring X", extract X as an ingredient
-- If the description says "seasoned with X", extract X as an ingredient
 
 WHAT NOT TO DO:
 - Do NOT infer common ingredients (e.g., do NOT add "dough" just because description mentions "pizza")
 - Do NOT add ingredients based on dish name alone
 - Do NOT add generic cooking ingredients unless explicitly mentioned (no default salt, pepper, water, oil)
-- Do NOT extract cooking methods or techniques as ingredients (e.g., "stir-fried" is not an ingredient)
 - Do NOT extract serving suggestions or accompaniments unless they are part of the dish itself
 
 Guidelines for cuisine:

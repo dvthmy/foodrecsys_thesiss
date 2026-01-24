@@ -10,9 +10,15 @@ Evaluates the safety gate by:
 import json
 import logging
 from typing import Any
+import sys
+from pathlib import Path
 
+project_root = Path(__file__).parent.parent
+if str(project_root) not in sys.path:
+    sys.path.insert(0, str(project_root))
+    
 from src.services.neo4j_service import Neo4jService
-from src.services.recommendation_service import RecommendationService
+from src.services.recommendation_service import RecommendationService, RecommendationResult, DishRecommendation, ExcludedDish
 from src.pipeline.batch_processor import get_processor
 
 logging.basicConfig(level=logging.INFO)
@@ -32,6 +38,107 @@ def normalize_restriction_name(restriction: str | None) -> str | None:
     return restriction.lower().strip().replace(" ", "-")
 
 
+def combine_recommendations(
+    collaborative_result: RecommendationResult,
+    jaccard_result: RecommendationResult,
+    embedding_result: RecommendationResult,
+) -> RecommendationResult:
+    """Combine recommendations from multiple sources with deduplication.
+    
+    Args:
+        collaborative_result: Recommendations from collaborative filtering
+        jaccard_result: Recommendations from content-based Jaccard
+        embedding_result: Recommendations from content-based embedding
+        
+    Returns:
+        Combined RecommendationResult with deduplicated recommendations and merged excluded dishes
+    """
+    # Collect all recommendations with source tracking
+    all_recommendations = []
+    
+    # Add collaborative recommendations
+    for rec in collaborative_result.recommendations:
+        all_recommendations.append((rec, "collaborative"))
+    
+    # Add jaccard recommendations
+    for rec in jaccard_result.recommendations:
+        all_recommendations.append((rec, "jaccard"))
+    
+    # Add embedding recommendations
+    for rec in embedding_result.recommendations:
+        all_recommendations.append((rec, "embedding"))
+    
+    # Deduplicate by dish_id and merge sources
+    dish_map: dict[str, tuple[DishRecommendation, list[str]]] = {}
+    
+    for rec, source in all_recommendations:
+        dish_id = rec.dish_id
+        if dish_id in dish_map:
+            # Merge: update reason with combined sources, keep max score
+            existing_rec, existing_sources = dish_map[dish_id]
+            if source not in existing_sources:
+                existing_sources.append(source)
+            # Update reason to show merged sources
+            # Map source names to display names
+            source_display = {
+                "collaborative": "collaborative",
+                "jaccard": "jaccard",
+                "embedding": "embedding"
+            }
+            sources_str = "+".join(sorted([source_display.get(s, s) for s in existing_sources]))
+            existing_rec.reason = f"combined_{sources_str}"
+            # Keep the higher score
+            if rec.predicted_score > existing_rec.predicted_score:
+                existing_rec.predicted_score = rec.predicted_score
+        else:
+            # First occurrence: create new entry
+            # Map source to original reason format
+            source_to_reason = {
+                "collaborative": "collaborative_filtering",
+                "jaccard": "content_based_jaccard",
+                "embedding": "content_based_ingredient_embedding"
+            }
+            new_rec = DishRecommendation(
+                dish_id=rec.dish_id,
+                name=rec.name,
+                predicted_score=rec.predicted_score,
+                description=rec.description,
+                ingredients=rec.ingredients,
+                image_url=rec.image_url,
+                recommender_count=rec.recommender_count,
+                reason=source_to_reason.get(source, f"combined_{source}")
+            )
+            dish_map[dish_id] = (new_rec, [source])
+    
+    # Extract final recommendations
+    combined_recommendations = [rec for rec, _ in dish_map.values()]
+    
+    # Combine excluded dishes (deduplicate by dish_id, merge violations)
+    excluded_map: dict[str, ExcludedDish] = {}
+    
+    for excluded in collaborative_result.excluded_dishes + jaccard_result.excluded_dishes + embedding_result.excluded_dishes:
+        dish_id = excluded.dish_id
+        if dish_id in excluded_map:
+            # Merge violations
+            existing = excluded_map[dish_id]
+            # Combine violations (deduplicate by ingredient+restriction)
+            existing_violations = {(v.get("ingredient"), v.get("restriction")) for v in existing.violations}
+            for v in excluded.violations:
+                key = (v.get("ingredient"), v.get("restriction"))
+                if key not in existing_violations:
+                    existing.violations.append(v)
+        else:
+            excluded_map[dish_id] = excluded
+    
+    combined_excluded = list(excluded_map.values())
+    
+    return RecommendationResult(
+        recommendations=combined_recommendations,
+        excluded_dishes=combined_excluded,
+        is_cold_start=False
+    )
+
+
 def evaluate_safety_gate(
     users: list[dict[str, Any]],
     k: int = 10,
@@ -47,7 +154,7 @@ def evaluate_safety_gate(
     Args:
         users: List of user dictionaries from survey
         k: Number of top recommendations to evaluate (default: 10)
-        recommendation_method: "collaborative" or "content_based"
+        recommendation_method: "collaborative", "content_based", or "combined"
     
     Returns:
         Dictionary with evaluation results
@@ -195,6 +302,9 @@ def evaluate_safety_gate(
                     k=k,
                     apply_dietary_filter=True,  # ✅ USE FILTER - như trong production
                 )
+                recommendations = result.recommendations
+                excluded_by_gate = result.excluded_dishes
+                source_breakdown = None
             elif recommendation_method == "content_based":
                 result = recommender.recommend_content_based(
                     user_id=actual_user_id,
@@ -202,11 +312,47 @@ def evaluate_safety_gate(
                     apply_dietary_filter=True,  # ✅ USE FILTER - như trong production
                     metric="ingredient_embedding",
                 )
+                recommendations = result.recommendations
+                excluded_by_gate = result.excluded_dishes
+                source_breakdown = None
+            elif recommendation_method == "combined":
+                # Get recommendations from all 3 sources
+                collaborative_result = recommender.recommend_dishes(
+                    user_id=actual_user_id,
+                    k=5,  # 5 món từ collaborative
+                    apply_dietary_filter=True,
+                )
+                jaccard_result = recommender.recommend_content_based(
+                    user_id=actual_user_id,
+                    k=5,  # 5 món từ jaccard
+                    apply_dietary_filter=True,
+                    metric="jaccard",
+                )
+                embedding_result = recommender.recommend_content_based(
+                    user_id=actual_user_id,
+                    k=5,  # 5 món từ embedding
+                    apply_dietary_filter=True,
+                    metric="ingredient_embedding",
+                )
+                
+                # Combine results
+                result = combine_recommendations(
+                    collaborative_result,
+                    jaccard_result,
+                    embedding_result,
+                )
+                
+                recommendations = result.recommendations
+                excluded_by_gate = result.excluded_dishes
+                
+                # Track source breakdown for logging
+                source_breakdown = {
+                    "collaborative": collaborative_result.recommendations,
+                    "jaccard": jaccard_result.recommendations,
+                    "embedding": embedding_result.recommendations,
+                }
             else:
                 raise ValueError(f"Unknown recommendation method: {recommendation_method}")
-            
-            recommendations = result.recommendations
-            excluded_by_gate = result.excluded_dishes  # Dishes filtered by safety gate
             
             if not recommendations:
                 logger.warning(f"No recommendations found for user {actual_user_id} (possibly all filtered)")
@@ -219,6 +365,60 @@ def evaluate_safety_gate(
             
             logger.info(f"Top {k} Recommendations (after safety gate): {len(recommendations)}")
             logger.info(f"Dishes excluded by safety gate: {len(excluded_by_gate)}")
+            
+            # Log recommended dishes for transparency
+            if recommendation_method == "combined" and source_breakdown:
+                # Log each source separately
+                logger.info(f"\n  ✅ Collaborative recommendations ({len(source_breakdown['collaborative'])}):")
+                for i, rec in enumerate(source_breakdown['collaborative'][:10], 1):
+                    ingredients_str = ", ".join(rec.ingredients[:5]) if rec.ingredients else "N/A"
+                    if len(rec.ingredients) > 5:
+                        ingredients_str += f", ... (+{len(rec.ingredients) - 5} more)"
+                    logger.info(f"    {i}. {rec.name} (score: {rec.predicted_score:.3f}, reason: {rec.reason})")
+                    if rec.ingredients:
+                        logger.info(f"       Ingredients: {ingredients_str}")
+                
+                logger.info(f"\n  ✅ Content-based Jaccard recommendations ({len(source_breakdown['jaccard'])}):")
+                for i, rec in enumerate(source_breakdown['jaccard'][:10], 1):
+                    ingredients_str = ", ".join(rec.ingredients[:5]) if rec.ingredients else "N/A"
+                    if len(rec.ingredients) > 5:
+                        ingredients_str += f", ... (+{len(rec.ingredients) - 5} more)"
+                    logger.info(f"    {i}. {rec.name} (score: {rec.predicted_score:.3f}, reason: {rec.reason})")
+                    if rec.ingredients:
+                        logger.info(f"       Ingredients: {ingredients_str}")
+                
+                logger.info(f"\n  ✅ Content-based Embedding recommendations ({len(source_breakdown['embedding'])}):")
+                for i, rec in enumerate(source_breakdown['embedding'][:10], 1):
+                    ingredients_str = ", ".join(rec.ingredients[:5]) if rec.ingredients else "N/A"
+                    if len(rec.ingredients) > 5:
+                        ingredients_str += f", ... (+{len(rec.ingredients) - 5} more)"
+                    logger.info(f"    {i}. {rec.name} (score: {rec.predicted_score:.3f}, reason: {rec.reason})")
+                    if rec.ingredients:
+                        logger.info(f"       Ingredients: {ingredients_str}")
+                
+                # Log combined summary
+                collaborative_only = sum(1 for rec in recommendations if rec.reason == "collaborative_filtering")
+                jaccard_only = sum(1 for rec in recommendations if rec.reason == "content_based_jaccard")
+                embedding_only = sum(1 for rec in recommendations if rec.reason == "content_based_ingredient_embedding")
+                merged = sum(1 for rec in recommendations if rec.reason.startswith("combined_"))
+                
+                logger.info(f"\n  📊 Combined recommendations (after deduplication): {len(recommendations)}")
+                logger.info(f"     - From collaborative only: {collaborative_only}")
+                logger.info(f"     - From jaccard only: {jaccard_only}")
+                logger.info(f"     - From embedding only: {embedding_only}")
+                logger.info(f"     - Merged (multiple sources): {merged}")
+            elif recommendations:
+                # Log for single method
+                logger.info(f"\n  ✅ Recommended dishes ({len(recommendations)}):")
+                for i, rec in enumerate(recommendations[:10], 1):
+                    ingredients_str = ", ".join(rec.ingredients[:5]) if rec.ingredients else "N/A"
+                    if len(rec.ingredients) > 5:
+                        ingredients_str += f", ... (+{len(rec.ingredients) - 5} more)"
+                    logger.info(f"    {i}. {rec.name} (score: {rec.predicted_score:.3f}, reason: {rec.reason})")
+                    if rec.ingredients:
+                        logger.info(f"       Ingredients: {ingredients_str}")
+                if len(recommendations) > 10:
+                    logger.info(f"    ... and {len(recommendations) - 10} more recommendations")
             
             # Verify that filtered recommendations are truly safe
             # (Double-check to ensure safety gate worked correctly)
@@ -271,6 +471,7 @@ def evaluate_safety_gate(
                 "violations_found": num_violations_found,  # Should be 0
                 "excluded_by_gate": len(excluded_by_gate),
                 "safety_rate": safety_rate,
+                "recommended_dishes": [rec.name for rec in recommendations],
                 "violated_dishes": [
                     {
                         "dish_id": ex["dish_id"],
@@ -288,6 +489,21 @@ def evaluate_safety_gate(
                     for ex in excluded_by_gate
                 ]
             }
+            
+            # Add source breakdown for combined method
+            if recommendation_method == "combined":
+                collaborative_only = sum(1 for rec in recommendations if rec.reason == "collaborative_filtering")
+                jaccard_only = sum(1 for rec in recommendations if rec.reason == "content_based_jaccard")
+                embedding_only = sum(1 for rec in recommendations if rec.reason == "content_based_ingredient_embedding")
+                merged = sum(1 for rec in recommendations if rec.reason.startswith("combined_"))
+                
+                user_metrics["source_breakdown"] = {
+                    "collaborative_only": collaborative_only,
+                    "jaccard_only": jaccard_only,
+                    "embedding_only": embedding_only,
+                    "merged": merged,
+        
+                }
             results["safety_metrics"].append(user_metrics)
             results["users_evaluated"] += 1
             results["overall_stats"]["total_recommendations"] += len(recommendations)
@@ -355,6 +571,23 @@ def print_summary(results: dict[str, Any], method: str = "collaborative") -> Non
     else:
         print(f"\n  ✅ SAFETY GATE WORKS CORRECTLY: No violations found in filtered recommendations!")
     
+    # Display source breakdown for combined method
+    if method == "combined" and results["safety_metrics"]:
+        print(f"\n📊 Source Breakdown (Combined Method):")
+        # Aggregate source breakdown across all users
+        total_collaborative_only = sum(m.get("source_breakdown", {}).get("collaborative_only", 0) for m in results["safety_metrics"])
+        total_jaccard_only = sum(m.get("source_breakdown", {}).get("jaccard_only", 0) for m in results["safety_metrics"])
+        total_embedding_only = sum(m.get("source_breakdown", {}).get("embedding_only", 0) for m in results["safety_metrics"])
+        total_merged = sum(m.get("source_breakdown", {}).get("merged", 0) for m in results["safety_metrics"])
+       
+      
+        print(f"  Recommendations by source (after deduplication):")
+        print(f"    - From collaborative only: {total_collaborative_only}")
+        print(f"    - From jaccard only: {total_jaccard_only}")
+        print(f"    - From embedding only: {total_embedding_only}")
+        print(f"    - Merged (multiple sources): {total_merged}")
+        print(f"    - Total unique recommendations: {stats['total_recommendations']}")
+    
     if results["safety_metrics"]:
         print(f"\n👤 Per-User Results:")
         print(f"  {'User ID':<15} {'Restriction':<20} {'Safe/K':<10} {'Excluded':<10} {'Safety Rate':<12}")
@@ -393,9 +626,9 @@ def main():
     parser.add_argument(
         "--method",
         type=str,
-        choices=["collaborative", "content_based"],
+        choices=["collaborative", "content_based", "combined"],
         default="collaborative",
-        help="Recommendation method to evaluate (default: collaborative)"
+        help="Recommendation method to evaluate: 'collaborative', 'content_based', or 'combined' (default: collaborative)"
     )
     parser.add_argument(
         "--output",
