@@ -76,22 +76,29 @@ Return a JSON object with the following structure:
 }}
 
 CRITICAL GUIDELINES FOR INGREDIENTS:
-- Extract ONLY ingredients that are EXPLICITLY mentioned in the description text
-- Do NOT infer, assume, or add common ingredients that are not mentioned
-- Do NOT add generic ingredients like "salt", "pepper", "water", "oil" unless they are explicitly stated
-- If an ingredient is mentioned, extract it (including optional ones marked as "optional")
--Extract specific ingredient names exactly as mentioned, but normalize format:
-  * Main ingredients (meats, vegetables, grains, starches) - only if explicitly mentioned
-  * Sauces and condiments (e.g., "soy sauce", "fish sauce") - only if explicitly mentioned
-  * Seasonings and spices - ONLY if explicitly mentioned in the description (do NOT add default salt/pepper)
-- Use lowercase for ingredient names
-- Remove quantities and measurements, keep only the ingredient name
+1. Extract EVERY food item that is explicitly named in the description text, including:
+   - main ingredients (meat, seafood, vegetables, grains)
+   - marinades, spices, and seasonings (if explicitly mentioned)
+   - toppings and garnishes
+   - wraps or bases (e.g., rice paper, rice) IF explicitly stated as part of how the dish is eaten
 
-WHAT NOT TO DO:
-- Do NOT infer common ingredients (e.g., do NOT add "dough" just because description mentions "pizza")
-- Do NOT add ingredients based on dish name alone
-- Do NOT add generic cooking ingredients unless explicitly mentioned (no default salt, pepper, water, oil)
-- Do NOT extract serving suggestions or accompaniments unless they are part of the dish itself
+2. Do NOT infer or assume ingredients that are not mentioned.
+
+3. Do NOT add generic cooking ingredients (salt, water, oil, etc.) unless explicitly stated.
+
+4. Extract ingredients even if they are described as optional or as part of serving format,
+   as long as they are explicitly named.
+
+5. Do NOT extract vague or non-specific items such as:
+   - "savory sauces"
+   - "special sauce"
+   - "seasoning"
+   unless the exact ingredient name is given.
+
+Formatting rules:
+- Use lowercase for ingredient names
+- Remove quantities and measurements
+- Keep ingredient names as written, normalized for format
 
 Guidelines for cuisine:
 - ONLY return a real, recognized country name (e.g., "vietnamese", "japanese", "mexican") or regional cuisine name (e.g., "sichuan", "cantonese", "cajun")
