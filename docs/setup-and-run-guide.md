@@ -104,14 +104,154 @@ uv sync
 - Install Python 3.13 (if not already installed)
 - Install all packages: FastAPI, Neo4j, PyTorch, Transformers, etc.
 
-### Step 4: Setup Docker and Neo4j
+### Step 4: Download AI Models
 
-**4.1. Start Neo4j Database:**
+The system requires two pre-trained models stored locally in the `models/` folder:
+
+#### 4.1. Create models directory:
+```bash
+mkdir -p models
+```
+
+#### 4.2. Download CLIP ViT-B/32 Model (for image embedding)
+
+**Option A: Using Python script (Recommended)**
+
+Create a file `download_models.py`:
+
+```python
+from transformers import CLIPModel, CLIPProcessor
+
+# Download CLIP model
+print("Downloading CLIP ViT-B/32...")
+model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32")
+processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+
+# Save to local directory
+model.save_pretrained("./models/clip-vit-b32")
+processor.save_pretrained("./models/clip-vit-b32")
+print("✓ CLIP model saved to ./models/clip-vit-b32")
+```
+
+Run the script:
+```bash
+uv run python download_models.py
+```
+
+**Option B: Using huggingface-cli**
+
+```bash
+# Install huggingface-hub if not already installed
+pip install huggingface-hub
+
+# Download the model
+huggingface-cli download openai/clip-vit-base-patch32 --local-dir ./models/clip-vit-b32
+```
+
+**Model Details:**
+- **Size**: ~600 MB
+- **Purpose**: Generate 512-dimensional embeddings from dish images
+- **Source**: https://huggingface.co/openai/clip-vit-base-patch32
+
+#### 4.3. Download EmbeddingGemma 300M Model (for ingredient embedding)
+
+**Option A: Using Python script (Recommended)**
+
+Add to `download_models.py`:
+
+```python
+from sentence_transformers import SentenceTransformer
+
+# Download EmbeddingGemma model
+print("Downloading EmbeddingGemma 300M...")
+model = SentenceTransformer("google/gemma-300m-embeddings")
+
+# Save to local directory
+model.save("./models/embeddinggemma-300m")
+print("✓ EmbeddingGemma model saved to ./models/embeddinggemma-300m")
+```
+
+Run the script:
+```bash
+uv run python download_models.py
+```
+
+
+**Option B: Using Hugging Face CLI**
+
+```bash
+# Install huggingface-hub if not already installed
+pip install huggingface-hub
+
+# Download the model
+huggingface-cli download google/gemma-300m-embeddings --local-dir ./models/embeddinggemma-300m
+```
+
+**Model Details:**
+- **Size**: ~1.2 GB
+- **Purpose**: Generate semantic embeddings for ingredients (capturing relationships like "basil" → "oregano")
+- **Source**: https://huggingface.co/google/gemma-300m-embeddings
+
+#### 4.4. Verify models directory structure:
+
+After downloading, your `models/` folder should look like:
+
+```
+models/
+├── clip-vit-b32/
+│   ├── config.json
+│   ├── preprocessor_config.json
+│   ├── pytorch_model.bin
+│   └── ...
+└── embeddinggemma-300m/
+    ├── config.json
+    ├── pytorch_model.bin
+    └── ...
+```
+
+**Total disk space required**: ~2 GB for both models
+
+**Note**: If you get errors about missing models, ensure:
+- Models are in the correct paths
+- Files were downloaded completely (check file sizes)
+- You have enough disk space
+
+#### 4.5. Download GGUF for Gemma (Ollama only)
+
+GGUF is only used for **Gemma via Ollama**. It is **not** used for CLIP or EmbeddingGemma
+(those use Hugging Face format files like `config.json`, `pytorch_model.bin`).
+
+**Recommended GGUF file (best quality, larger size):**
+- `gemma-3-1b-it-Q8_0.gguf`
+
+**Lighter GGUF file (lower RAM, lower quality):**
+- `gemma-3-1b-it-Q4_K_M.gguf`
+
+**Suggested folder structure:**
+```
+models/
+└── gemma-3-1b-it-GGUF/
+    ├── gemma-3-1b-it-Q8_0.gguf
+    └── gemma-3-1b-it-Q4_K_M.gguf
+```
+
+**Use GGUF with Ollama in code:**
+```python
+from src.services.gemma_extractor_ollama import get_gemma_extractor_ollama
+
+extractor = get_gemma_extractor_ollama(
+    model="models/gemma-3-1b-it-GGUF/gemma-3-1b-it-Q8_0.gguf"
+)
+```
+
+### Step 5: Setup Docker and Neo4j
+
+**5.1. Start Neo4j Database:**
 ```bash
 docker compose up -d
 ```
 
-**4.2. Check Neo4j is healthy:**
+**5.2. Check Neo4j is healthy:**
 ```bash
 docker compose ps
 ```
@@ -122,19 +262,19 @@ NAME                   STATUS              PORTS
 food-recsys-neo4j      Up (healthy)        0.0.0.0:7474->7474/tcp, 0.0.0.0:7687->7687/tcp
 ```
 
-**4.3. Access Neo4j Browser:**
+**5.3. Access Neo4j Browser:**
 - URL: http://localhost:7474
 - Username: `neo4j`
 - Password: `food-recsys-password`
 
-### Step 5: Configure Environment Variables
+### Step 6: Configure Environment Variables
 
-**5.1. Copy template file:**
+**6.1. Copy template file:**
 ```bash
 cp .env.example .env
 ```
 
-**5.2. Edit `.env` file:**
+**6.2. Edit `.env` file:**
 
 **Using Ollama (Local)**
 ```env
@@ -161,18 +301,18 @@ USE_OLLAMA_EXTRACTION=true
 USE_OLLAMA_INGREDIENTS=true
 ```
 
-### Step 6: Setup Ollama 
+### Step 7: Setup Ollama 
 
-**6.1. Install Ollama:**
+**7.1. Install Ollama:**
 - Download from: https://ollama.ai
 - Install and run
 
-**6.2. Pull Gemma model:**
+**7.2. Pull Gemma model:**
 ```bash
 ollama pull gemma2:1b
 ```
 
-**6.3. Verify model is pulled:**
+**7.3. Verify model is pulled:**
 ```bash
 ollama list
 ```
@@ -183,14 +323,14 @@ NAME            ID              SIZE    MODIFIED
 gemma2:1b       ...             1.5GB   ...
 ```
 
-**6.4. Verify Ollama is running:**
+**7.4. Verify Ollama is running:**
 ```bash
 curl http://localhost:11434/api/tags
 ```
 
-### Step 7: Initialize Database
+### Step 8: Initialize Database
 
-**7.1. Create constraints and indexes:**
+**8.1. Create constraints and indexes:**
 ```bash
 uv run python main.py --init-db
 ```
@@ -208,12 +348,12 @@ Created 5 constraints:
 Database initialization complete!
 ```
 
-**7.2. Seed canonical ingredients (Optional but recommended):**
+**8.2. Seed canonical ingredients (Optional but recommended):**
 ```bash
 uv run python main.py --seed-ingredients
 ```
 
-**7.3. Seed dietary restrictions (Optional but recommended):**
+**8.3. Seed dietary restrictions (Optional but recommended):**
 ```bash
 uv run python main.py --seed-restrictions
 ```
